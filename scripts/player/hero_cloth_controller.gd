@@ -44,8 +44,8 @@ func _setup_body_colliders(skeleton: Skeleton3D) -> void:
 	var collider_specs: Array[Dictionary] = [
 		{"name": "ColHips", "bone": "Hips", "radius": 0.105, "height": 0.24, "offset": Vector3(0.0, 0.04, 0.0)},
 		{"name": "ColSpine", "bone": "Spine", "radius": 0.115, "height": 0.28, "offset": Vector3(0.0, 0.10, 0.0)},
-		{"name": "ColUpperLegL", "bone": "UpperLeg.L", "radius": 0.085, "height": 0.36, "offset": Vector3(0.0, 0.18, 0.0)},
-		{"name": "ColUpperLegR", "bone": "UpperLeg.R", "radius": 0.085, "height": 0.36, "offset": Vector3(0.0, 0.18, 0.0)},
+		{"name": "ColUpperLegL", "bone": "UpperLeg.L", "radius": 0.068, "height": 0.36, "offset": Vector3(0.0, 0.18, 0.0)},
+		{"name": "ColUpperLegR", "bone": "UpperLeg.R", "radius": 0.068, "height": 0.36, "offset": Vector3(0.0, 0.18, 0.0)},
 		{"name": "ColLowerLegL", "bone": "LowerLeg.L", "radius": 0.075, "height": 0.34, "offset": Vector3(0.0, 0.17, 0.0)},
 		{"name": "ColLowerLegR", "bone": "LowerLeg.R", "radius": 0.075, "height": 0.34, "offset": Vector3(0.0, 0.17, 0.0)},
 	]
@@ -68,7 +68,7 @@ func _setup_cloth_chains(skeleton: Skeleton3D) -> void:
 		{"root": "Cape_L_01", "end": "Cape_L_04", "stiffness": 1.65, "drag": 0.52, "gravity": 0.45, "end_len": 0.14, "radius": 0.022},
 		{"root": "Cape_C_01", "end": "Cape_C_04", "stiffness": 1.55, "drag": 0.52, "gravity": 0.45, "end_len": 0.14, "radius": 0.022},
 		{"root": "Cape_R_01", "end": "Cape_R_04", "stiffness": 1.65, "drag": 0.52, "gravity": 0.45, "end_len": 0.14, "radius": 0.022},
-		{"root": "Tabard_01", "end": "Tabard_03", "stiffness": 1.75, "drag": 0.55, "gravity": 0.65, "end_len": 0.10, "radius": 0.018},
+		{"root": "Tabard_01", "end": "Tabard_03", "stiffness": 4.20, "drag": 0.68, "gravity": 1.15, "end_len": 0.10, "radius": 0.010},
 		{"root": "Skirt_L_01", "end": "Skirt_L_02", "stiffness": 2.40, "drag": 0.60, "gravity": 0.50, "end_len": 0.08, "radius": 0.018},
 		{"root": "Skirt_R_01", "end": "Skirt_R_02", "stiffness": 2.40, "drag": 0.60, "gravity": 0.50, "end_len": 0.08, "radius": 0.018},
 	]

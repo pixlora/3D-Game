@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_ctrl"]
 [ext_resource type="PackedScene" path="res://assets/characters/hero_warrior/hero_warrior.glb" id="2_hero_glb"]
@@ -11,6 +11,7 @@
 [ext_resource type="Material" path="res://materials/mat_hero_skin.tres" id="9_mat_skin"]
 [ext_resource type="Material" path="res://materials/mat_hero_hair.tres" id="10_mat_hair"]
 [ext_resource type="Script" path="res://scripts/player/hero_cloth_controller.gd" id="11_cloth_ctrl"]
+[ext_resource type="Script" path="res://scripts/player/hero_foot_ik.gd" id="12_foot_ik"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -48,6 +49,10 @@ bone_name = "WeaponSocket.R"
 bone_idx = 34
 
 [node name="Greatsword" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D/WeaponAttachment" instance=ExtResource("7_greatsword")]
+
+[node name="HeroFootIK" type="SkeletonModifier3D" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D" node_paths=PackedStringArray("controller")]
+script = ExtResource("12_foot_ik")
+controller = NodePath("../../../../..")
 
 [node name="ClothPhysicsSimulator" type="SpringBoneSimulator3D" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D" node_paths=PackedStringArray("controller")]
 script = ExtResource("11_cloth_ctrl")
