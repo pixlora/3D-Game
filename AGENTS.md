@@ -18,7 +18,7 @@ This file is the authoritative engineering, art-direction, and workflow specific
 | **Target Platform** | Windows 64-bit PC (baseline: NVIDIA RTX 4060 8 GB, 16 GB RAM, 1080p @ 60 FPS) |
 
 ### Current Repository State
-- **Status:** Phase 1 — Foundation initialized (`project.godot`, Git + Git LFS, core directory layout, rendering/PBR baseline, third-person player & camera rig, and `TestGym` verification courtyard).
+- **Status:** Phase 1 (Foundation) and Phase 2 (Asset Library) complete (`project.godot`, Git + Git LFS, core PBR texture/material library, rigged & animated hero warrior + greatsword + corrupted warrior enemy, Verdant Vale trees/boulders/ruins prefabs, third-person player & camera rig, `TestGym`, and `AssetShowcase`).
 - **Godot Version Pinning:** Pinned to **Godot `4.7.2.stable`** (`config/features=PackedStringArray("4.7", "Forward Plus")`, `rendering/rendering_device/driver.windows="vulkan"`, `physics/3d/physics_engine="Jolt Physics"`). See `documentation/technical/engine_baseline.md` for full baseline configuration. Every agent must verify `project.godot` before relying on version-specific Godot 4 APIs (e.g., `AgX` tonemapping, `CompositorEffect`, `SkeletonModifier3D`, `PhysicsInterpolation`).
 
 ---

@@ -1,11 +1,13 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_ctrl"]
-[ext_resource type="PackedScene" path="res://assets/characters/player_proxy/player_proxy.glb" id="2_player_glb"]
+[ext_resource type="PackedScene" path="res://assets/characters/hero_warrior/hero_warrior.glb" id="2_hero_glb"]
 [ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="3_camera_rig"]
-[ext_resource type="Material" path="res://materials/mat_iron_forged.tres" id="4_mat_iron"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="4_mat_steel"]
 [ext_resource type="Material" path="res://materials/mat_leather_worn.tres" id="5_mat_leather"]
 [ext_resource type="Material" path="res://materials/mat_cloth_linen.tres" id="6_mat_cloth"]
+[ext_resource type="PackedScene" path="res://scenes/combat/Greatsword.tscn" id="7_greatsword"]
+[ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="8_player_animator"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -29,12 +31,24 @@ shape = SubResource("CapsuleShape3D_player")
 
 [node name="VisualRoot" type="Node3D" parent="."]
 
-[node name="PlayerProxy" parent="VisualRoot" instance=ExtResource("2_player_glb")]
+[node name="HeroWarrior" parent="VisualRoot" instance=ExtResource("2_hero_glb")]
 
-[node name="PlayerProxyMesh" parent="VisualRoot/PlayerProxy" index="0"]
-surface_material_override/0 = ExtResource("4_mat_iron")
+[node name="HeroWarriorMesh" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("4_mat_steel")
 surface_material_override/1 = ExtResource("5_mat_leather")
 surface_material_override/2 = ExtResource("6_mat_cloth")
+
+[node name="WeaponAttachment" type="BoneAttachment3D" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D"]
+bone_name = "WeaponSocket.R"
+bone_idx = 17
+
+[node name="Greatsword" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D/WeaponAttachment" instance=ExtResource("7_greatsword")]
+
+[node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("controller", "animation_player", "model_root")]
+script = ExtResource("8_player_animator")
+controller = NodePath("..")
+animation_player = NodePath("../VisualRoot/HeroWarrior/AnimationPlayer")
+model_root = NodePath("../VisualRoot/HeroWarrior")
 
 [node name="CameraAnchor" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
@@ -59,4 +73,4 @@ fov = 65.0
 near = 0.1
 far = 1500.0
 
-[editable path="VisualRoot/PlayerProxy"]
+[editable path="VisualRoot/HeroWarrior"]

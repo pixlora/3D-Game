@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/corrupted_warrior/corrupted_warrior.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="2_steel"]
+[ext_resource type="Material" path="res://materials/mat_leather_worn.tres" id="3_leather"]
+[ext_resource type="Material" path="res://materials/mat_cloth_linen.tres" id="4_cloth"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.4
+height = 1.92
+
+[node name="CorruptedWarrior" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CorruptedWarriorModel" parent="VisualRoot" instance=ExtResource("1_glb")]
+
+[node name="CorruptedWarriorMesh" parent="VisualRoot/CorruptedWarriorModel/WarriorArmature/Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("2_steel")
+surface_material_override/1 = ExtResource("3_leather")
+surface_material_override/2 = ExtResource("4_cloth")
+
+[node name="AnimationPlayer" parent="VisualRoot/CorruptedWarriorModel" index="1"]
+autoplay = &"Idle"
+
+[editable path="VisualRoot/CorruptedWarriorModel"]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/ruin_broken_pillar.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_env_stone_ruins.tres" id="2_stone"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_shaft"]
+height = 2.8
+radius = 0.38
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plinth"]
+size = Vector3(1, 0.56, 1)
+
+[node name="RuinBrokenPillar" type="StaticBody3D"]
+collision_layer = 65
+collision_mask = 0
+
+[node name="RuinBrokenPillarModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="RuinBrokenPillarMesh" parent="RuinBrokenPillarModel" index="0"]
+visibility_range_end = 220.0
+visibility_range_end_margin = 15.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("CylinderShape3D_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+shape = SubResource("BoxShape3D_plinth")
+
+[editable path="RuinBrokenPillarModel"]

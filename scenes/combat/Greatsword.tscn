@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/weapons/greatsword/greatsword.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_leather_worn.tres" id="2_leather"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="3_steel"]
+
+[node name="Greatsword" type="Node3D"]
+
+[node name="GreatswordModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="GreatswordMesh" parent="GreatswordModel" index="0"]
+surface_material_override/0 = ExtResource("2_leather")
+surface_material_override/1 = ExtResource("3_steel")
+
+[editable path="GreatswordModel"]

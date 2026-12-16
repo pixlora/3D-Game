@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/ruin_archway.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_env_stone_ruins.tres" id="2_stone"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
+size = Vector3(1.05, 3.2, 1.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arch_top"]
+size = Vector3(4.6, 1.5, 1)
+
+[node name="RuinArchway" type="StaticBody3D"]
+collision_layer = 65
+collision_mask = 0
+
+[node name="RuinArchwayModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="RuinArchwayMesh" parent="RuinArchwayModel" index="0"]
+visibility_range_end = 220.0
+visibility_range_end_margin = 15.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_stone")
+
+[node name="PierLCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.6, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="PierRCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.6, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="ArchTopCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+shape = SubResource("BoxShape3D_arch_top")
+
+[editable path="RuinArchwayModel"]
