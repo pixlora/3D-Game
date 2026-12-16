@@ -56,8 +56,8 @@
 |---|---|---|---|
 | **Phase 1** | **Foundation** | Complete | `project.godot` (Forward+, Vulkan, Jolt), Git LFS, typed GDScript core, `Player` + `SpringArm3D` rig, PBR lookdev baseline, `TestGym` |
 | **Phase 2** | **Asset Library (P0)** | Complete | Sculpted `HeroWarrior` (46 bones incl. 19 cloth bones + `HeroClothController`, 14 clips + `RESET`), upgraded gothic `Greatsword`, `Longsword`, `WeaponData`, rigged `CorruptedWarrior` & elite `BrambleWarden`, 10 seamless 1K PBR texture sets, `foliage_wind` & `stone_moss_triplanar` shaders, `TorchFire` VFX, 5 props, 26 Verdant Vale prefabs, `AssetShowcase` |
-| **Phase 3** | **First Sample Map (Verdant Vale)** | Next | Modular terrain, `MultiMeshInstance3D` vegetation scatter, ruins/bridge layout, atmosphere & 60 FPS profiling |
-| **Phase 4** | **Playable Prototype** | Planned | Combat state machine, light/heavy combos, hitbox/hurtbox components, poise/stagger, lock-on, `NavigationAgent3D` enemy AI |
+| **Phase 3** | **First Sample Map (Verdant Vale)** | Complete (Blockout Terrain/Cliffs/Grotto + Production Props/Vegetation/Lighting/Nav/Encounters) | Modular 12-scene `VerdantVale.tscn` hierarchy (260 m x 270 m), 7 zones + Hidden Riverbank Grotto, animated river & waterfall (`MAT-WAT-001` / `WaterfallMist`), 196 `MultiMeshInstance3D` chunks (`3,179` grass/undergrowth instances), `PhysicalSkyMaterial` + `AgX` + `VolumetricFog`, baked `NavigationRegion3D`s (`1,844 + 30` polys), 11 `CorruptedWarrior` + 2 `BrambleWarden` + boss stand-in, `116-144 FPS` 1080p Vulkan benchmark |
+| **Phase 4** | **Playable Prototype** | Next | Combat state machine, light/heavy combos, hitbox/hurtbox components, poise/stagger, lock-on, `NavigationAgent3D` enemy AI |
 | **Phase 5** | **Vertical Slice** | Planned | Minimal HUD, main/pause/settings menus, combat/ambient SFX, VFX pass, mini-boss encounter |
 | **Phase 6** | **World Expansion** | Planned | Async region streaming, inventory/progression, NPCs/quests, save/load, Elarion, Frostfall, Solstice, Aether Sanctum |
 
@@ -74,7 +74,12 @@
 ### Phase 2 Assets, Shaders & Materials
 - **Characters & Weapons:** Sculpted `hero_warrior.glb` (`1.82 m`, 46 bones incl. 19 cloth bones, 14 clips + `RESET`), `greatsword.glb` (`1.525 m`), `longsword_knight.glb` (`1.12 m`), `WeaponData` resources, `corrupted_warrior.glb` (`1.99 m`, 30 bones, 8 clips + `RESET`), and elite `enemy_bramble_warden.glb` (`2.54 m`, 30 bones, 7 clips + `RESET`).
 - **Environment Kit & Props:** 26 Verdant Vale `.tscn` prefabs (`AncientTreeA/B/C`, `SmallTreeA/B/C`, `FernClumpA/B`, `BushForestA`, `BushBrambleB`, `GrassClumpA/B/C`, `MossyBoulderA..D`, `RockGraniteA..C`, `RuinWall*`, `RuinArchway`, `RuinPillar*`, `StatueGuardianBroken`, `StatueKneelingMossy`, `BridgeStoneArched`, `GateAncientRuined`) + 5 medieval props (`CrateWooden`, `ChestSupply`, `BarrelWooden`, `TorchWall`, `BrazierStanding`) and `TorchFire.tscn` GPU particle VFX.
-- **Shaders & 1K PBR Texture Sets:** `foliage_wind.gdshader`, `stone_moss_triplanar.gdshader`, and 10 seamless Albedo/Normal/ORM sets (`stone_ruins`, `bark_ancient`, `foliage_oak`, `foliage_verdant`, `soil_forest`, `rock_mossy`, `metal_steel_worn`, `wood_aged`, `leather_worn`, `cloth_linen`).
+- **Shaders & 1K PBR Texture Sets:** `foliage_wind.gdshader`, `stone_moss_triplanar.gdshader`, `terrain_verdant_splat.gdshader`, `water_river_pbr.gdshader`, `water_waterfall_pbr.gdshader`, `boss_fog_gate.gdshader`, and 10 seamless Albedo/Normal/ORM sets (`stone_ruins`, `bark_ancient`, `foliage_oak`, `foliage_verdant`, `soil_forest`, `rock_mossy`, `metal_steel_worn`, `wood_aged`, `leather_worn`, `cloth_linen`).
+
+### Phase 3 — Verdant Vale Environment (`scenes/maps/verdant_vale/VerdantVale.tscn`)
+- **Modular Level Hierarchy:** 12 modular sub-scenes covering `terrain/` (`TerrainQuadrants` + `VerdantTerrain`), `vegetation/` (`ForestVegetation` + 196-chunk `MultiMeshInstance3D` `GrassVegetation` totaling `3,179` instances), `architecture/` (`AncientGate`, `StoneBridge`, `AncientRuins`), `props/` (`ForestProps` incl. 6 `ChestSupply` chests & campfire), `enemies/` (`VerdantEnemySpawns`), `lighting/` (`VerdantValeLighting`), and `boss_arena/` (`BossArena`).
+- **Zones & Navigation:** All 7 zones (`Entrance`, `Forest Path`, `River Gorge & Bridge`, `Ancient Ruins`, `Enemy Camp`, `Boss Arena`, `Exit Gate`) + `Hidden Riverbank Grotto`, baked `NavigationRegion3D` meshes (`1,844` main polygons + `30` boss arena polygons), max playable trail slope `<= 23.5 deg`, `BossTriggerArea` / `BossFogGate` / `RegionExitTrigger` / `RiverHazardArea` wired via `VerdantValeLevel`.
+- **Vulkan Forward+ 1080p Verified Performance (RTX 4060 Laptop GPU):** `116.3–143.9` steady FPS (`6.95–8.60 ms` avg frame time, `239–692` draw calls, `903.8 MB` VRAM across all sampled zones). See [Verdant Vale Implementation Status](documentation/map_design/VERDANT_VALE_IMPLEMENTATION_STATUS.md).
 
 ---
 
@@ -108,16 +113,19 @@ ProjectPixlora/
 ├── charAssets/                    # Source warrior sculpt & concept reference
 ├── materials/                     # Shared StandardMaterial3D & ShaderMaterial library
 ├── resources/                     # WeaponData .tres definitions
-├── shaders/                       # foliage_wind.gdshader, stone_moss_triplanar.gdshader
+├── shaders/                       # foliage_wind, stone_moss_triplanar, terrain_verdant_splat, water_*, boss_fog_gate.gdshader
 ├── scenes/
 │   ├── main/Main.tscn             # Root game entry scene
 │   ├── player/Player.tscn         # Third-person player + BoneAttachment3D + HeroClothController + CameraRig
 │   ├── combat/                    # Greatsword.tscn, Longsword.tscn
 │   ├── enemies/                   # CorruptedWarrior.tscn, BrambleWarden.tscn
-│   ├── vfx/                       # TorchFire.tscn
-│   └── maps/test_gym/             # TestGym.tscn, TestGymLighting.tscn, AssetShowcase.tscn
+│   ├── vfx/                       # TorchFire.tscn, WaterfallMist.tscn, ForestSpores.tscn, BossFogGate.tscn
+│   └── maps/
+│       ├── test_gym/              # TestGym.tscn, TestGymLighting.tscn, AssetShowcase.tscn
+│       └── verdant_vale/          # VerdantVale.tscn + 11 modular environment sub-scenes
 ├── scripts/
 │   ├── combat/                    # weapon_data.gd
+│   ├── levels/                    # verdant_vale_level.gd, boss_fog_gate.gd
 │   ├── managers/main.gd           # Level & player lifecycle manager
 │   ├── player/                    # player_controller.gd, third_person_camera.gd, player_animator.gd, hero_cloth_controller.gd
 │   └── systems/base_level.gd      # Reusable level base & spawn contract
@@ -155,6 +163,9 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . --import
 # Launch playable Main scene (TestGym)
 Godot_v4.7.2-stable_win64.exe --path . "res://scenes/main/Main.tscn"
 
+# Launch Verdant Vale (Phase 3 Playable Map) via Main scene swap or inspect standalone
+Godot_v4.7.2-stable_win64.exe --path . "res://scenes/maps/verdant_vale/VerdantVale.tscn"
+
 # Or inspect the Phase 2 Asset Showcase
 Godot_v4.7.2-stable_win64.exe --path . "res://scenes/maps/test_gym/AssetShowcase.tscn"
 ```
@@ -175,5 +186,7 @@ Godot_v4.7.2-stable_win64.exe --path . "res://scenes/maps/test_gym/AssetShowcase
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — Authoritative engineering, visual direction, and workflow standards
+- [Verdant Vale Level Design](documentation/map_design/VERDANT_VALE_LEVEL_DESIGN.md) — Phase 3 layout, zones, navigation, and lighting specification
+- [Verdant Vale Implementation Status](documentation/map_design/VERDANT_VALE_IMPLEMENTATION_STATUS.md) — Phase 3 file inventory, blockouts, test metrics, and 1080p benchmark
 - [Engine Baseline](documentation/technical/engine_baseline.md) — Locked Godot settings, physics layers, and import defaults
 - [Asset Licenses & Provenance](documentation/asset_list/licenses.md) — Asset tracking and attribution registry

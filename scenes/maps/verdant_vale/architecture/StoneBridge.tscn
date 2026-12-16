@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/BridgeStoneArched.tscn" id="1_xdkgb"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinArchway.tscn" id="2_fb7i8"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/TorchWall.tscn" id="3_681ms"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderC.tscn" id="4_i6ji4"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderA.tscn" id="5_d6aje"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderB.tscn" id="6_a2ggh"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderD.tscn" id="7_p4la6"]
+
+[node name="StoneBridge" type="Node3D" unique_id=2077892192]
+
+[node name="BridgeStoneArched" type="StaticBody3D" parent="." unique_id=922170056 groups=["nav_source"] instance=ExtResource("1_xdkgb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22, -0.35, 0)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NorthBridgeheadArch" type="StaticBody3D" parent="." unique_id=2076152773 instance=ExtResource("2_fb7i8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -0.042863503, -11.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BridgeTorch_NW" type="StaticBody3D" parent="." unique_id=494638721 instance=ExtResource("3_681ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.1, 1.65, -8.8)
+collision_mask = 0
+
+[node name="BridgeTorch_NE" type="StaticBody3D" parent="." unique_id=1968740696 instance=ExtResource("3_681ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.9, 1.65, -8.8)
+collision_mask = 0
+
+[node name="RiverRock_00" type="StaticBody3D" parent="." unique_id=1452708833 instance=ExtResource("4_i6ji4")]
+transform = Transform3D(0.928931, 0, 0.83641326, 0, 1.25, 0, -0.83641326, 0, 0.928931, 14, -0.22617489, -16)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_01" type="StaticBody3D" parent="." unique_id=364282373 instance=ExtResource("5_d6aje")]
+transform = Transform3D(-0.48601106, 0, 1.0422539, 0, 1.15, 0, -1.0422539, 0, -0.48601106, 16.8, -0.39668235, 9.2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_02" type="StaticBody3D" parent="." unique_id=516232289 instance=ExtResource("6_a2ggh")]
+transform = Transform3D(-1.0336618, 0, -0.37622216, 0, 1.1, 0, 0.37622216, 0, -1.0336618, 27.4, -1.1237252, 9.2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_03" type="StaticBody3D" parent="." unique_id=1643469231 instance=ExtResource("7_p4la6")]
+transform = Transform3D(1.159111, 0, 0.31058288, 0, 1.2, 0, -0.31058288, 0, 1.159111, 27.4, 0.12731758, -9.2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_04" type="StaticBody3D" parent="." unique_id=599916639 instance=ExtResource("5_d6aje")]
+transform = Transform3D(0.37622216, 0, 1.0336618, 0, 1.1, 0, -1.0336618, 0, 0.37622216, 33.5, -2.5537548, 10.6)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_05" type="StaticBody3D" parent="." unique_id=310424405 instance=ExtResource("6_a2ggh")]
+transform = Transform3D(-0.95755553, 0, 0.80348456, 0, 1.25, 0, -0.80348456, 0, -0.95755553, 39.5, -3.3416498, 9.8)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_06" type="StaticBody3D" parent="." unique_id=1973118489 instance=ExtResource("4_i6ji4")]
+transform = Transform3D(-1.0825317, 0, -0.62499994, 0, 1.25, 0, 0.62499994, 0, -1.0825317, 44.5, -4.3025537, 9.2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_07" type="StaticBody3D" parent="." unique_id=1241624658 instance=ExtResource("7_p4la6")]
+transform = Transform3D(0.1307337, 0, 1.494292, 0, 1.5, 0, -1.494292, 0, 0.1307337, 11, -6.9199996, 1.8)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RiverRock_08" type="StaticBody3D" parent="." unique_id=89988872 instance=ExtResource("6_a2ggh")]
+transform = Transform3D(-1.4772116, 0, -0.26047233, 0, 1.5, 0, 0.26047233, 0, -1.4772116, 2, -1.1483694, -2.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="HiddenGrottoBlockout_Temp" type="Node3D" parent="." unique_id=623371714]
+
+[node name="GrottoRock_00" type="StaticBody3D" parent="HiddenGrottoBlockout_Temp" unique_id=2043203115 instance=ExtResource("5_d6aje")]
+transform = Transform3D(1.9318516, 0, 0.5176381, 0, 2, 0, -0.5176381, 0, 1.9318516, 50.5, -4.728443, 6)
+collision_layer = 65
+collision_mask = 0
+
+[node name="GrottoRock_01" type="StaticBody3D" parent="HiddenGrottoBlockout_Temp" unique_id=560727294 instance=ExtResource("6_a2ggh")]
+transform = Transform3D(-0.8029748, 0, 1.7219847, 0, 1.9, 0, -1.7219847, 0, -0.8029748, 49.8, -6.303358, 2.8)
+collision_layer = 65
+collision_mask = 0
+
+[node name="GrottoRock_02" type="StaticBody3D" parent="HiddenGrottoBlockout_Temp" unique_id=1273266368 instance=ExtResource("4_i6ji4")]
+transform = Transform3D(-0.84999985, 0, -1.4722433, 0, 1.7, 0, 1.4722433, 0, -0.84999985, 45, -4.0409656, 10.8)
+collision_layer = 65
+collision_mask = 0
+
+[node name="GrottoRock_03" type="StaticBody3D" parent="HiddenGrottoBlockout_Temp" unique_id=982818285 instance=ExtResource("7_p4la6")]
+transform = Transform3D(0.7607128, 0, 1.631354, 0, 1.8, 0, -1.631354, 0, 0.7607128, 47.5, -6.85, -3.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="GrottoRock_04" type="StaticBody3D" parent="HiddenGrottoBlockout_Temp" unique_id=1868911847 instance=ExtResource("5_d6aje")]
+transform = Transform3D(-1.7931504, 0, -0.15688045, 0, 1.8, 0, 0.15688045, 0, -1.7931504, 42, -2.2745466, -14.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="GrottoRoofArch" type="StaticBody3D" parent="HiddenGrottoBlockout_Temp" unique_id=752838943 instance=ExtResource("4_i6ji4")]
+transform = Transform3D(1.8021345, 0, 1.2618682, 0, 1.1, 0, -1.2618682, 0, 1.8021345, 50.4, -0.45, 6.4)
+collision_layer = 65
+collision_mask = 0

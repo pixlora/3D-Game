@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/props/ChestSupply.tscn" id="1_i04vn"]
+[ext_resource type="PackedScene" path="res://scenes/combat/Longsword.tscn" id="2_caqoh"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/BrazierStanding.tscn" id="3_2it83"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/CrateWooden.tscn" id="4_bqnn3"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/BarrelWooden.tscn" id="5_aqebu"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="6_okfxb"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/ForestSpores.tscn" id="7_lj7ov"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/TorchWall.tscn" id="8_vi7dj"]
+[ext_resource type="Material" path="res://materials/mat_env_rock_mossy.tres" id="9_ijwgt"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/TorchFire.tscn" id="10_e3iq6"]
+[ext_resource type="Material" path="res://materials/mat_wood_aged.tres" id="11_1dqwf"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e5thi"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.06
+
+[sub_resource type="TorusMesh" id="TorusMesh_jqutl"]
+inner_radius = 0.75
+outer_radius = 1.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_qdpce"]
+size = Vector3(3.4, 1.35, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hspsc"]
+size = Vector3(3.4, 1.35, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gfrkk"]
+size = Vector3(3.4, 1.35, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2cmwb"]
+size = Vector3(3.4, 1.35, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ephjv"]
+size = Vector3(3.4, 1.35, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_emrcv"]
+size = Vector3(3.4, 1.35, 0.45)
+
+[node name="ForestProps" type="Node3D" unique_id=936219085]
+
+[node name="ExplorationChests" type="Node3D" parent="." unique_id=612442067]
+
+[node name="Chest_Zone01_WestLedge" type="StaticBody3D" parent="ExplorationChests" unique_id=420603900 instance=ExtResource("1_i04vn")]
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, -16, 4.2005787, 92)
+collision_mask = 0
+
+[node name="Chest_Zone02_Overlook" type="StaticBody3D" parent="ExplorationChests" unique_id=2111070452 instance=ExtResource("1_i04vn")]
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, -22, 4.931064, 45)
+collision_mask = 0
+
+[node name="Chest_Zone03_HiddenGrotto" type="StaticBody3D" parent="ExplorationChests" unique_id=1972706337 instance=ExtResource("1_i04vn")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 48, -4.1071663, 6.2)
+collision_mask = 0
+
+[node name="Chest_Zone04_EastGallery" type="StaticBody3D" parent="ExplorationChests" unique_id=1635781583 instance=ExtResource("1_i04vn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26.5, 2.0086212, -51)
+collision_mask = 0
+
+[node name="Chest_Zone05_CampCommand" type="StaticBody3D" parent="ExplorationChests" unique_id=28149963 instance=ExtResource("1_i04vn")]
+transform = Transform3D(0.42261824, 0, 0.9063078, 0, 1, 0, -0.9063078, 0, 0.42261824, -74, 1.7255434, -56)
+collision_mask = 0
+
+[node name="Chest_Zone06_RelicAltar" type="StaticBody3D" parent="ExplorationChests" unique_id=719355516 instance=ExtResource("1_i04vn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9232082, -112.5)
+collision_mask = 0
+
+[node name="CampReward_LongswordPickup" type="Node3D" parent="ExplorationChests" unique_id=1255404420 instance=ExtResource("2_caqoh")]
+transform = Transform3D(0.9063078, 0.13059622, 0.40193385, 0, 0.95105654, -0.309017, -0.42261824, 0.28006452, 0.86195, -73, 2.7006488, -55.2)
+
+[node name="Zone01_EntranceProps" type="Node3D" parent="." unique_id=550546279]
+
+[node name="EntranceBrazier_Lit" type="StaticBody3D" parent="Zone01_EntranceProps" unique_id=1536899418 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.686537, 80.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="EntranceBrazier_Unlit" type="StaticBody3D" parent="Zone01_EntranceProps" unique_id=1063514943 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.6828654, 80.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="EntranceCrate_1" type="StaticBody3D" parent="Zone01_EntranceProps" unique_id=399192631 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.92718387, 0, 0.37460658, 0, 1, 0, -0.37460658, 0, 0.92718387, -4.2, 3.041607, 87)
+collision_mask = 0
+
+[node name="EntranceCrate_2" type="StaticBody3D" parent="Zone01_EntranceProps" unique_id=1623700810 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.87326616, 0, -0.2177297, 0, 0.9, 0, 0.2177297, 0, 0.87326616, -3.4, 3.1040087, 88.2)
+collision_mask = 0
+
+[node name="EntranceBarrel_1" type="StaticBody3D" parent="Zone01_EntranceProps" unique_id=2036046599 instance=ExtResource("5_aqebu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 3.1102517, 88.3)
+collision_mask = 0
+
+[node name="LoreShieldBlockout_Temp" type="MeshInstance3D" parent="Zone01_EntranceProps" unique_id=249673297]
+transform = Transform3D(0.90630776, 0.39184484, 0.15831561, 0, 0.37460664, -0.92718387, -0.42261827, 0.8403139, 0.3395089, -14.6, 4.4333525, 91.5)
+material_override = ExtResource("6_okfxb")
+mesh = SubResource("CylinderMesh_e5thi")
+
+[node name="Zone04_RuinsProps" type="Node3D" parent="." unique_id=2068388394]
+
+[node name="DaisBrazier_SW" type="StaticBody3D" parent="Zone04_RuinsProps" unique_id=309869786 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.5, -48)
+collision_layer = 65
+collision_mask = 0
+
+[node name="DaisBrazier_SE" type="StaticBody3D" parent="Zone04_RuinsProps" unique_id=896925943 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 2.5, -48)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RuinsCrate_1" type="StaticBody3D" parent="Zone04_RuinsProps" unique_id=390982650 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 11.5, 1, -32)
+collision_mask = 0
+
+[node name="RuinsSpores" type="Node3D" parent="Zone04_RuinsProps" unique_id=204729036 instance=ExtResource("7_lj7ov")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.5, -46)
+
+[node name="Zone05_CampProps" type="Node3D" parent="." unique_id=134663669]
+
+[node name="CampBrazier_0" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1309031660 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 1.4514754, -42)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CampBrazier_1" type="StaticBody3D" parent="Zone05_CampProps" unique_id=554133456 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 1.4657536, -55)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CampBrazier_2" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1461290157 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 1.4644289, -40)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CampBrazier_3" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1636389872 instance=ExtResource("3_2it83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 1.4362835, -57)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CampTorch_1" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1231860673 instance=ExtResource("8_vi7dj")]
+transform = Transform3D(0.8480481, 0, 0.52991927, 0, 1, 0, -0.52991927, 0, 0.8480481, -44, 3.2648485, -36.5)
+collision_mask = 0
+
+[node name="CampTorch_2" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1312795911 instance=ExtResource("8_vi7dj")]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, -68, 3.305925, -39.5)
+collision_mask = 0
+
+[node name="CampfirePitBlockout_Temp" type="Node3D" parent="Zone05_CampProps" unique_id=1235142386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 1.5017748, -48)
+
+[node name="CampfireRing" type="MeshInstance3D" parent="Zone05_CampProps/CampfirePitBlockout_Temp" unique_id=1498620049]
+material_override = ExtResource("9_ijwgt")
+mesh = SubResource("TorusMesh_jqutl")
+
+[node name="TorchFire" type="Node3D" parent="Zone05_CampProps/CampfirePitBlockout_Temp" unique_id=460807727 instance=ExtResource("10_e3iq6")]
+transform = Transform3D(1.45, 0, 0, 0, 1.45, 0, 0, 0, 1.45, 0, 0.25, 0)
+
+[node name="CampProp_00" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1488959072 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -38.5, 1.4541249, -42.5)
+collision_mask = 0
+
+[node name="CampProp_01" type="StaticBody3D" parent="Zone05_CampProps" unique_id=240369561 instance=ExtResource("5_aqebu")]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, -39.2, 1.457235, -49.5)
+collision_mask = 0
+
+[node name="CampProp_02" type="StaticBody3D" parent="Zone05_CampProps" unique_id=885494954 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.57357645, 0, 0.81915206, 0, 1, 0, -0.81915206, 0, 0.57357645, -50.5, 1.4629617, -52.5)
+collision_mask = 0
+
+[node name="CampProp_03" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1201148541 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -61.5, 1.4574794, -35.5)
+collision_mask = 0
+
+[node name="CampProp_04" type="StaticBody3D" parent="Zone05_CampProps" unique_id=387706453 instance=ExtResource("5_aqebu")]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -62.6, 1.459204, -35)
+collision_mask = 0
+
+[node name="CampProp_05" type="StaticBody3D" parent="Zone05_CampProps" unique_id=2070030359 instance=ExtResource("4_bqnn3")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -72, 1.7961991, -54)
+collision_mask = 0
+
+[node name="CampProp_06" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1180811571 instance=ExtResource("5_aqebu")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -72.8, 1.389852, -58)
+collision_mask = 0
+
+[node name="BarricadeBlockout_0" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1293853025]
+transform = Transform3D(0.30901697, 0, 0.95105654, 0, 1, 0, -0.95105654, 0, 0.30901697, -36, 1.4918796, -41)
+collision_layer = 65
+collision_mask = 0
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="Zone05_CampProps/BarricadeBlockout_0" unique_id=293858320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+material_override = ExtResource("11_1dqwf")
+mesh = SubResource("BoxMesh_qdpce")
+
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Zone05_CampProps/BarricadeBlockout_0" unique_id=1481020199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_hspsc")
+
+[node name="BarricadeBlockout_1" type="StaticBody3D" parent="Zone05_CampProps" unique_id=21183178]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -48, 1.4646051, -34)
+collision_layer = 65
+collision_mask = 0
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Zone05_CampProps/BarricadeBlockout_1" unique_id=282920803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+material_override = ExtResource("11_1dqwf")
+mesh = SubResource("BoxMesh_gfrkk")
+
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="Zone05_CampProps/BarricadeBlockout_1" unique_id=669941984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_2cmwb")
+
+[node name="BarricadeBlockout_2" type="StaticBody3D" parent="Zone05_CampProps" unique_id=1152782755]
+transform = Transform3D(0.95105654, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.95105654, -64, 2.8552592, -33)
+collision_layer = 65
+collision_mask = 0
+
+[node name="@MeshInstance3D@6" type="MeshInstance3D" parent="Zone05_CampProps/BarricadeBlockout_2" unique_id=1924818146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+material_override = ExtResource("11_1dqwf")
+mesh = SubResource("BoxMesh_ephjv")
+
+[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="Zone05_CampProps/BarricadeBlockout_2" unique_id=886271500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_emrcv")

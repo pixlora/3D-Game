@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/mat_boss_arena_flagstone.tres" id="1_q8ukj"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallParapet.tscn" id="2_iy1gm"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallIntact.tscn" id="3_lxw47"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinBrokenPillar.tscn" id="4_3pwfk"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/BrazierStanding.tscn" id="5_pl066"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/GateAncientRuined.tscn" id="6_3is83"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueGuardianBroken.tscn" id="7_armyt"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinArchway.tscn" id="8_emv4j"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/BossFogGate.tscn" id="9_h7qpg"]
+[ext_resource type="Script" path="res://scripts/levels/boss_fog_gate.gd" id="10_imcih"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/ForestSpores.tscn" id="11_b0vxl"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BrambleWarden.tscn" id="12_sbiko"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r5r50"]
+top_radius = 22.5
+bottom_radius = 23.2
+height = 0.5
+radial_segments = 48
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n3hkj"]
+height = 0.5
+radius = 22.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kfntr"]
+size = Vector3(18, 4.5, 4.5)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_g2v0r"]
+vertices = PackedVector3Array(-19.25, 4.4, -82.25, -17.25, 4.4, -79.25, -15.25, 4.4, -77, 10.75, 4.4, -73.75, 13.75, 4.4, -75.75, 16, 4.4, -77.75, 19.25, 4.4, -82.25, 3, 4.4, -71.25, 6.5, 4.4, -72, 19.25, 4.4, -103.75, 17.25, 4.4, -106.75, 15.25, 4.4, -109, -10.75, 4.4, -112.25, -13.75, 4.4, -110.25, -16, 4.4, -108.25, -19.25, 4.4, -103.75, -3, 4.4, -114.75, -6.5, 4.4, -114, -21.75, 4.4, -96, -21.75, 4.4, -90, -21, 4.4, -86.5, -21, 4.4, -99.5, -10.75, 4.4, -73.75, -6.5, 4.4, -72, -3, 4.4, -71.25, 10.75, 4.4, -112.25, 3, 4.4, -114.75, 21.75, 4.4, -96, 21, 4.4, -86.5, 21.75, 4.4, -90, 21, 4.4, -99.5, 6.5, 4.4, -114)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 8), PackedInt32Array(5, 8, 7), PackedInt32Array(5, 7, 6), PackedInt32Array(11, 10, 9), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 17), PackedInt32Array(14, 17, 16), PackedInt32Array(14, 16, 15), PackedInt32Array(21, 15, 18), PackedInt32Array(18, 15, 19), PackedInt32Array(19, 15, 20), PackedInt32Array(20, 15, 0), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 2), PackedInt32Array(24, 2, 7), PackedInt32Array(7, 2, 0), PackedInt32Array(11, 9, 25), PackedInt32Array(25, 9, 27), PackedInt32Array(25, 27, 26), PackedInt32Array(26, 27, 16), PackedInt32Array(28, 6, 29), PackedInt32Array(29, 6, 27), PackedInt32Array(9, 30, 27), PackedInt32Array(26, 31, 25), PackedInt32Array(6, 7, 27), PackedInt32Array(27, 7, 0), PackedInt32Array(27, 0, 15), PackedInt32Array(27, 15, 16)]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"nav_source"
+cell_height = 0.2
+agent_height = 2.6
+agent_radius = 0.65
+agent_max_climb = 0.45
+agent_max_slope = 38.0
+filter_baking_aabb = AABB(-25, 2, -116, 50, 10, 46)
+
+[node name="BossArena" type="Node3D" unique_id=1007349707]
+
+[node name="BossTempleSlabBlockout_Temp" type="StaticBody3D" parent="." unique_id=1349311018 groups=["nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -93)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BossFlagstoneDiscMesh" type="MeshInstance3D" parent="BossTempleSlabBlockout_Temp" unique_id=1854318282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+material_override = ExtResource("1_q8ukj")
+mesh = SubResource("CylinderMesh_r5r50")
+
+[node name="BossFlagstoneCollision" type="CollisionShape3D" parent="BossTempleSlabBlockout_Temp" unique_id=225297328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+shape = SubResource("CylinderShape3D_n3hkj")
+
+[node name="ArenaPerimeterRing" type="Node3D" parent="." unique_id=655999176]
+
+[node name="ArenaRingWall_02" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1995127246 instance=ExtResource("2_iy1gm")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 15.273506, 3.95, -77.726494)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_03" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=567617106 instance=ExtResource("3_lxw47")]
+transform = Transform3D(0.38268343, 0, 0.9238795, 0, 1, 0, -0.9238795, 0, 0.38268343, 19.955797, 3.95, -84.73404)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaPillar_03" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=190131646 instance=ExtResource("4_3pwfk")]
+transform = Transform3D(0.38268343, 0, 0.9238795, 0, 1, 0, -0.9238795, 0, 0.38268343, 18.108038, 3.96, -85.499405)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_04" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1653456489 instance=ExtResource("2_iy1gm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.6, 3.95, -93)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_05" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1812698579 instance=ExtResource("3_lxw47")]
+transform = Transform3D(-0.3826834, 0, 0.92387956, 0, 1, 0, -0.92387956, 0, -0.3826834, 19.955797, 3.95, -101.26596)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_06" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1720868479 instance=ExtResource("2_iy1gm")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 15.273506, 3.95, -108.273506)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaPillar_06" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1900817981 instance=ExtResource("4_3pwfk")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 13.859293, 3.96, -106.85929)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_10" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1164202969 instance=ExtResource("2_iy1gm")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -15.273506, 3.95, -108.273506)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_11" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=663932367 instance=ExtResource("3_lxw47")]
+transform = Transform3D(-0.38268358, 0, -0.9238795, 0, 1, 0, 0.9238795, 0, -0.38268358, -19.955797, 3.95, -101.26596)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_12" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1996585785 instance=ExtResource("2_iy1gm")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -21.6, 3.95, -93)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaPillar_12" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1014788440 instance=ExtResource("4_3pwfk")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -19.6, 3.96, -93)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_13" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=320826557 instance=ExtResource("3_lxw47")]
+transform = Transform3D(0.3826836, 0, -0.92387944, 0, 1, 0, 0.92387944, 0, 0.3826836, -19.955797, 3.95, -84.73404)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaRingWall_14" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1195518701 instance=ExtResource("2_iy1gm")]
+transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, 0.70710665, -15.273506, 3.95, -77.726494)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaBrazier_0" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1207262821 instance=ExtResource("5_pl066")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 3.98, -76.54552)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaBrazier_1" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=186543186 instance=ExtResource("5_pl066")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.98, -93)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaBrazier_2" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=724742491 instance=ExtResource("5_pl066")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 3.98, -109.45448)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaBrazier_3" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1879906632 instance=ExtResource("5_pl066")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3.98, -109.45448)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaBrazier_4" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=1913743003 instance=ExtResource("5_pl066")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3.98, -93)
+collision_layer = 65
+collision_mask = 0
+
+[node name="ArenaBrazier_5" type="StaticBody3D" parent="ArenaPerimeterRing" unique_id=376561594 instance=ExtResource("5_pl066")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3.98, -76.54552)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BossSouthGate" type="StaticBody3D" parent="." unique_id=2066915794 instance=ExtResource("6_3is83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.92, -71)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BossGateStatue_W" type="StaticBody3D" parent="." unique_id=1014187562 instance=ExtResource("7_armyt")]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -6.2, 3.95, -69.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BossGateStatue_E" type="StaticBody3D" parent="." unique_id=918403695 instance=ExtResource("7_armyt")]
+transform = Transform3D(0.95105654, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.95105654, 6.2, 3.95, -69.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BossNorthExitArch" type="StaticBody3D" parent="." unique_id=532038196 instance=ExtResource("8_emv4j")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 3.92, -114.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="BossFogGate" type="Node3D" parent="." unique_id=1013309789 node_paths=PackedStringArray("fog_mesh", "blocker_shape") instance=ExtResource("9_h7qpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -71.2)
+script = ExtResource("10_imcih")
+fog_mesh = NodePath("FogMesh")
+blocker_shape = NodePath("BlockerBody/BlockerShape")
+
+[node name="BossTriggerArea" type="Area3D" parent="." unique_id=2096623575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -75.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="TriggerShape" type="CollisionShape3D" parent="BossTriggerArea" unique_id=811419758]
+shape = SubResource("BoxShape3D_kfntr")
+
+[node name="BossSpores" type="Node3D" parent="." unique_id=459605423 instance=ExtResource("11_b0vxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -93)
+
+[node name="BossSpawn" type="Marker3D" parent="." unique_id=709002608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -100)
+
+[node name="BossStandIn_BrambleWarden" type="CharacterBody3D" parent="." unique_id=1883798535 instance=ExtResource("12_sbiko")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 4, -100)
+collision_layer = 4
+collision_mask = 7
+
+[node name="BossArenaNavRegion" type="NavigationRegion3D" parent="." unique_id=1029164622]
+navigation_mesh = SubResource("NavigationMesh_g2v0r")

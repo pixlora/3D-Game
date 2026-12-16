@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/CorruptedWarrior.tscn" id="1_3nfhk"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BrambleWarden.tscn" id="2_f55xr"]
+
+[sub_resource type="Curve3D" id="Curve3D_oya0x"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 1.5902961, 52, 0, 0, 0, 0, 0, 0, 4.5, 1.4920728, 48, 0, 0, 0, 0, 0, 0, 1, 1.4866976, 44, 0, 0, 0, 0, 0, 0, -3, 1.6076403, 48, 0, 0, 0, 0, 0, 0, 0, 1.5902961, 52),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_3ybso"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 8, 1.0034828, -34, 0, 0, 0, 0, 0, 0, -2, 1.0223923, -38, 0, 0, 0, 0, 0, 0, -2, 1.043219, -46, 0, 0, 0, 0, 0, 0, 10, 1.0028669, -44, 0, 0, 0, 0, 0, 0, 8, 1.0034828, -34),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_kmhl5"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -38, 1.4949869, -45, 0, 0, 0, 0, 0, 0, -46, 1.4987491, -49, 0, 0, 0, 0, 0, 0, -50, 1.4953451, -42, 0, 0, 0, 0, 0, 0, -38, 1.4949869, -45),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="VerdantEnemySpawns" type="Node3D" unique_id=1218882060]
+
+[node name="Zone02_Encounters" type="Node3D" parent="." unique_id=697814422]
+
+[node name="Spawn_CW_Z02_Scout" type="Marker3D" parent="Zone02_Encounters" unique_id=1549272323]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 1.5320072, 48)
+
+[node name="CW_Z02_Scout" type="CharacterBody3D" parent="Zone02_Encounters" unique_id=818930391 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 1.5320072, 48)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z02_Pair_A" type="Marker3D" parent="Zone02_Encounters" unique_id=817866601]
+transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, 11, 0.74653304, 29)
+
+[node name="CW_Z02_Pair_A" type="CharacterBody3D" parent="Zone02_Encounters" unique_id=2077615338 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-0.90630776, 0, 0.42261833, 0, 1, 0, -0.42261833, 0, -0.90630776, 11, 0.74653304, 29)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z02_Pair_B" type="Marker3D" parent="Zone02_Encounters" unique_id=1600370543]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 14.5, 0.6921508, 27.5)
+
+[node name="CW_Z02_Pair_B" type="CharacterBody3D" parent="Zone02_Encounters" unique_id=708182253 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 14.5, 0.6921508, 27.5)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Patrol_Z02_Clearing" type="Path3D" parent="Zone02_Encounters" unique_id=1539330274]
+curve = SubResource("Curve3D_oya0x")
+
+[node name="Zone03_BridgeAmbush" type="Node3D" parent="." unique_id=131841144]
+
+[node name="Spawn_CW_Z03_BridgeGuard" type="Marker3D" parent="Zone03_BridgeAmbush" unique_id=1617786322]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 22, 0.0368878, -12)
+
+[node name="CW_Z03_BridgeGuard" type="CharacterBody3D" parent="Zone03_BridgeAmbush" unique_id=1221797177 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 22, 0.0368878, -12)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z03_AmbushFlank" type="Marker3D" parent="Zone03_BridgeAmbush" unique_id=811589778]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 14, 0.4938251, -16)
+
+[node name="CW_Z03_AmbushFlank" type="CharacterBody3D" parent="Zone03_BridgeAmbush" unique_id=542102298 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 14, 0.4938251, -16)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z03_GrottoGuardian" type="Marker3D" parent="Zone03_BridgeAmbush" unique_id=768899636]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 46.5, -4, 4)
+
+[node name="CW_Z03_GrottoGuardian" type="CharacterBody3D" parent="Zone03_BridgeAmbush" unique_id=371248533 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 46.5, -4, 4)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Zone04_Ruins" type="Node3D" parent="." unique_id=2027250671]
+
+[node name="Spawn_CW_Z04_Courtyard_A" type="Marker3D" parent="Zone04_Ruins" unique_id=1317327315]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 1, -36)
+
+[node name="CW_Z04_Courtyard_A" type="CharacterBody3D" parent="Zone04_Ruins" unique_id=1436207032 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 1, -36)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z04_Courtyard_B" type="Marker3D" parent="Zone04_Ruins" unique_id=1367594190]
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, -4, 1, -44)
+
+[node name="CW_Z04_Courtyard_B" type="CharacterBody3D" parent="Zone04_Ruins" unique_id=1722503273 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, -4, 1, -44)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_BW_Z04_SanctuarySentinel" type="Marker3D" parent="Zone04_Ruins" unique_id=771458560]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 2.5, -51.5)
+
+[node name="BW_Z04_SanctuarySentinel" type="CharacterBody3D" parent="Zone04_Ruins" unique_id=951162033 instance=ExtResource("2_f55xr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 2.5, -51.5)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Patrol_Z04_Nave" type="Path3D" parent="Zone04_Ruins" unique_id=1400698391]
+curve = SubResource("Curve3D_3ybso")
+
+[node name="Zone05_Camp" type="Node3D" parent="." unique_id=847248624]
+
+[node name="Spawn_CW_Z05_Perimeter_E" type="Marker3D" parent="Zone05_Camp" unique_id=20133744]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38, 1.4949869, -45)
+
+[node name="CW_Z05_Perimeter_E" type="CharacterBody3D" parent="Zone05_Camp" unique_id=441171331 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38, 1.4949869, -45)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z05_Campfire" type="Marker3D" parent="Zone05_Camp" unique_id=1349289363]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -56, 1.5017748, -48)
+
+[node name="CW_Z05_Campfire" type="CharacterBody3D" parent="Zone05_Camp" unique_id=1364183293 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -56, 1.5017748, -48)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_CW_Z05_SouthAmbush" type="Marker3D" parent="Zone05_Camp" unique_id=371280947]
+transform = Transform3D(-0.99619466, 0, 0.08715588, 0, 1, 0, -0.08715588, 0, -0.99619466, -62, 1.4967121, -34)
+
+[node name="CW_Z05_SouthAmbush" type="CharacterBody3D" parent="Zone05_Camp" unique_id=926835059 instance=ExtResource("1_3nfhk")]
+transform = Transform3D(-0.99619466, 0, 0.08715588, 0, 1, 0, -0.08715588, 0, -0.99619466, -62, 1.4967121, -34)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Spawn_BW_Z05_CampLeader" type="Marker3D" parent="Zone05_Camp" unique_id=1694226470]
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, -70, 1.7167529, -56)
+
+[node name="BW_Z05_CampLeader" type="CharacterBody3D" parent="Zone05_Camp" unique_id=1273393005 instance=ExtResource("2_f55xr")]
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, -70, 1.7167529, -56)
+collision_layer = 4
+collision_mask = 7
+
+[node name="Patrol_Z05_Perimeter" type="Path3D" parent="Zone05_Camp" unique_id=335870775]
+curve = SubResource("Curve3D_kmhl5")

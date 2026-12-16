@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_iy1bb"]
+rayleigh_coefficient = 2.2
+mie_coefficient = 0.008
+mie_eccentricity = 0.82
+turbidity = 8.5
+sun_disk_scale = 1.2
+ground_color = Color(0.11, 0.14, 0.11, 1)
+energy_multiplier = 1.05
+
+[sub_resource type="Sky" id="Sky_x1muk"]
+sky_material = SubResource("PhysicalSkyMaterial_iy1bb")
+
+[sub_resource type="Environment" id="Environment_sjvia"]
+background_mode = 2
+sky = SubResource("Sky_x1muk")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.85
+reflected_light_source = 2
+tonemap_mode = 4
+ssr_enabled = true
+ssr_max_steps = 32
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.5
+ssao_light_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.25
+glow_hdr_threshold = 1.35
+fog_enabled = true
+fog_light_color = Color(0.431, 0.51, 0.482, 1)
+fog_density = 0.0045
+fog_aerial_perspective = 0.45
+fog_sky_affect = 0.28
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+volumetric_fog_albedo = Color(0.722, 0.784, 0.745, 1)
+volumetric_fog_anisotropy = 0.65
+volumetric_fog_length = 90.0
+
+[sub_resource type="FogMaterial" id="FogMaterial_46n86"]
+density = 0.045
+albedo = Color(0.72, 0.8, 0.76, 1)
+
+[sub_resource type="FogMaterial" id="FogMaterial_042nu"]
+density = 0.038
+albedo = Color(0.72, 0.8, 0.76, 1)
+
+[sub_resource type="FogMaterial" id="FogMaterial_08y55"]
+density = 0.055
+albedo = Color(0.72, 0.8, 0.76, 1)
+
+[sub_resource type="ArrayOccluder3D" id="ArrayOccluder3D_2ntns"]
+vertices = PackedVector3Array(-42, -2, -22, -2, -2, -22, -2, 12, -22, -42, 12, -22, -35, 0, -68, -16, 0, -68, -16, 14, -68, -35, 14, -68, 16, 0, -68, 38, 0, -68, 38, 14, -68, 16, 14, -68)
+indices = PackedInt32Array(0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11)
+
+[node name="VerdantValeLighting" type="Node3D" unique_id=28675725]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1224703707]
+environment = SubResource("Environment_sjvia")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1277982616]
+transform = Transform3D(0.6156615, -0.36994863, 0.6957722, 0, 0.88294756, 0.46947157, -0.7880107, -0.2890356, 0.5435968, 0, 32, 0)
+light_color = Color(1, 0.89, 0.729, 1)
+light_energy = 2.6
+light_angular_distance = 0.65
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_blur = 1.6
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 160.0
+
+[node name="FogVolume_RiverGorge" type="FogVolume" parent="." unique_id=528202682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -2.5, 2)
+size = Vector3(56, 12, 34)
+material = SubResource("FogMaterial_46n86")
+
+[node name="FogVolume_BossArena" type="FogVolume" parent="." unique_id=1735076984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -93)
+size = Vector3(46, 5, 46)
+material = SubResource("FogMaterial_042nu")
+
+[node name="FogVolume_HiddenGrotto" type="FogVolume" parent="." unique_id=1568046757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, -2.5, 5.5)
+size = Vector3(16, 6, 16)
+material = SubResource("FogMaterial_08y55")
+
+[node name="ReflectionProbe_RiverEast" type="ReflectionProbe" parent="." unique_id=1334498468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 2, 0)
+size = Vector3(48, 24, 36)
+box_projection = true
+
+[node name="ReflectionProbe_RiverWest" type="ReflectionProbe" parent="." unique_id=632834767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -2)
+size = Vector3(44, 22, 34)
+box_projection = true
+
+[node name="ReflectionProbe_AncientRuins" type="ReflectionProbe" parent="." unique_id=1626053473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, -46)
+size = Vector3(64, 24, 52)
+box_projection = true
+
+[node name="ValleyRidgeOccluders" type="OccluderInstance3D" parent="." unique_id=163595780]
+occluder = SubResource("ArrayOccluder3D_2ntns")

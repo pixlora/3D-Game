@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" load_steps=11 format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain_verdant_splat.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_forest/soil_forest_albedo.png" id="2_soil_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_forest/soil_forest_normal.png" id="3_soil_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_forest/soil_forest_orm.png" id="4_soil_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_albedo.png" id="5_rock_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_normal.png" id="6_rock_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_orm.png" id="7_rock_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_albedo.png" id="8_stone_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_normal.png" id="9_stone_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_orm.png" id="10_stone_orm"]
+
+[resource]
+resource_name = "MatTerrainVerdant"
+shader = ExtResource("1_shader")
+shader_parameter/soil_albedo = ExtResource("2_soil_alb")
+shader_parameter/soil_normal = ExtResource("3_soil_nrm")
+shader_parameter/soil_orm = ExtResource("4_soil_orm")
+shader_parameter/rock_albedo = ExtResource("5_rock_alb")
+shader_parameter/rock_normal = ExtResource("6_rock_nrm")
+shader_parameter/rock_orm = ExtResource("7_rock_orm")
+shader_parameter/stone_albedo = ExtResource("8_stone_alb")
+shader_parameter/stone_normal = ExtResource("9_stone_nrm")
+shader_parameter/stone_orm = ExtResource("10_stone_orm")
+shader_parameter/uv_scale_soil = 0.28
+shader_parameter/uv_scale_rock = 0.24
+shader_parameter/uv_scale_road = 0.36
+shader_parameter/normal_depth = 1.25
+shader_parameter/wet_level_y = -3.2

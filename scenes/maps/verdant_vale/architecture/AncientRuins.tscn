@@ -1,0 +1,232 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueKneelingMossy.tscn" id="1_ffan5"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallSegment.tscn" id="2_q00ny"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinBrokenPillar.tscn" id="3_1x738"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinPillarFallen.tscn" id="4_0kggu"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallIntact.tscn" id="5_p3tk0"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallCorner.tscn" id="6_xrebm"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallParapet.tscn" id="7_t5c2h"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinArchway.tscn" id="8_ph3nn"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinPillarIntact.tscn" id="9_n6eve"]
+[ext_resource type="Material" path="res://materials/mat_env_stone_ruins.tres" id="10_knqbk"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueGuardianBroken.tscn" id="11_pg14v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_45kev"]
+size = Vector3(11, 1.5, 9.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7t3jg"]
+size = Vector3(11, 1.5, 9.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5l6vy"]
+size = Vector3(6.4, 0.375, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l46px"]
+size = Vector3(6.4, 0.375, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6bha7"]
+size = Vector3(6.4, 0.375, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a2ul8"]
+size = Vector3(6.4, 0.375, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fulx2"]
+points = PackedVector3Array(-3.2, 0, 8.2, 3.2, 0, 8.2, 3.2, 1.5, 4.75, -3.2, 1.5, 4.75, -3.2, 0, 4.75, 3.2, 0, 4.75)
+
+[node name="AncientRuins" type="Node3D" unique_id=1813406177]
+
+[node name="Zone02_RoadsideRuins" type="Node3D" parent="." unique_id=1103924151]
+
+[node name="ShrineStatueKneeling" type="StaticBody3D" parent="Zone02_RoadsideRuins" unique_id=869880215 instance=ExtResource("1_ffan5")]
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, -4.5, 2.0727298, 42)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RoadbendWall_1" type="StaticBody3D" parent="Zone02_RoadsideRuins" unique_id=1992722645 instance=ExtResource("2_q00ny")]
+transform = Transform3D(0.37460664, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, 0.37460664, 13.5, 0.63434803, 29.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="RoadbendPillar_1" type="StaticBody3D" parent="Zone02_RoadsideRuins" unique_id=1532111711 instance=ExtResource("3_1x738")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.6936157, 31)
+collision_layer = 65
+collision_mask = 0
+
+[node name="FallenPathPillar" type="StaticBody3D" parent="Zone02_RoadsideRuins" unique_id=1731367651 instance=ExtResource("4_0kggu")]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -1.5, 1.9129266, 60)
+collision_mask = 0
+
+[node name="Zone04_TempleCourtyard" type="Node3D" parent="." unique_id=984583029]
+
+[node name="CourtyardWall_00" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=12994577 instance=ExtResource("5_p3tk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.9006698, -28)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_01" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=423610517 instance=ExtResource("2_q00ny")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.8985145, -28)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_02" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=2042676552 instance=ExtResource("5_p3tk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.74271464, -28)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_03" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1950801745 instance=ExtResource("2_q00ny")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.9167279, -28)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_04" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1277341707 instance=ExtResource("2_q00ny")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.5, 0.9097874, -36)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_05" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=2025869134 instance=ExtResource("5_p3tk0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.5, 0.8941742, -55)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_06" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1823107523 instance=ExtResource("6_xrebm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 5.435615, -64)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_07" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1971047000 instance=ExtResource("2_q00ny")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.5, 1.5159308, -36)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_08" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=2018927963 instance=ExtResource("5_p3tk0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.5, 1.8595827, -56)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_09" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=645681222 instance=ExtResource("5_p3tk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.11842, -64.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_10" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1866546737 instance=ExtResource("5_p3tk0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.645106, -64.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CourtyardWall_11" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=49315751 instance=ExtResource("7_t5c2h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.866686, -48)
+collision_layer = 65
+collision_mask = 0
+
+[node name="WestCampArchway" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1960756033 instance=ExtResource("8_ph3nn")]
+transform = Transform3D(-5.0268095e-08, 0, 1.15, 0, 1.15, 0, -1.15, 0, -5.0268095e-08, -14.5, 1.0560571, -46)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NorthCausewayArchway" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=2086328773 instance=ExtResource("8_ph3nn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 6, 1.4648923, -63)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_00" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=652451980 instance=ExtResource("9_n6eve")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.9405455, -34)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_01" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1657994129 instance=ExtResource("3_1x738")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -3, 0.9717836, -44)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_02" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1384330930 instance=ExtResource("9_n6eve")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 15, 0.93144196, -34)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_03" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1786647102 instance=ExtResource("9_n6eve")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 15, 0.93275267, -44)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_04" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=186115675 instance=ExtResource("9_n6eve")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -1, 0.93601793, -56)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_05" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1458640503 instance=ExtResource("3_1x738")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 13, 0.9111524, -56)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NavePillar_06" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=236258011 instance=ExtResource("4_0kggu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.5, 1.7019035, -40)
+collision_mask = 0
+
+[node name="TempleDaisBlockout_Temp" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1370569471 groups=["nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -52)
+collision_layer = 65
+collision_mask = 0
+
+[node name="DaisSlabMesh" type="MeshInstance3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1154678528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = ExtResource("10_knqbk")
+mesh = SubResource("BoxMesh_45kev")
+
+[node name="DaisSlabCollision" type="CollisionShape3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1843182338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_7t3jg")
+
+[node name="Step_0" type="MeshInstance3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1119981946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1875, 7.3)
+material_override = ExtResource("10_knqbk")
+mesh = SubResource("BoxMesh_5l6vy")
+
+[node name="Step_1" type="MeshInstance3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1169215002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5625, 6.45)
+material_override = ExtResource("10_knqbk")
+mesh = SubResource("BoxMesh_l46px")
+
+[node name="Step_2" type="MeshInstance3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1028471349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9375, 5.6)
+material_override = ExtResource("10_knqbk")
+mesh = SubResource("BoxMesh_6bha7")
+
+[node name="Step_3" type="MeshInstance3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1696803775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3125, 4.75)
+material_override = ExtResource("10_knqbk")
+mesh = SubResource("BoxMesh_a2ul8")
+
+[node name="DaisRampCollision" type="CollisionShape3D" parent="Zone04_TempleCourtyard/TempleDaisBlockout_Temp" unique_id=1110271138]
+shape = SubResource("ConvexPolygonShape3D_fulx2")
+
+[node name="TempleGuardianStatue" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=630379614 instance=ExtResource("11_pg14v")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 6, 2.45, -54.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NaveStatue_W" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1486336633 instance=ExtResource("1_ffan5")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 0.9390437, -41)
+collision_layer = 65
+collision_mask = 0
+
+[node name="NaveStatue_E" type="StaticBody3D" parent="Zone04_TempleCourtyard" unique_id=1700632888 instance=ExtResource("1_ffan5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.5, 0.9218759, -41)
+collision_layer = 65
+collision_mask = 0
+
+[node name="Zone05_CampRuinStubs" type="Node3D" parent="." unique_id=1391271169]
+
+[node name="CampStub_1" type="StaticBody3D" parent="Zone05_CampRuinStubs" unique_id=1960722704 instance=ExtResource("2_q00ny")]
+transform = Transform3D(0.8480481, 0, 0.52991927, 0, 1, 0, -0.52991927, 0, 0.8480481, -44, 1.3448485, -37)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CampStub_2" type="StaticBody3D" parent="Zone05_CampRuinStubs" unique_id=925673796 instance=ExtResource("6_xrebm")]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, -68, 1.3859249, -40)
+collision_layer = 65
+collision_mask = 0
+
+[node name="CampStub_Pillar" type="StaticBody3D" parent="Zone05_CampRuinStubs" unique_id=918815469 instance=ExtResource("3_1x738")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 1.4709777, -58)
+collision_layer = 65
+collision_mask = 0

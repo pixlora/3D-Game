@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/boss_fog_gate.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "MatBossFogGate"
+shader = ExtResource("1_shader")
+shader_parameter/mist_color = Color(0.22, 0.38, 0.3, 1)
+shader_parameter/core_glow = Color(0.55, 0.68, 0.38, 1)
+shader_parameter/swirl_speed = 0.45

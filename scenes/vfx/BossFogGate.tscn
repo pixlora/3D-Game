@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/boss_fog_gate.gd" id="1_script"]
+[ext_resource type="Material" path="res://materials/mat_boss_fog_gate.tres" id="2_mat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_fog"]
+material = ExtResource("2_mat")
+size = Vector2(4.4, 5.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(4.5, 5.2, 0.6)
+
+[node name="BossFogGate" type="Node3D" node_paths=PackedStringArray("fog_mesh", "blocker_shape")]
+script = ExtResource("1_script")
+fog_mesh = NodePath("FogMesh")
+blocker_shape = NodePath("BlockerBody/BlockerShape")
+
+[node name="FogMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_fog")
+
+[node name="BlockerBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape3D" parent="BlockerBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("BoxShape3D_blocker")
+disabled = true

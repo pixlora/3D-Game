@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://shaders/water_river_pbr.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_normal.png" id="2_nrm_a"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil_forest/soil_forest_normal.png" id="3_nrm_b"]
+
+[resource]
+resource_name = "MatWaterRiver"
+shader = ExtResource("1_shader")
+shader_parameter/normal_tex_a = ExtResource("2_nrm_a")
+shader_parameter/normal_tex_b = ExtResource("3_nrm_b")
+shader_parameter/shallow_color = Color(0.18, 0.39, 0.33, 1)
+shader_parameter/deep_color = Color(0.05, 0.16, 0.145, 1)
+shader_parameter/foam_color = Color(0.84, 0.88, 0.87, 1)
+shader_parameter/flow_speed = 0.09
+shader_parameter/normal_scale = 0.6
+shader_parameter/absorption_depth = 1.35
+shader_parameter/foam_depth = 0.48

@@ -198,9 +198,8 @@
 - **Rigging Requirements:** Full bespoke `Skeleton3D` with multi-limb/antler/root chains and attack sockets.
 - **Animation Requirements:** Arena Intro Roar, Heavy Slam, Sweeping Arc, Root Eruption Cast, Phase 2 Enrage Transition, Stagger/Kneel, Death Collapse.
 - **Export Format:** `.glb`
-- **Godot Integration Requirements:** Boss `CharacterBody3D` (Layer 3), multi-zone `Hitbox`/`Hurtbox`, boss health-bar signal hookup in `VerdantVale/boss_arena/`.
 - **Priority:** `P1` *(Phase 5 Vertical Slice)*
-- **Production Status:** `PLANNED`
+- **Production Status:** `PLANNED (Temporary BrambleWarden 1.25x stand-in active at BossArena/BossStandIn_BrambleWarden; bespoke GLB pending)`
 
 ### `CHR-BOS-002` — Aether Sanctum Final Boss (Sovereign of the Aether)
 - **Category:** Boss Character
@@ -424,6 +423,51 @@
 - **Priority:** `P0`
 - **Production Status:** `INTEGRATED` *(`mossy_boulder_a/b/c/d.glb` + `.tscn` wired to `mat_stone_mossy.tres` world-up triplanar moss shader landed)*
 
+### `ENV-CLF-001` — Modular Mossy Forest Cliff & Ravine Wall Kit (3 Variants)
+- **Category:** Environment
+- **Description:** Stratified wet granite cliff walls and ravine slabs (`8–16 m` tall) used to naturally bound Verdant Vale, frame the Zone 03 waterfall gorge, and enclose the Zone 06 Boss Arena.
+- **Visual Style:** Photorealistic layered shale/granite rock strata with heavy top-ledge moss (*Black Myth: Wukong* / *Elden Ring*).
+- **Modeling Requirements:** 3 modular interlocking cliff faces (`10k–16k` tris each), solid backfaces optional only if recessed, clean LOD0–LOD2.
+- **Texture Requirements:** World-space triplanar rock + moss (`MAT-STN-001`) so scaled/rotated cliffs keep consistent texel density.
+- **Material Requirements:** `materials/mat_stone_mossy.tres` (`shaders/stone_moss_triplanar.gdshader`).
+- **Recommended Resolution:** `1024×1024`–`2048×2048` tileable.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** None.
+- **Export Format:** `.glb`
+- **Godot Integration Requirements:** `.tscn` with simplified `ConcavePolygonShape3D` (Layer 1 + Layer 7) and `OccluderInstance3D` support.
+- **Priority:** `P0` *(Phase 3 Verdant Vale)*
+- **Production Status:** `PLANNED (Temporary Godot blockout active in VerdantTerrain/PerimeterCliffBlockouts_Temp using triplanar MossyBoulder instances)`
+
+### `ENV-CAV-001` — Hidden Grotto Cave Arch & Interior Rock Tunnel Kit
+- **Category:** Environment
+- **Description:** Wet granite cave entrance arch and modular interior rock tunnel segments for the Zone 03 Hidden Riverbank Cave behind the waterfall mist.
+- **Visual Style:** Damp, dark moss-rimmed granite cavern with dripping mineral streaks.
+- **Modeling Requirements:** 1 entrance arch (`6 m` wide × `4.5 m` tall) + 2 curving tunnel segments (`8 m` length) with unobstructed `3.5 m` headroom for the camera `SpringArm3D`.
+- **Texture Requirements:** Shared wet granite / mossy stone triplanar textures.
+- **Material Requirements:** `MAT-STN-001` with lower roughness (`0.35–0.65`) for damp cave walls.
+- **Recommended Resolution:** `1024×1024` tileable.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** None.
+- **Export Format:** `.glb`
+- **Godot Integration Requirements:** Layer 1 + Layer 7 collision; paired with interior `ReflectionProbe` and `OccluderInstance3D`.
+- **Priority:** `P1` *(Phase 3 Verdant Vale)*
+- **Production Status:** `PLANNED (Temporary Godot blockout active in StoneBridge/HiddenGrottoBlockout_Temp with >= 2.6m overhead clearance)`
+
+### `ENV-WAT-001` — Verdant Vale River Ribbon Mesh & Waterfall Sheet Kit
+- **Category:** Environment
+- **Description:** Flowing river surface mesh following the Zone 03 gorge (`Y = -5.5 m`) plus a `14 m` vertical waterfall cascade sheet and plunge-pool foam ring.
+- **Visual Style:** Clear, dark-tinted mountain forest water with physically realistic Fresnel reflections, refracted riverbed pebbles, and turbulent whitewater foam.
+- **Modeling Requirements:** UV-aligned flow ribbon (`UV.y` along current direction) for river and waterfall curve; `1k–3k` tris.
+- **Texture Requirements:** Dual scrolling normal maps + foam noise mask (`1024×1024`).
+- **Material Requirements:** `MAT-WAT-001` (`shaders/water_river_pbr.gdshader`).
+- **Recommended Resolution:** `1024×1024`.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** UV-scroll shader animation.
+- **Export Format:** `.glb` + `.gdshader`
+- **Godot Integration Requirements:** Non-colliding visual mesh; deep water boundary handled via `Area3D` hazard volume.
+- **Priority:** `P0` *(Phase 3 Verdant Vale)*
+- **Production Status:** `PLANNED (Procedural Godot meshes vv_river_ribbon.res & vv_waterfall_sheet.res active with production MAT-WAT-001 shader; bespoke Blender kit pending)`
+
 ---
 
 ## H. Architecture
@@ -503,6 +547,21 @@
 - **Priority:** `P0`
 - **Production Status:** `INTEGRATED` *(`ruin_archway.glb` + `gate_ancient_ruined.glb` + `GateAncientRuined.tscn` landed)*
 
+### `ARC-TMP-001` — Ruined Sylvan Temple Dais, Steps & Fractured Flagstone Slabs
+- **Category:** Architecture
+- **Description:** Raised circular/rectangular stone dais (`1.5 m` elevation), broad worn stone steps, and cracked mossy flagstone floor tiles for Zone 04 (Ancient Ruins) and Zone 06 (Boss Arena).
+- **Visual Style:** Eroded ancient ashlar slabs with root-heaved cracks, beveled worn edges, and moss seams.
+- **Modeling Requirements:** `4 m × 4 m` modular flagstone slabs + `6 m` wide step flights; flat/smooth walkable top surface for jitter-free melee combat.
+- **Texture Requirements:** Shared `stone_ruins` + mossy seam trim.
+- **Material Requirements:** `MAT-STN-002` / `MAT-STN-001`.
+- **Recommended Resolution:** `1024×1024`–`2048×2048`.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** None.
+- **Export Format:** `.glb`
+- **Godot Integration Requirements:** Smooth ramp `BoxShape3D` / `ConvexPolygonShape3D` colliders (Layer 1 + Layer 7).
+- **Priority:** `P0` *(Phase 3 Verdant Vale)*
+- **Production Status:** `PLANNED (Temporary Godot blockout active as TempleDaisBlockout_Temp in AncientRuins and BossTempleSlabBlockout_Temp with mat_boss_arena_flagstone.tres in BossArena)`
+
 ### `ARC-HUB-001` — Elarion Kingdom Modular Castle & Town Kit
 - **Category:** Architecture
 - **Description:** Half-timber medieval houses, castle curtain walls, towers, marketplaces, cobbled plazas, and stone fountain for Elarion Hub.
@@ -567,6 +626,36 @@
 - **Priority:** `P1`
 - **Production Status:** `PLANNED`
 
+### `PRP-CMP-001` — Corrupted Enemy Camp Kit (Barricades, Stakes, Banners, Campfire Pit)
+- **Category:** Props
+- **Description:** Hostile medieval encampment dressing for Zone 05: lashed timber barricades, sharpened defense stakes, tattered woven banners on iron/wood poles, stone-ringed campfire pit, and a broken supply cart.
+- **Visual Style:** Rugged, weathered, charred wood and rusted iron with damp frayed cloth (*Elden Ring* / *Final Fantasy XVI*).
+- **Modeling Requirements:** 5 modular prop meshes (`800–3,000` tris each), grounded pivots at `Y = 0`.
+- **Texture Requirements:** Reuse `MAT-WOD-001`, `MAT-MTL-001`, `MAT-CLH-001`.
+- **Material Requirements:** Shared `.tres` materials; optional subtle vertex wind on banners.
+- **Recommended Resolution:** `1024×1024`.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** Optional shader cloth sway on banners.
+- **Export Format:** `.glb`
+- **Godot Integration Requirements:** `BoxShape3D` / `ConvexPolygonShape3D` (Layer 1 only on low barricades; Layer 1+7 on tall poles/carts); campfire pairs with `TorchFire.tscn`.
+- **Priority:** `P0` *(Phase 3 Verdant Vale)*
+- **Production Status:** `PLANNED (Temporary Godot campfire ring & shadow light CampfirePitBlockout_Temp + crates/barrels active in ForestProps)`
+
+### `PRP-LOR-001` — Environmental Storytelling Pack (Shattered Shields, Waystone, Fallen Knight Remains)
+- **Category:** Props
+- **Description:** Narrative dressing for Verdant Vale: half-buried dented heater shields, broken sword hilts, carved mossy waystone/shrine, and weathered armor remains.
+- **Visual Style:** Grounded, oxidized medieval iron and moss-veiled carved stone.
+- **Modeling Requirements:** 4 compact props (`500–2,000` tris each).
+- **Texture Requirements:** Reuse `MAT-MTL-001`, `MAT-STN-001`, `MAT-LTH-001`.
+- **Material Requirements:** Shared `.tres` library.
+- **Recommended Resolution:** `512×512`–`1024×1024`.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** None.
+- **Export Format:** `.glb`
+- **Godot Integration Requirements:** Decorative or Layer 6 (`Interactable`) for lore waystones.
+- **Priority:** `P1` *(Phase 3 Verdant Vale)*
+- **Production Status:** `PLANNED (Temporary LoreShieldBlockout_Temp marker active in ForestProps/Zone01_EntranceProps)`
+
 ---
 
 ## J. Materials and Textures (Core PBR Library)
@@ -584,6 +673,8 @@ All Phase 2 core materials live in `materials/` as shared `.tres` resources refe
 | `MAT-MTL-001` | **Forged & Weathered Metal** | `materials/mat_metal_steel_worn.tres` / `mat_iron_forged.tres` | Albedo, Normal, ORM | `1024`–`2048` | Hammered dark iron/steel (`metallic 0.85–0.96` bare, `0.0` in rust/grime pockets; `roughness 0.25–0.65`). | `P0` | `INTEGRATED` *(1K `metal_steel_worn` PBR set + `.tres` landed by AGY)* |
 | `MAT-LTH-001` | **Worn Leather** | `materials/mat_leather_worn.tres` | Albedo, Normal, ORM | `1024`–`2048` | Full-grain creased hide with scuffs, oil darkening, pebble pores (`roughness 0.48–0.84`, `metallic 0.0`). | `P0` | `INTEGRATED` *(1K `leather_worn` PBR set + upgraded `.tres` landed)* |
 | `MAT-CLH-001` | **Weathered Linen & Wool** | `materials/mat_cloth_linen.tres` | Albedo, Normal, ORM | `1024` | Coarse woven medieval linen/wool microstructure (`roughness 0.82–0.97`, zero plastic gloss). | `P1` | `INTEGRATED` *(1K `cloth_linen` PBR set + upgraded `.tres` landed)* |
+| `MAT-WAT-001` | **Forest River Water & Waterfall** | `materials/mat_water_river.tres` / `mat_water_waterfall.tres` | Dual Normal, Foam Mask | `1024` | Scrolling dual-normal PBR water shader (`shaders/water_river_pbr.gdshader` & `water_waterfall_pbr.gdshader`), depth absorption, Fresnel sky/SSR reflections, shoreline foam. | `P0` | `INTEGRATED` *(`water_river_pbr.gdshader`, `water_waterfall_pbr.gdshader`, `mat_water_river.tres`, `mat_water_waterfall.tres` landed)* |
+| `MAT-TRN-002` | **Wet Riverbank Mud & Terrain Splat** | `materials/mat_terrain_verdant.tres` | Albedo, Normal, ORM | `1024` | Dark wet silt/mud (`roughness 0.32–0.65`) + 4-channel RGBA vertex-color terrain splat shader (`shaders/terrain_verdant_splat.gdshader`). | `P0` | `INTEGRATED` *(`terrain_verdant_splat.gdshader`, `mat_terrain_verdant.tres` & `mat_boss_arena_flagstone.tres` landed)* |
 
 ---
 
@@ -633,3 +724,18 @@ All Phase 2 core materials live in `materials/` as shared `.tres` resources refe
 - **Godot Integration Requirements:** Spawned by Skill/Magic system in Phase 5/6.
 - **Priority:** `P2`
 - **Production Status:** `PLANNED`
+
+### `VFX-ENV-001` — Verdant Vale Atmospheric VFX (Waterfall Mist, Forest Spores, Boss Fog Gate)
+- **Category:** Visual Effects
+- **Description:** Environmental atmosphere pack for Verdant Vale: rising waterfall plunge-pool mist/spray, drifting sunlit forest spores/pollen, and a translucent swirling mist barrier for the Zone 06 Boss Arena fog gate.
+- **Visual Style:** Subtle, physically lit atmospheric particles and wispy volumetric-feel fog wall (*Elden Ring* / *Black Myth: Wukong*).
+- **Modeling Requirements:** Simple quad/archway plane for Boss Fog Gate; soft billboard particles for mist/spores.
+- **Texture Requirements:** Soft cloud/mist noise atlas (`512×512`).
+- **Material Requirements:** Depth-faded soft particle `StandardMaterial3D` + scrolling noise `ShaderMaterial` for Boss Fog Gate.
+- **Recommended Resolution:** `512×512`.
+- **Rigging Requirements:** None.
+- **Animation Requirements:** Continuous `GPUParticles3D` emission + shader UV scroll.
+- **Export Format:** Native Godot `.tscn` + `.gdshader`.
+- **Godot Integration Requirements:** Placed in `VerdantValeLighting.tscn` and `VV_BossArena.tscn`; GPU-lightweight (`< 150` active particles per emitter).
+- **Priority:** `P0` *(Phase 3 Verdant Vale)*
+- **Production Status:** `INTEGRATED` *(`WaterfallMist.tscn`, `ForestSpores.tscn`, `BossFogGate.tscn`, `boss_fog_gate.gdshader`, and `mat_boss_fog_gate.tres` landed)*

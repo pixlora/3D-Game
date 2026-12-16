@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/water_waterfall_pbr.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_normal.png" id="2_nrm"]
+
+[resource]
+resource_name = "MatWaterWaterfall"
+shader = ExtResource("1_shader")
+shader_parameter/streak_normal = ExtResource("2_nrm")
+shader_parameter/water_tint = Color(0.24, 0.36, 0.34, 1)
+shader_parameter/foam_tint = Color(0.84, 0.88, 0.86, 1)
+shader_parameter/fall_speed = 1.35

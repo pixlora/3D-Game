@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/mat_terrain_verdant.tres" id="1_tchts"]
+[ext_resource type="ArrayMesh" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_sw.res" id="2_i37jp"]
+[ext_resource type="Shape3D" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_sw_col.res" id="3_ps7j0"]
+[ext_resource type="ArrayMesh" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_se.res" id="4_01t3s"]
+[ext_resource type="Shape3D" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_se_col.res" id="5_unoy4"]
+[ext_resource type="ArrayMesh" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_nw.res" id="6_i7ydc"]
+[ext_resource type="Shape3D" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_nw_col.res" id="7_njjd6"]
+[ext_resource type="ArrayMesh" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_ne.res" id="8_yclvf"]
+[ext_resource type="Shape3D" path="res://scenes/maps/verdant_vale/terrain/meshes/vv_terrain_ne_col.res" id="9_htiax"]
+
+[node name="TerrainQuadrants" type="Node3D" unique_id=1839392677]
+
+[node name="VV_Terrain_SW" type="StaticBody3D" parent="." unique_id=1244585341 groups=["nav_source"]]
+collision_layer = 65
+collision_mask = 0
+
+[node name="TerrainMesh" type="MeshInstance3D" parent="VV_Terrain_SW" unique_id=207329188]
+material_override = ExtResource("1_tchts")
+mesh = ExtResource("2_i37jp")
+
+[node name="TerrainCollision" type="CollisionShape3D" parent="VV_Terrain_SW" unique_id=1085640415]
+shape = ExtResource("3_ps7j0")
+
+[node name="VV_Terrain_SE" type="StaticBody3D" parent="." unique_id=1635124602 groups=["nav_source"]]
+collision_layer = 65
+collision_mask = 0
+
+[node name="TerrainMesh" type="MeshInstance3D" parent="VV_Terrain_SE" unique_id=902903555]
+material_override = ExtResource("1_tchts")
+mesh = ExtResource("4_01t3s")
+
+[node name="TerrainCollision" type="CollisionShape3D" parent="VV_Terrain_SE" unique_id=1358178153]
+shape = ExtResource("5_unoy4")
+
+[node name="VV_Terrain_NW" type="StaticBody3D" parent="." unique_id=1395761089 groups=["nav_source"]]
+collision_layer = 65
+collision_mask = 0
+
+[node name="TerrainMesh" type="MeshInstance3D" parent="VV_Terrain_NW" unique_id=416009]
+material_override = ExtResource("1_tchts")
+mesh = ExtResource("6_i7ydc")
+
+[node name="TerrainCollision" type="CollisionShape3D" parent="VV_Terrain_NW" unique_id=847597051]
+shape = ExtResource("7_njjd6")
+
+[node name="VV_Terrain_NE" type="StaticBody3D" parent="." unique_id=1760025397 groups=["nav_source"]]
+collision_layer = 65
+collision_mask = 0
+
+[node name="TerrainMesh" type="MeshInstance3D" parent="VV_Terrain_NE" unique_id=1378804403]
+material_override = ExtResource("1_tchts")
+mesh = ExtResource("8_yclvf")
+
+[node name="TerrainCollision" type="CollisionShape3D" parent="VV_Terrain_NE" unique_id=614294794]
+shape = ExtResource("9_htiax")
