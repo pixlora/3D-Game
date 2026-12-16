@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv7fjx5amtg76"
-path.bptc="res://.godot/imported/showcase_props_vfx.png-9cff82694ff4cedcde24cba027736bb5.bptc.ctex"
+uid="uid://bg6aw6cs4k0ra"
+path.bptc="res://.godot/imported/verdant_vale_ancient_ruins.png-3d8f7415c8caa6a281f6ff2176af81b0.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://documentation/media/showcase_props_vfx.png"
-dest_files=["res://.godot/imported/showcase_props_vfx.png-9cff82694ff4cedcde24cba027736bb5.bptc.ctex"]
+source_file="res://documentation/media/verdant_vale_ancient_ruins.png"
+dest_files=["res://.godot/imported/verdant_vale_ancient_ruins.png-3d8f7415c8caa6a281f6ff2176af81b0.bptc.ctex"]
 
 [params]
 

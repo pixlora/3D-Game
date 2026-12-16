@@ -19,16 +19,20 @@
 ## Visual Showcase (In-Engine Forward+ / Vulkan Captures)
 
 <p align="center">
-  <img src="documentation/media/showcase_gameplay.png" alt="Sculpted Hero Warrior wielding upgraded gothic Greatsword in AssetShowcase" width="100%" />
+  <img src="documentation/media/verdant_vale_entrance.png" alt="Zone 01 Forest Entrance - Sculpted Hero Warrior facing Ancient Gatehouse in Verdant Vale" width="100%" />
 </p>
 
-| Character & Weapon Lineup | Real-Time Cloth Physics (`SpringBoneSimulator3D`) |
+| Zone 04 — Ancient Temple Ruins | Zone 03 — Stone Bridge, River Gorge & Waterfall |
 |---|---|
-| ![Bramble Warden, Corrupted Warrior, Sculpted Hero Warrior, Greatsword, and Longsword](documentation/media/showcase_characters.png) | ![Mid-sprint cape simulation driven by HeroClothController](documentation/media/showcase_cloth_motion.png) |
+| ![Zone 04 Ancient Temple Ruins courtyard, colossus dais, statues, and patrolling guards](documentation/media/verdant_vale_ancient_ruins.png) | ![Zone 03 Stone Bridge arched crossing, misty river gorge, and cascading waterfall](documentation/media/verdant_vale_river_bridge.png) |
 
-| Verdant Vale Environment Kit | Medieval Props & `TorchFire` VFX |
+| Zone 05 — Corrupted Enemy Camp | Zone 06 — Boss Sanctuary Arena |
 |---|---|
-| ![Ancient Trees, Ferns, Grass, Mossy Boulders, and Stone Ruins](documentation/media/showcase_environment.png) | ![Forged Iron Brazier, Wall Torch, Crate, Supply Chest, and Barrel](documentation/media/showcase_props_vfx.png) |
+| ![Zone 05 Corrupted Enemy Camp with campfire lighting, braziers, and BrambleWarden leader](documentation/media/verdant_vale_enemy_camp.png) | ![Zone 06 Boss Sanctuary Arena triplanar stone plaza framed by perimeter braziers and Heart-Trees](documentation/media/verdant_vale_boss_arena.png) |
+
+<p align="center">
+  <img src="documentation/media/verdant_vale_exit_gate.png" alt="Zone 07 Northern Frontier Exit Gatehouse framed by ruined columns and lush woodland foliage" width="100%" />
+</p>
 
 ---
 

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce63683mrqunc"
-path.bptc="res://.godot/imported/showcase_environment.png-b279ba2f171d55f5ea67437f8ea9d1f7.bptc.ctex"
+uid="uid://bnphf67qtpjaq"
+path.bptc="res://.godot/imported/verdant_vale_river_bridge.png-1c03981270ed529ec31e7f7da6b99c11.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://documentation/media/showcase_environment.png"
-dest_files=["res://.godot/imported/showcase_environment.png-b279ba2f171d55f5ea67437f8ea9d1f7.bptc.ctex"]
+source_file="res://documentation/media/verdant_vale_river_bridge.png"
+dest_files=["res://.godot/imported/verdant_vale_river_bridge.png-1c03981270ed529ec31e7f7da6b99c11.bptc.ctex"]
 
 [params]
 

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gw0tt8trp3us"
-path.bptc="res://.godot/imported/showcase_cloth_motion.png-fd54a2194a32d71a5359602a1d481888.bptc.ctex"
+uid="uid://bfigfkbritnab"
+path.bptc="res://.godot/imported/verdant_vale_boss_arena.png-5a98cbb32b6934a40384871de1b29cc7.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://documentation/media/showcase_cloth_motion.png"
-dest_files=["res://.godot/imported/showcase_cloth_motion.png-fd54a2194a32d71a5359602a1d481888.bptc.ctex"]
+source_file="res://documentation/media/verdant_vale_boss_arena.png"
+dest_files=["res://.godot/imported/verdant_vale_boss_arena.png-5a98cbb32b6934a40384871de1b29cc7.bptc.ctex"]
 
 [params]
 

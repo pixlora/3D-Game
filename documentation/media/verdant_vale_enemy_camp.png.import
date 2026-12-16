@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1smeeyhk06yb"
-path.bptc="res://.godot/imported/showcase_characters.png-ee5e8c4bd56aa4174a0e3365f006f7c0.bptc.ctex"
+uid="uid://f0yfqiykvssy"
+path.bptc="res://.godot/imported/verdant_vale_enemy_camp.png-21a324b4843f383c400f2381b5402a40.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://documentation/media/showcase_characters.png"
-dest_files=["res://.godot/imported/showcase_characters.png-ee5e8c4bd56aa4174a0e3365f006f7c0.bptc.ctex"]
+source_file="res://documentation/media/verdant_vale_enemy_camp.png"
+dest_files=["res://.godot/imported/verdant_vale_enemy_camp.png-21a324b4843f383c400f2381b5402a40.bptc.ctex"]
 
 [params]
 

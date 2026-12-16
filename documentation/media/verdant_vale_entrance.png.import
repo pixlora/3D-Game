@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6ixojxe2mnvd"
-path.bptc="res://.godot/imported/showcase_gameplay.png-96ed35926b52eb451bb95f3a3ad4d1cf.bptc.ctex"
+uid="uid://d1d7s4hf3f6f"
+path.bptc="res://.godot/imported/verdant_vale_entrance.png-31f6ee0052bfdcc9471e5ed42f5a9182.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://documentation/media/showcase_gameplay.png"
-dest_files=["res://.godot/imported/showcase_gameplay.png-96ed35926b52eb451bb95f3a3ad4d1cf.bptc.ctex"]
+source_file="res://documentation/media/verdant_vale_entrance.png"
+dest_files=["res://.godot/imported/verdant_vale_entrance.png-31f6ee0052bfdcc9471e5ed42f5a9182.bptc.ctex"]
 
 [params]
 
