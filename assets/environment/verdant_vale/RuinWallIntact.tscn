@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/ruin_wall_intact.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_stone_mossy.tres" id="2_stone"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(4.04, 3.5, 0.85)
+
+[node name="RuinWallIntact" type="StaticBody3D"]
+collision_layer = 65
+collision_mask = 0
+
+[node name="RuinModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="RuinWallIntactMesh" parent="RuinModel" index="0"]
+visibility_range_end = 220.0
+visibility_range_end_margin = 16.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_stone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[editable path="RuinModel"]

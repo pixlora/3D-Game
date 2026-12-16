@@ -1,28 +1,60 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=38 format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/base_level.gd" id="1_base_level"]
 [ext_resource type="PackedScene" path="res://scenes/maps/test_gym/TestGymLighting.tscn" id="2_lighting"]
 [ext_resource type="Material" path="res://materials/mat_env_soil_forest.tres" id="3_mat_soil"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/CorruptedWarrior.tscn" id="4_enemy"]
-[ext_resource type="PackedScene" path="res://scenes/combat/Greatsword.tscn" id="5_greatsword"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/AncientTreeA.tscn" id="6_tree_a"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/AncientTreeB.tscn" id="7_tree_b"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderA.tscn" id="8_boulder_a"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderB.tscn" id="9_boulder_b"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallSegment.tscn" id="10_wall"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinArchway.tscn" id="11_arch"]
-[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinBrokenPillar.tscn" id="12_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BrambleWarden.tscn" id="5_warden"]
+[ext_resource type="PackedScene" path="res://scenes/combat/Greatsword.tscn" id="6_greatsword"]
+[ext_resource type="PackedScene" path="res://scenes/combat/Longsword.tscn" id="7_longsword"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/AncientTreeA.tscn" id="8_tree_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/AncientTreeB.tscn" id="9_tree_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/AncientTreeC.tscn" id="10_tree_c"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/SmallTreeA.tscn" id="11_stree_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/SmallTreeB.tscn" id="12_stree_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/SmallTreeC.tscn" id="13_stree_c"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/FernClumpA.tscn" id="14_fern_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/FernClumpB.tscn" id="15_fern_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/BushForestA.tscn" id="16_bush_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/BushBrambleB.tscn" id="17_bush_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/GrassClumpA.tscn" id="18_grass_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/GrassClumpB.tscn" id="19_grass_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/GrassClumpC.tscn" id="20_grass_c"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderA.tscn" id="21_mb_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderB.tscn" id="22_mb_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderC.tscn" id="23_mb_c"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderD.tscn" id="24_mb_d"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RockGraniteA.tscn" id="25_rk_a"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RockGraniteB.tscn" id="26_rk_b"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RockGraniteC.tscn" id="27_rk_c"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallSegment.tscn" id="28_w_seg"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallIntact.tscn" id="29_w_int"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallCorner.tscn" id="30_w_cor"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinWallParapet.tscn" id="31_w_par"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinArchway.tscn" id="32_arch"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinBrokenPillar.tscn" id="33_p_brk"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinPillarIntact.tscn" id="34_p_int"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinPillarFallen.tscn" id="35_p_fal"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueGuardianBroken.tscn" id="36_st_g"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueKneelingMossy.tscn" id="37_st_k"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/BridgeStoneArched.tscn" id="38_bridge"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/GateAncientRuined.tscn" id="39_gate"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/CrateWooden.tscn" id="40_crate"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/ChestSupply.tscn" id="41_chest"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/BarrelWooden.tscn" id="42_barrel"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/TorchWall.tscn" id="43_torch"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/BrazierStanding.tscn" id="44_brazier"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 material = ExtResource("3_mat_soil")
-size = Vector3(64, 1, 64)
+size = Vector3(96, 1, 96)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
-size = Vector3(64, 1, 64)
+size = Vector3(96, 1, 96)
 
 [node name="AssetShowcase" type="Node3D" node_paths=PackedStringArray("player_spawn")]
 script = ExtResource("1_base_level")
-level_name = "Phase 2 Asset Showcase"
+level_name = "Phase 2 Complete Asset Showcase"
 player_spawn = NodePath("Markers/PlayerSpawn")
 
 [node name="Lighting" parent="." instance=ExtResource("2_lighting")]
@@ -39,42 +71,136 @@ mesh = SubResource("BoxMesh_floor")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/ForestGround"]
 shape = SubResource("BoxShape3D_floor")
 
-[node name="Environment" type="Node3D" parent="."]
-
-[node name="AncientTreeA_L" parent="Environment" instance=ExtResource("6_tree_a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -10.5)
-
-[node name="AncientTreeA_R" parent="Environment" instance=ExtResource("6_tree_a")]
-transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 9.5, 0, -11)
-
-[node name="AncientTreeB_L" parent="Environment" instance=ExtResource("7_tree_b")]
-transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -9.5, 0, 2)
-
-[node name="AncientTreeB_R" parent="Environment" instance=ExtResource("7_tree_b")]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 8.5, 0, 3.5)
-
-[node name="MossyBoulderA" parent="Environment" instance=ExtResource("8_boulder_a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 0.5)
-
-[node name="MossyBoulderB" parent="Environment" instance=ExtResource("9_boulder_b")]
-transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, 5.8, 0, -1.5)
-
-[node name="RuinArchway" parent="Environment" instance=ExtResource("11_arch")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
-
-[node name="RuinWallSegment" parent="Environment" instance=ExtResource("10_wall")]
-transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -5.2, 0, -6.5)
-
-[node name="RuinBrokenPillar" parent="Environment" instance=ExtResource("12_pillar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -5.5)
-
 [node name="CharactersAndWeapons" type="Node3D" parent="."]
 
 [node name="CorruptedWarrior" parent="CharactersAndWeapons" instance=ExtResource("4_enemy")]
 transform = Transform3D(-0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.939693, -2.2, 0, 2)
 
-[node name="ShowcaseGreatsword" parent="CharactersAndWeapons" instance=ExtResource("5_greatsword")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.4, 2)
+[node name="BrambleWarden" parent="CharactersAndWeapons" instance=ExtResource("5_warden")]
+transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926, -5.2, 0, 2.2)
+
+[node name="ShowcaseGreatsword" parent="CharactersAndWeapons" instance=ExtResource("6_greatsword")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.35, 2.2)
+
+[node name="ShowcaseLongsword" parent="CharactersAndWeapons" instance=ExtResource("7_longsword")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.3, 2.2)
+
+[node name="VegetationAndRocks" type="Node3D" parent="."]
+
+[node name="AncientTreeA" parent="VegetationAndRocks" instance=ExtResource("8_tree_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -10)
+
+[node name="AncientTreeB" parent="VegetationAndRocks" instance=ExtResource("9_tree_b")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 16, 0, -9)
+
+[node name="AncientTreeC" parent="VegetationAndRocks" instance=ExtResource("10_tree_c")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 18, 0, 12)
+
+[node name="SmallTreeA" parent="VegetationAndRocks" instance=ExtResource("11_stree_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+
+[node name="SmallTreeB" parent="VegetationAndRocks" instance=ExtResource("12_stree_b")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -12, 0, 5)
+
+[node name="SmallTreeC" parent="VegetationAndRocks" instance=ExtResource("13_stree_c")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 14, 0, 11)
+
+[node name="FernClumpA" parent="VegetationAndRocks" instance=ExtResource("14_fern_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0, 7.5)
+
+[node name="FernClumpB" parent="VegetationAndRocks" instance=ExtResource("15_fern_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 8.2)
+
+[node name="BushForestA" parent="VegetationAndRocks" instance=ExtResource("16_bush_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, 7)
+
+[node name="BushBrambleB" parent="VegetationAndRocks" instance=ExtResource("17_bush_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4, 0, 6.2)
+
+[node name="GrassClumpA" parent="VegetationAndRocks" instance=ExtResource("18_grass_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, 9.2)
+
+[node name="GrassClumpB" parent="VegetationAndRocks" instance=ExtResource("19_grass_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 9.4)
+
+[node name="GrassClumpC" parent="VegetationAndRocks" instance=ExtResource("20_grass_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 9.3)
+
+[node name="MossyBoulderA" parent="VegetationAndRocks" instance=ExtResource("21_mb_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 10)
+
+[node name="MossyBoulderB" parent="VegetationAndRocks" instance=ExtResource("22_mb_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 7.5)
+
+[node name="MossyBoulderC" parent="VegetationAndRocks" instance=ExtResource("23_mb_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 5.5)
+
+[node name="MossyBoulderD" parent="VegetationAndRocks" instance=ExtResource("24_mb_d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 2.5)
+
+[node name="RockGraniteA" parent="VegetationAndRocks" instance=ExtResource("25_rk_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 2)
+
+[node name="RockGraniteB" parent="VegetationAndRocks" instance=ExtResource("26_rk_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, -1)
+
+[node name="RockGraniteC" parent="VegetationAndRocks" instance=ExtResource("27_rk_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, 1.5)
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="RuinArchway" parent="Architecture" instance=ExtResource("32_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="RuinWallSegment" parent="Architecture" instance=ExtResource("28_w_seg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -7)
+
+[node name="RuinWallIntact" parent="Architecture" instance=ExtResource("29_w_int")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -7)
+
+[node name="RuinWallCorner" parent="Architecture" instance=ExtResource("30_w_cor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0, -7)
+
+[node name="RuinWallParapet" parent="Architecture" instance=ExtResource("31_w_par")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -7)
+
+[node name="RuinBrokenPillar" parent="Architecture" instance=ExtResource("33_p_brk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -4.5)
+
+[node name="RuinPillarIntact" parent="Architecture" instance=ExtResource("34_p_int")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -1.5)
+
+[node name="RuinPillarFallen" parent="Architecture" instance=ExtResource("35_p_fal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, -2.5)
+
+[node name="StatueGuardianBroken" parent="Architecture" instance=ExtResource("36_st_g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -13.5)
+
+[node name="StatueKneelingMossy" parent="Architecture" instance=ExtResource("37_st_k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -13.5)
+
+[node name="GateAncientRuined" parent="Architecture" instance=ExtResource("39_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.5)
+
+[node name="BridgeStoneArched" parent="Architecture" instance=ExtResource("38_bridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -16)
+
+[node name="PropsAndVFX" type="Node3D" parent="."]
+
+[node name="BrazierStanding" parent="PropsAndVFX" instance=ExtResource("44_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -1.5)
+
+[node name="CrateWooden" parent="PropsAndVFX" instance=ExtResource("40_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -1.8)
+
+[node name="ChestSupply" parent="PropsAndVFX" instance=ExtResource("41_chest")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 8.8, 0, -1.5)
+
+[node name="BarrelWooden" parent="PropsAndVFX" instance=ExtResource("42_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, -1.2)
+
+[node name="TorchWall" parent="PropsAndVFX" instance=ExtResource("43_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 2.2, -6.58)
 
 [node name="Markers" type="Node3D" parent="."]
 

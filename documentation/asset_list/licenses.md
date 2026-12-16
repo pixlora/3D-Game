@@ -6,19 +6,20 @@ Every asset integrated into `assets/` must be tracked here before entering produ
 |---|---|---|---|---|
 | `assets/characters/player_proxy/player_proxy.glb` | Phase 1 Character Proxy | Project Original (Blender 5.3) | Project Original | Phase 1 armored warrior stand-in (1.81 m tall, base at y=0, facing -Z). |
 | `assets/environment/test_gym/stone_pillar.glb` | Phase 1 Column Prop | Project Original (Blender 5.3) | Project Original | Phase 1 weathered stone pillar (4.20 m tall, base at y=0). |
-| `assets/characters/hero_warrior/hero_warrior.glb` | Rigged Hero Character | Project Original (Blender 5.3) | Project Original | Phase 2 rigged/animated hero warrior (1.84 m tall, 24 bones, WeaponSocket.R, 6 animation clips). |
+| `assets/characters/hero_warrior/hero_warrior.glb` | Rigged Hero Character | Project Original (Blender 5.3) | Project Original | Phase 2 rigged/animated hero warrior (1.84 m, 30 bones, WeaponSocket.R/L, BackWeaponSocket, HeadSocket, 13 clips). |
 | `assets/weapons/greatsword/greatsword.glb` | Hero Weapon | Project Original (Blender 5.3) | Project Original | Phase 2 two-handed medieval greatsword (1.49 m length, grip pivot at origin). |
-| `assets/characters/corrupted_warrior/corrupted_warrior.glb` | Rigged Basic Enemy | Project Original (Blender 5.3) | Project Original | Phase 2 rigged/animated corrupted forest warrior (1.99 m tall, 24 bones, 4 animation clips). |
-| `assets/environment/verdant_vale/ancient_tree_a.glb` | Environment Tree | Project Original (Blender 5.3) | Project Original | Phase 2 ancient oak variant A (bark + foliage cards, base at y=0). |
-| `assets/environment/verdant_vale/ancient_tree_b.glb` | Environment Tree | Project Original (Blender 5.3) | Project Original | Phase 2 leaning oak variant B (bark + foliage cards, base at y=0). |
-| `assets/environment/verdant_vale/mossy_boulder_a.glb` | Environment Boulder | Project Original (Blender 5.3) | Project Original | Phase 2 fractured mossy granite boulder (~2.5 m, base at y=0). |
-| `assets/environment/verdant_vale/mossy_boulder_b.glb` | Environment Boulder | Project Original (Blender 5.3) | Project Original | Phase 2 large granite rock outcrop (~3.8 m, base at y=0). |
-| `assets/environment/verdant_vale/ruin_wall_segment.glb` | Environment Architecture | Project Original (Blender 5.3) | Project Original | Phase 2 broken medieval stone wall (4.0 m x 3.16 m, base at y=0). |
-| `assets/environment/verdant_vale/ruin_archway.glb` | Environment Architecture | Project Original (Blender 5.3) | Project Original | Phase 2 Gothic stone ruin archway (4.65 m x 5.15 m, base at y=0). |
-| `assets/environment/verdant_vale/ruin_broken_pillar.glb` | Environment Architecture | Project Original (Blender 5.3) | Project Original | Phase 2 fractured weathered stone column (2.89 m, base at y=0). |
-| `assets/textures/stone_ruins/*.png` | PBR Texture Set (1K) | Project Original (Procedural) | Project Original | Seamless Albedo, OpenGL Normal, ORM (AO/Roughness/Metallic) maps. |
-| `assets/textures/bark_ancient/*.png` | PBR Texture Set (1K) | Project Original (Procedural) | Project Original | Seamless Albedo, OpenGL Normal, ORM maps. |
-| `assets/textures/foliage_oak/*.png` | PBR Texture Set (1K) | Project Original (Procedural) | Project Original | Alpha-cutout oak twig/leaf cluster Albedo (RGBA), Normal, ORM maps. |
-| `assets/textures/soil_forest/*.png` | PBR Texture Set (1K) | Project Original (Procedural) | Project Original | Seamless forest humus/gravel/moss Albedo, Normal, ORM maps. |
-| `assets/textures/rock_mossy/*.png` | PBR Texture Set (1K) | Project Original (Procedural) | Project Original | Seamless fractured granite/moss Albedo, Normal, ORM maps. |
-| `assets/textures/metal_steel_worn/*.png` | PBR Texture Set (1K) | Project Original (Procedural) | Project Original | Seamless forged steel/oxidation Albedo, Normal, ORM maps. |
+| `assets/weapons/longsword/longsword_knight.glb` | Hero / Knight Weapon | Project Original (Blender 5.3) | Project Original | Phase 2 knight's longsword (1.12 m length, grip pivot at origin). |
+| `assets/characters/corrupted_warrior/corrupted_warrior.glb` | Rigged Basic Enemy | Project Original (Blender 5.3) | Project Original | Phase 2 rigged/animated corrupted forest warrior (1.99 m, 30 bones, 8 clips). |
+| `assets/characters/enemy_bramble_warden/enemy_bramble_warden.glb` | Rigged Elite Enemy | Project Original (Blender 5.3) | Project Original | Phase 2 towering Bramble-Bound Warden (2.54 m, 30 bones, root antlers, halberd, 7 clips). |
+| `assets/environment/verdant_vale/ancient_tree_*.glb` | Large Ancient Trees (A/B/C) | Project Original (Blender 5.3) | Project Original | 3 variants with wind vertex colors and oak foliage cards, grounded at y=0. |
+| `assets/environment/verdant_vale/small_tree_*.glb` | Small Forest Trees (A/B/C) | Project Original (Blender 5.3) | Project Original | 3 woodland mid-story tree variants with wind vertex colors, grounded at y=0. |
+| `assets/environment/verdant_vale/fern_clump_*.glb`, `bush_*.glb` | Forest Undergrowth (4 variants) | Project Original (Blender 5.3) | Project Original | Curved frond/shrub foliage cards with wind vertex colors, grounded at y=0. |
+| `assets/environment/verdant_vale/grass_clump_*.glb` | Forest Grass Clumps (A/B/C) | Project Original (Blender 5.3) | Project Original | MultiMesh-ready curved blade clumps with upward normals and wind vertex colors. |
+| `assets/environment/verdant_vale/mossy_boulder_*.glb`, `rock_granite_*.glb` | Rocks & Mossy Boulders (7 variants) | Project Original (Blender 5.3) | Project Original | Fractured granite and world-up mossy boulders/slabs, grounded at y=0. |
+| `assets/environment/verdant_vale/ruin_*.glb` | Modular Ruins Kit (7 pieces) | Project Original (Blender 5.3) | Project Original | Broken/intact/corner/parapet walls, archway, intact/broken/fallen pillars. |
+| `assets/environment/verdant_vale/statue_*.glb` | Ancient Broken Statues (2 variants) | Project Original (Blender 5.3) | Project Original | Weathered headless guardian statue and mossy kneeling sage statue. |
+| `assets/environment/verdant_vale/bridge_stone_arched.glb` | Arched Stone Bridge | Project Original (Blender 5.3) | Project Original | 14.3 m span arched medieval stone bridge with 4.0 m walkable deck. |
+| `assets/environment/verdant_vale/gate_ancient_ruined.glb` | Ancient Ruined Gatehouse | Project Original (Blender 5.3) | Project Original | 7.38 m tall monumental stone gatehouse with iron portcullis teeth. |
+| `assets/environment/props/*.glb` | Props (Crate, Chest, Barrel, Torch, Brazier) | Project Original (Blender 5.3) | Project Original | 5 medieval wood/forged-iron dressing and lighting props. |
+| `assets/textures/{stone_ruins,bark_ancient,foliage_oak,foliage_verdant,soil_forest,rock_mossy,metal_steel_worn,wood_aged,leather_worn,cloth_linen}/*.png` | PBR Texture Sets (1K) | Project Original (Procedural) | Project Original | 10 seamless Albedo (sRGB), OpenGL +Y Normal, and packed linear ORM sets. |
+| `assets/vfx/fire/*.png` | Torch Fire & Ember Sprites | Project Original (Procedural) | Project Original | 4x4 fire flipbook (1024x1024) and soft radial ember sprite (256x256). |

@@ -1,0 +1,112 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/vfx/fire/fire_flipbook_4x4.png" id="1_fire_tex"]
+[ext_resource type="Texture2D" path="res://assets/vfx/fire/ember_soft.png" id="2_ember_tex"]
+
+[sub_resource type="Gradient" id="Gradient_flame"]
+offsets = PackedFloat32Array(0, 0.25, 0.7, 1)
+colors = PackedColorArray(1, 0.85, 0.55, 0.9, 1, 0.52, 0.14, 0.85, 0.72, 0.22, 0.05, 0.45, 0.2, 0.08, 0.04, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flame"]
+gradient = SubResource("Gradient_flame")
+
+[sub_resource type="Curve" id="Curve_flame_scale"]
+_data = [Vector2(0, 0.55), 0.0, 1.5, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), -1.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_flame_scale"]
+curve = SubResource("Curve_flame_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_flame"]
+emission_shape = 1
+emission_sphere_radius = 0.08
+direction = Vector3(0, 1, 0)
+spread = 12.0
+initial_velocity_min = 0.45
+initial_velocity_max = 0.85
+gravity = Vector3(0, 0.3, 0)
+scale_min = 0.38
+scale_max = 0.56
+scale_curve = SubResource("CurveTexture_flame_scale")
+color_ramp = SubResource("GradientTexture1D_flame")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.4, 1.1, 0.8, 1)
+albedo_texture = ExtResource("1_fire_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 4
+particles_anim_loop = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_flame"]
+material = SubResource("StandardMaterial3D_flame")
+size = Vector2(0.55, 0.72)
+
+[sub_resource type="Gradient" id="Gradient_ember"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 0.82, 0.35, 1, 1, 0.48, 0.1, 0.85, 0.5, 0.15, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ember"]
+gradient = SubResource("Gradient_ember")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ember"]
+emission_shape = 1
+emission_sphere_radius = 0.14
+direction = Vector3(0, 1, 0)
+spread = 22.0
+initial_velocity_min = 0.55
+initial_velocity_max = 1.25
+gravity = Vector3(0, 0.15, 0)
+scale_min = 0.5
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_ember")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ember"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.8, 1.2, 0.6, 1)
+albedo_texture = ExtResource("2_ember_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ember"]
+material = SubResource("StandardMaterial3D_ember")
+size = Vector2(0.06, 0.06)
+
+[node name="TorchFire" type="Node3D"]
+
+[node name="FlameParticles" type="GPUParticles3D" parent="."]
+amount = 14
+lifetime = 0.75
+visibility_aabb = AABB(-1.2, -0.4, -1.2, 2.4, 2.8, 2.4)
+process_material = SubResource("ParticleProcessMaterial_flame")
+draw_pass_1 = SubResource("QuadMesh_flame")
+
+[node name="EmberParticles" type="GPUParticles3D" parent="."]
+amount = 10
+lifetime = 1.35
+visibility_aabb = AABB(-1.5, -0.4, -1.5, 3, 3.5, 3)
+process_material = SubResource("ParticleProcessMaterial_ember")
+draw_pass_1 = SubResource("QuadMesh_ember")
+
+[node name="TorchLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 2.4
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+distance_fade_length = 8.0
+omni_range = 7.5
+omni_attenuation = 1.2

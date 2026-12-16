@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage_wind.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/foliage_verdant/foliage_verdant_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/foliage_verdant/foliage_verdant_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/foliage_verdant/foliage_verdant_orm.png" id="4_orm"]
+
+[resource]
+resource_name = "MatGrassVerdant"
+shader = ExtResource("1_shader")
+shader_parameter/albedo_tex = ExtResource("2_albedo")
+shader_parameter/normal_tex = ExtResource("3_normal")
+shader_parameter/orm_tex = ExtResource("4_orm")
+shader_parameter/alpha_scissor = 0.45
+shader_parameter/normal_scale = 0.9
+shader_parameter/ao_light_affect = 0.35
+shader_parameter/backlight_color = Color(0.28, 0.36, 0.14, 1)
+shader_parameter/backlight_strength = 0.48
+shader_parameter/wind_strength = 0.08
+shader_parameter/wind_speed = 1.75
+shader_parameter/flutter_strength = 0.024

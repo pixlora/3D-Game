@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/fern_clump_a.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_grass_verdant.tres" id="2_mat"]
+
+[node name="FernClumpA" type="Node3D"]
+
+[node name="FernModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="UndergrowthMesh" parent="FernModel" index="0"]
+visibility_range_end = 55.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_mat")
+
+[editable path="FernModel"]

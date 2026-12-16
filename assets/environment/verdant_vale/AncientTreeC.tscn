@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/ancient_tree_c.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_env_bark_ancient.tres" id="2_bark"]
+[ext_resource type="Material" path="res://materials/mat_env_foliage_oak.tres" id="3_foliage"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_trunk"]
+radius = 0.56
+height = 7.5
+
+[node name="AncientTreeC" type="StaticBody3D"]
+collision_layer = 65
+collision_mask = 0
+
+[node name="AncientTreeModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="TreeMesh" parent="AncientTreeModel" index="0"]
+visibility_range_end = 220.0
+visibility_range_end_margin = 18.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_bark")
+surface_material_override/1 = ExtResource("3_foliage")
+
+[node name="TrunkCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 3.75, 0)
+shape = SubResource("CapsuleShape3D_trunk")
+
+[editable path="AncientTreeModel"]

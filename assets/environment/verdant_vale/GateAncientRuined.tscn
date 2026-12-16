@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/gate_ancient_ruined.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_stone_mossy.tres" id="2_stone"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="3_iron"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier"]
+size = Vector3(1.5, 5.4, 2.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(6.8, 2.6, 1.6)
+
+[node name="GateAncientRuined" type="StaticBody3D"]
+collision_layer = 65
+collision_mask = 0
+
+[node name="GateModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="GateAncientRuinedMesh" parent="GateModel" index="0"]
+visibility_range_end = 300.0
+visibility_range_end_margin = 20.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_stone")
+surface_material_override/1 = ExtResource("3_iron")
+
+[node name="PierLCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 2.7, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="PierRCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 2.7, 0)
+shape = SubResource("BoxShape3D_pier")
+
+[node name="LintelCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+shape = SubResource("BoxShape3D_lintel")
+
+[editable path="GateModel"]

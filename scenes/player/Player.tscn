@@ -40,7 +40,7 @@ surface_material_override/2 = ExtResource("6_mat_cloth")
 
 [node name="WeaponAttachment" type="BoneAttachment3D" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D"]
 bone_name = "WeaponSocket.R"
-bone_idx = 17
+bone_idx = 21
 
 [node name="Greatsword" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D/WeaponAttachment" instance=ExtResource("7_greatsword")]
 

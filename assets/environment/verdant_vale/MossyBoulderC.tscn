@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/mossy_boulder_c.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_env_rock_mossy.tres" id="2_rock"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slab"]
+size = Vector3(2.8, 0.78, 2.2)
+
+[node name="MossyBoulderC" type="StaticBody3D"]
+collision_layer = 65
+collision_mask = 0
+
+[node name="RockModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="RockMesh" parent="RockModel" index="0"]
+visibility_range_end = 160.0
+visibility_range_end_margin = 12.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_rock")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("BoxShape3D_slab")
+
+[editable path="RockModel"]

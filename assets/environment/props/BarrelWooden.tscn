@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/props/barrel_wooden.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_wood_aged.tres" id="2_wood"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="3_iron"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_barrel"]
+height = 1.0
+radius = 0.36
+
+[node name="BarrelWooden" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BarrelModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="BarrelWoodenMesh" parent="BarrelModel" index="0"]
+visibility_range_end = 60.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_wood")
+surface_material_override/1 = ExtResource("3_iron")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_barrel")
+
+[editable path="BarrelModel"]

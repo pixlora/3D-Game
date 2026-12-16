@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/characters/corrupted_warrior/corrupted_warrior.glb" id="1_glb"]
 [ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="2_steel"]
@@ -8,6 +8,10 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.4
 height = 1.92
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurtbox"]
+radius = 0.44
+height = 1.9
 
 [node name="CorruptedWarrior" type="CharacterBody3D"]
 collision_layer = 4
@@ -28,5 +32,18 @@ surface_material_override/2 = ExtResource("4_cloth")
 
 [node name="AnimationPlayer" parent="VisualRoot/CorruptedWarriorModel" index="1"]
 autoplay = &"Idle"
+
+[node name="HurtboxArea" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 8
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_hurtbox")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 1.6
 
 [editable path="VisualRoot/CorruptedWarriorModel"]

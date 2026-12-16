@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://shaders/stone_moss_triplanar.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_albedo.png" id="2_stone_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_normal.png" id="3_stone_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_orm.png" id="4_stone_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_albedo.png" id="5_moss_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_normal.png" id="6_moss_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_orm.png" id="7_moss_orm"]
+
+[resource]
+resource_name = "MatStoneMossy"
+shader = ExtResource("1_shader")
+shader_parameter/stone_albedo = ExtResource("2_stone_alb")
+shader_parameter/stone_normal = ExtResource("3_stone_nrm")
+shader_parameter/stone_orm = ExtResource("4_stone_orm")
+shader_parameter/moss_albedo = ExtResource("5_moss_alb")
+shader_parameter/moss_normal = ExtResource("6_moss_nrm")
+shader_parameter/moss_orm = ExtResource("7_moss_orm")
+shader_parameter/triplanar_scale = 0.38
+shader_parameter/triplanar_sharpness = 5.0
+shader_parameter/normal_depth = 1.15
+shader_parameter/ao_light_affect = 0.4
+shader_parameter/moss_threshold = 0.36
+shader_parameter/moss_sharpness = 5.5
+shader_parameter/moss_variation = 0.28

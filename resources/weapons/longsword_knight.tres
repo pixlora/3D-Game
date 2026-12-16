@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/combat/Longsword.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_id = &"wpn_swd_002"
+display_name = "Knight's Longsword"
+category = 1
+base_damage = 28.0
+heavy_damage_multiplier = 1.6
+poise_damage = 22.0
+stamina_cost_light = 13.0
+stamina_cost_heavy = 25.0
+reach_meters = 1.15
+weapon_scene = ExtResource("2_scene")

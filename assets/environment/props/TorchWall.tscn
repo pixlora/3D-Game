@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/props/torch_wall.glb" id="1_glb"]
+[ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="2_iron"]
+[ext_resource type="Material" path="res://materials/mat_wood_aged.tres" id="3_wood"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/TorchFire.tscn" id="4_fire"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_torch"]
+size = Vector3(0.2, 0.65, 0.45)
+
+[node name="TorchWall" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="TorchModel" parent="." instance=ExtResource("1_glb")]
+
+[node name="TorchWallMesh" parent="TorchModel" index="0"]
+visibility_range_end = 55.0
+visibility_range_end_margin = 8.0
+visibility_range_fade_mode = 1
+surface_material_override/0 = ExtResource("2_iron")
+surface_material_override/1 = ExtResource("3_wood")
+
+[node name="TorchFire" parent="." instance=ExtResource("4_fire")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0.36, 0.36)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.22)
+shape = SubResource("BoxShape3D_torch")
+
+[editable path="TorchModel"]

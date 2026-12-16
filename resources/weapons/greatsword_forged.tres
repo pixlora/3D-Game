@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/combat/Greatsword.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_script")
+weapon_id = &"wpn_swd_001"
+display_name = "Forged Greatsword"
+category = 0
+base_damage = 42.0
+heavy_damage_multiplier = 1.75
+poise_damage = 38.0
+stamina_cost_light = 20.0
+stamina_cost_heavy = 38.0
+reach_meters = 1.55
+weapon_scene = ExtResource("2_scene")

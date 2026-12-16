@@ -14,7 +14,7 @@
   - **Characters & Weapons:** `assets/characters/hero_warrior/hero_warrior.glb` (`1.84 m`, 24 bones, `WeaponSocket.R`, 6 clips, wired into `Player.tscn` + `player_animator.gd`), `assets/characters/corrupted_warrior/corrupted_warrior.glb` (`1.99 m`, 24 bones, 4 clips, `CorruptedWarrior.tscn`), `assets/weapons/greatsword/greatsword.glb` (`1.49 m`, `Greatsword.tscn`).
   - **Verdant Vale Environment (Initial Pass):** `ancient_tree_a/b.glb`, `mossy_boulder_a/b.glb`, `ruin_wall_segment.glb`, `ruin_archway.glb`, `ruin_broken_pillar.glb` (+ `.tscn` wrappers in `assets/environment/verdant_vale/` and showcase `scenes/maps/test_gym/AssetShowcase.tscn`).
   - **1K Procedural PBR Texture Sets & Materials:** `assets/textures/{bark_ancient,foliage_oak,rock_mossy,soil_forest,stone_ruins,metal_steel_worn}/*.png` (Albedo + OpenGL Normal + ORM) + `materials/mat_env_{bark_ancient,foliage_oak,rock_mossy,soil_forest,stone_ruins}.tres` and `materials/mat_metal_steel_worn.tres`.
-- **Still Missing from Verdant Vale Priority Collection (`PLANNED`):** Elite Forest Enemy (`CHR-ENM-002`), Knight's Longsword (`WPN-SWD-002`), Small Trees (`ENV-TRE-002`), Bushes/Ferns (`ENV-FOL-001`), Grass Clumps (`ENV-FOL-002`), Broken Statues (`ARC-RUN-003`), Medieval Stone Bridge (`ARC-BRG-001`), Wooden Crates & Barrels (`PRP-CNT-001`), Torches & Braziers (`PRP-LGT-001`), Torch Fire VFX (`VFX-FIR-001`), additional wall/pillar/rock/tree variants, and PBR texture sets for Ancient Wood, Forest Grass, and Worn Leather.
+- **Still Missing from Verdant Vale Priority Collection (`PLANNED`):** Optional high-res `45K–65K` sculpt & `2K` Skin-SSS bake polish pass on Hero/Boss characters (all P0 functional assets, shaders, weapons, props, vegetation, ruins, statues, bridge, gatehouse, elite enemy, and torch VFX are now `INTEGRATED`).
 - **Observed Conventions & Discrepancies to Reconcile (Do Not Overwrite AGY's Files):**
   - AGY uses `WeaponSocket.R` bone naming, `assets/textures/<surface>/<surface>_{albedo,normal,orm}.png`, `materials/mat_env_<surface>.tres`, and places environment `.tscn` wrappers alongside `.glb`s in `assets/environment/verdant_vale/`. Documented here so future assets stay consistent.
   - `*.unwrap_cache` files are generated alongside every `.glb`; confirm whether `.gitignore` should exclude `*.unwrap_cache`.
@@ -53,7 +53,7 @@
 - **Export Format:** `.glb` (mesh + skeleton + embedded or separate `.glb` animation library).
 - **Godot Integration Requirements:** Replace `PlayerProxy` under `Player.tscn/VisualRoot`; wire `AnimationTree` (`StateMachine` + blend spaces); attach weapon sockets; no mesh collision (uses `CharacterBody3D` capsule).
 - **Priority:** `P0`
-- **Production Status:** `INTEGRATED` *(Initial Phase 2 rigged/animated `hero_warrior.glb` [24 bones, `WeaponSocket.R`, 6 clips] integrated in `Player.tscn` by AGY; high-res sculpt/2K skin-SSS polish & full combat anim suite still `IN PROGRESS`)*
+- **Production Status:** `INTEGRATED` *(Upgraded `hero_warrior.glb` [30 bones including `UpperChest`, `Toes.L/R`, `WeaponSocket.R/L`, `BackWeaponSocket`, `HeadSocket`, 13 combat/locomotion clips] integrated in `Player.tscn`; optional high-res sculpt/2K skin-SSS polish `PLANNED`)*
 
 ---
 
@@ -121,7 +121,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `CharacterBody3D` on Layer 3 (`Enemy`), `Hurtbox` (Layer 5), weapon `Hitbox` (Layer 4), `NavigationAgent3D`, `AnimationTree`.
 - **Priority:** `P0`
-- **Production Status:** `INTEGRATED` *(Initial Phase 2 `corrupted_warrior.glb` [24 bones, 4 clips] + `scenes/enemies/CorruptedWarrior.tscn` landed by AGY; full combat/AI animation & sculpt polish `IN PROGRESS`)*
+- **Production Status:** `INTEGRATED` *(Upgraded `corrupted_warrior.glb` [30 bones, 8 clips] + `scenes/enemies/CorruptedWarrior.tscn` with Layer 5 Hurtbox + `NavigationAgent3D`; optional high-res sculpt polish `PLANNED`)*
 
 ### `CHR-ENM-002` — Elite Forest Enemy (Bramble-Bound Warden)
 - **Category:** Enemy Character
@@ -136,7 +136,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `CharacterBody3D` Layer 3 (`Enemy`), capsule `radius 0.55`, `height 2.35`, `Hitbox`/`Hurtbox` synced to animation call tracks.
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`assets/characters/enemy_bramble_warden/enemy_bramble_warden.glb` [2.54 m, 30 bones, 7 clips] + `scenes/enemies/BrambleWarden.tscn` landed and verified in `AssetShowcase.tscn`)*
 
 ### `CHR-ENM-003` — Dire Forest Wolf
 - **Category:** Enemy Character
@@ -234,7 +234,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Weapon `.tscn` with `HitboxComponent` (`Area3D`, Layer 4), `TrailStart`/`TrailEnd` `Marker3D`s, and `WeaponData` `.tres` resource in `resources/weapons/`.
 - **Priority:** `P0`
-- **Production Status:** `INTEGRATED` *(Phase 2 `assets/weapons/greatsword/greatsword.glb` [1.49 m] + `scenes/combat/Greatsword.tscn` landed by AGY; `WeaponData` `.tres` & 2K hero texture bake remain `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(`assets/weapons/greatsword/greatsword.glb` [1.49 m] + `scenes/combat/Greatsword.tscn` with `TrailStart`/`TrailEnd` + Layer 4 `HitboxArea` + `resources/weapons/greatsword_forged.tres` landed)*
 
 ### `WPN-SWD-002` — Knight's Longsword
 - **Category:** Weapon
@@ -249,7 +249,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Weapon `.tscn` + `HitboxComponent` + `WeaponData` `.tres`.
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`assets/weapons/longsword/longsword_knight.glb` [1.12 m] + `scenes/combat/Longsword.tscn` + `resources/weapons/longsword_knight.tres` landed)*
 
 ### `WPN-DAG-001` — Twin Curved Dual Blades
 - **Category:** Weapon
@@ -347,7 +347,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Reusable `.tscn` per variant; simple trunk `CapsuleShape3D`/`CylinderShape3D` collider on Layer 1 (`World`) + Layer 7 (`CameraOccluder`); `visibility_range` configured.
 - **Priority:** `P0`
-- **Production Status:** `IN PROGRESS` *(2 of 3 variants — `ancient_tree_a/b.glb` + `.tscn` — landed by AGY; 3rd variant & wind shader pass `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(`ancient_tree_a/b/c.glb` + `.tscn` with wind vertex colors + `foliage_wind.gdshader` landed)*
 
 ### `ENV-TRE-002` — Small / Mid Forest Trees & Saplings (3 Variants)
 - **Category:** Environment
@@ -362,7 +362,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Reusable `.tscn` with trunk cylinder collider (Layer 1).
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`small_tree_a/b/c.glb` + `.tscn` with wind vertex colors landed)*
 
 ### `ENV-FOL-001` — Forest Bushes, Ferns & Undergrowth Kit (4 Variants)
 - **Category:** Environment
@@ -377,7 +377,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `MultiMeshInstance3D`-ready mesh (no collision for soft foliage).
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`fern_clump_a/b.glb`, `bush_forest_a.glb`, `bush_bramble_b.glb` + `.tscn` with `mat_grass_verdant.tres` landed)*
 
 ### `ENV-FOL-002` — Forest Grass & Meadow Clumps (3 Variants)
 - **Category:** Environment
@@ -392,7 +392,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `MultiMeshInstance3D` scatter mesh; zero collision; `cast_shadow = OFF` on distant LODs for 60 FPS budget.
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`grass_clump_a/b/c.glb` + `.tscn` with upward normals, wind vertex colors, and `mat_grass_verdant.tres` landed)*
 
 ### `ENV-RCK-001` — Natural Forest Rocks & Boulders Kit (5 Variants)
 - **Category:** Environment
@@ -407,7 +407,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Reusable `.tscn`; simplified `ConvexPolygonShape3D` collider on Layer 1 (`World`) + Layer 7 (`CameraOccluder` for large boulders).
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`rock_granite_a/b/c.glb` + `.tscn` landed)*
 
 ### `ENV-RCK-002` — Mossy Forest Stones & Cliff Slabs (4 Variants)
 - **Category:** Environment
@@ -422,7 +422,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Reusable `.tscn` + `ConvexPolygonShape3D` (Layer 1).
 - **Priority:** `P0`
-- **Production Status:** `IN PROGRESS` *(2 of 4 variants — `mossy_boulder_a/b.glb` + `.tscn` — landed by AGY; remaining 2 variants `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(`mossy_boulder_a/b/c/d.glb` + `.tscn` wired to `mat_stone_mossy.tres` world-up triplanar moss shader landed)*
 
 ---
 
@@ -441,7 +441,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Modular `.tscn` pieces with simple `BoxShape3D` / `ConvexPolygonShape3D` collision on Layer 1 (`World`) + Layer 7 (`CameraOccluder`); `OccluderInstance3D` ready.
 - **Priority:** `P0`
-- **Production Status:** `IN PROGRESS` *(1 of 4 segments — `ruin_wall_segment.glb` + `.tscn` — landed by AGY; intact, corner & parapet variants `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(`ruin_wall_segment`, `ruin_wall_intact`, `ruin_wall_corner`, `ruin_wall_parapet` + `.tscn` landed)*
 
 ### `ARC-RUN-002` — Ruined Stone Pillars Kit (3 Variants: Intact, Fractured, Fallen)
 - **Category:** Architecture
@@ -456,7 +456,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Reusable `.tscn` + cylinder/box collider on Layer 1 + Layer 7.
 - **Priority:** `P0`
-- **Production Status:** `IN PROGRESS` *(1 of 3 variants — `ruin_broken_pillar.glb` + `.tscn` — landed by AGY; intact & fallen drum variants `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(`ruin_broken_pillar`, `ruin_pillar_intact`, `ruin_pillar_fallen` + `.tscn` landed)*
 
 ### `ARC-RUN-003` — Broken Ancient Statues (2 Variants)
 - **Category:** Architecture / Landmark
@@ -471,7 +471,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Landmark `.tscn` + simplified convex hull collider on Layer 1 + Layer 7.
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`statue_guardian_broken.glb`, `statue_kneeling_mossy.glb` + `.tscn` landed)*
 
 ### `ARC-BRG-001` — Medieval Arched Stone Bridge
 - **Category:** Architecture
@@ -486,7 +486,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `.tscn` with smooth ramp/box deck collision (`floor_max_angle <= 35°` for `Player.tscn`), parapet collision on Layer 1 (`World`) + Layer 7 (`CameraOccluder`), `NavigationMesh` walkable deck.
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`bridge_stone_arched.glb` + `BridgeStoneArched.tscn` walkable ramp/deck colliders landed)*
 
 ### `ARC-GAT-001` — Ancient Ruined Stone Gatehouse / Archway
 - **Category:** Architecture / Landmark
@@ -501,7 +501,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `.tscn` with flanking pillar box colliders (Layer 1 + Layer 7) and optional region-transition `Area3D` trigger.
 - **Priority:** `P0`
-- **Production Status:** `IN PROGRESS` *(Initial `ruin_archway.glb` + `RuinArchway.tscn` landed by AGY; monumental gatehouse + iron portcullis pass `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(`ruin_archway.glb` + `gate_ancient_ruined.glb` + `GateAncientRuined.tscn` landed)*
 
 ### `ARC-HUB-001` — Elarion Kingdom Modular Castle & Town Kit
 - **Category:** Architecture
@@ -535,7 +535,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `.tscn` with simple `BoxShape3D`/`CylinderShape3D` on Layer 1 (`World`).
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`crate_wooden.glb`, `chest_supply.glb`, `barrel_wooden.glb` + `.tscn` in `assets/environment/props/` landed)*
 
 ### `PRP-LGT-001` — Medieval Iron Torches & Standing Braziers (2 Variants: Wall Sconce, Standing Brazier)
 - **Category:** Prop / Lighting
@@ -550,7 +550,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** `.tscn` with `OmniLight3D` (shadows OFF by default unless hero light; `distance_fade_enabled = true`), `VFX-FIR-001` child, simple collider.
 - **Priority:** `P0`
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`torch_wall.glb`, `brazier_standing.glb` + `.tscn` with `TorchFire.tscn` landed)*
 
 ### `PRP-INT-001` — Medieval Lanterns, Tables, Loot Chests & Forge Props
 - **Category:** Prop
@@ -577,13 +577,13 @@ All Phase 2 core materials live in `materials/` as shared `.tres` resources refe
 |---|---|---|---|---|---|---|---|
 | `MAT-STN-001` | **Mossy Stone** | `materials/mat_env_rock_mossy.tres` | Albedo, Normal, ORM, Height | `1024`–`2048` | Damp dark stone (`roughness 0.55–0.85`) + plush matte moss (`roughness 0.85–0.96`, `metallic 0.0`), triplanar/world-up moss option. | `P0` | `INTEGRATED` *(1K `rock_mossy` PBR set + `.tres` landed by AGY)* |
 | `MAT-STN-002` | **Weathered Stone** | `materials/mat_env_stone_ruins.tres` / `mat_stone_weathered.tres` | Albedo, Normal, ORM, Height | `1024`–`2048` | Eroded ashlar/granite PBR (`roughness 0.72–0.95`, crevice AO, natural fractures). | `P0` | `INTEGRATED` *(1K `stone_ruins` PBR set + `.tres` landed by AGY)* |
-| `MAT-WOD-001` | **Ancient Wood** | `materials/mat_wood_aged.tres` | Albedo, Normal, ORM | `1024`–`2048` | Upgrade Phase 1 placeholder to deeply grained, knotted, sun-bleached/damp timber (`roughness 0.65–0.92`, `metallic 0.0`). | `P0` | `IN PROGRESS` *(Phase 1 procedural placeholder exists)* |
+| `MAT-WOD-001` | **Ancient Wood** | `materials/mat_wood_aged.tres` | Albedo, Normal, ORM | `1024`–`2048` | Deeply grained, knotted, weathered oak timber (`roughness 0.68–0.94`, `metallic 0.0`). | `P0` | `INTEGRATED` *(1K `wood_aged` PBR set + upgraded `.tres` landed)* |
 | `MAT-TRN-001` | **Natural Forest Soil** | `materials/mat_env_soil_forest.tres` | Albedo, Normal, ORM, Height | `1024`–`2048` | Dark loamy earth, pebbles, fallen twigs/needles (`roughness 0.78–0.96`, damp patches `0.55–0.70`), seamless tileable. | `P0` | `INTEGRATED` *(1K `soil_forest` PBR set + `.tres` landed by AGY)* |
-| `MAT-GRS-001` | **Forest Grass (Terrain + Blades)** | `materials/mat_grass_verdant.tres` | Albedo, Normal, ORM, Alpha (blades) | `1024` | Ground cover tileable + foliage blade shader (`Alpha Scissor`, `Backlight`, muted realistic olive-emerald palette, never neon). | `P0` | `PLANNED` |
+| `MAT-GRS-001` | **Forest Grass (Terrain + Blades)** | `materials/mat_grass_verdant.tres` | Albedo, Normal, ORM, Alpha (blades) | `1024` | Ground cover + foliage shader (`shaders/foliage_wind.gdshader`, `Alpha Scissor`, `Backlight`, muted realistic greens). | `P0` | `INTEGRATED` *(1K `foliage_verdant` atlas + `foliage_wind.gdshader` + `.tres` landed)* |
 | `MAT-BRK-001` | **Ancient Tree Bark** | `materials/mat_env_bark_ancient.tres` | Albedo, Normal, ORM, Height | `1024`–`2048` | Deep vertical furrows, lichen flecks, moss in root crevices (`roughness 0.82–0.96`, strong normal relief). | `P0` | `INTEGRATED` *(1K `bark_ancient` & `foliage_oak` PBR sets + `.tres` landed by AGY)* |
 | `MAT-MTL-001` | **Forged & Weathered Metal** | `materials/mat_metal_steel_worn.tres` / `mat_iron_forged.tres` | Albedo, Normal, ORM | `1024`–`2048` | Hammered dark iron/steel (`metallic 0.85–0.96` bare, `0.0` in rust/grime pockets; `roughness 0.25–0.65`). | `P0` | `INTEGRATED` *(1K `metal_steel_worn` PBR set + `.tres` landed by AGY)* |
-| `MAT-LTH-001` | **Worn Leather** | `materials/mat_leather_worn.tres` | Albedo, Normal, ORM | `1024`–`2048` | Upgrade Phase 1 placeholder to full-grain creased hide with scuffs, oil darkening, stitch details (`roughness 0.48–0.82`, `metallic 0.0`). | `P0` | `IN PROGRESS` *(Phase 1 procedural placeholder exists)* |
-| `MAT-CLH-001` | **Weathered Linen & Wool** | `materials/mat_cloth_linen.tres` | Albedo, Normal, ORM | `1024` | Upgrade Phase 1 placeholder to woven fabric microstructure (`roughness 0.82–0.96`, zero plastic gloss). | `P1` | `IN PROGRESS` *(Phase 1 procedural placeholder exists)* |
+| `MAT-LTH-001` | **Worn Leather** | `materials/mat_leather_worn.tres` | Albedo, Normal, ORM | `1024`–`2048` | Full-grain creased hide with scuffs, oil darkening, pebble pores (`roughness 0.48–0.84`, `metallic 0.0`). | `P0` | `INTEGRATED` *(1K `leather_worn` PBR set + upgraded `.tres` landed)* |
+| `MAT-CLH-001` | **Weathered Linen & Wool** | `materials/mat_cloth_linen.tres` | Albedo, Normal, ORM | `1024` | Coarse woven medieval linen/wool microstructure (`roughness 0.82–0.97`, zero plastic gloss). | `P1` | `INTEGRATED` *(1K `cloth_linen` PBR set + upgraded `.tres` landed)* |
 
 ---
 
@@ -617,7 +617,7 @@ All Phase 2 core materials live in `materials/` as shared `.tres` resources refe
 - **Export Format:** Native Godot `.tscn` + `.png` flipbooks.
 - **Godot Integration Requirements:** Child of `PRP-LGT-001` and Verdant Vale lighting sub-scene.
 - **Priority:** `P0` *(Torch flame needed for `PRP-LGT-001`)*
-- **Production Status:** `PLANNED`
+- **Production Status:** `INTEGRATED` *(`assets/vfx/fire/{fire_flipbook_4x4,ember_soft}.png` + `scenes/vfx/TorchFire.tscn` landed and wired into `TorchWall.tscn` & `BrazierStanding.tscn`)*
 
 ### `VFX-MAG-001` — Elemental Magic Suite (Fire, Ice, Aether, Healing)
 - **Category:** Visual Effects
