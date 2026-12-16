@@ -6,8 +6,9 @@ Every asset integrated into `assets/` must be tracked here before entering produ
 |---|---|---|---|---|
 | `assets/characters/player_proxy/player_proxy.glb` | Phase 1 Character Proxy | Project Original (Blender 5.3) | Project Original | Phase 1 armored warrior stand-in (1.81 m tall, base at y=0, facing -Z). |
 | `assets/environment/test_gym/stone_pillar.glb` | Phase 1 Column Prop | Project Original (Blender 5.3) | Project Original | Phase 1 weathered stone pillar (4.20 m tall, base at y=0). |
-| `assets/characters/hero_warrior/hero_warrior.glb` | Rigged Hero Character | Project Original (Blender 5.3) | Project Original | Phase 2 rigged/animated hero warrior (1.84 m, 30 bones, WeaponSocket.R/L, BackWeaponSocket, HeadSocket, 13 clips). |
-| `assets/weapons/greatsword/greatsword.glb` | Hero Weapon | Project Original (Blender 5.3) | Project Original | Phase 2 two-handed medieval greatsword (1.49 m length, grip pivot at origin). |
+| `assets/characters/hero_warrior/hero_warrior.glb` | Rigged Hero Character | User-Provided Sculpt (`charAssets/char.glb`) + Project Rig/Cloth (Blender 5.3) | Project / Operator Supplied | Clean sculpted warrior protagonist (1.82 m, 46 bones incl. 19 cloth bones + sockets, 5 PBR material slots, 14 clips + RESET). |
+| `assets/weapons/greatsword/greatsword.glb` | Hero Weapon | Project Original (Blender 5.3) | Project Original | Gothic two-handed medieval greatsword with flared parrying lugs and fuller ridge (1.525 m length, grip pivot at origin). |
+| `charAssets/char.glb`, `charAssets/mainchar.jpeg` | Hero Sculpt Source & Concept | Operator Supplied | Project / Operator Supplied | Source sculpted warrior mesh and visual reference used for `CHR-PLR-001` and `WPN-SWD-001`. |
 | `assets/weapons/longsword/longsword_knight.glb` | Hero / Knight Weapon | Project Original (Blender 5.3) | Project Original | Phase 2 knight's longsword (1.12 m length, grip pivot at origin). |
 | `assets/characters/corrupted_warrior/corrupted_warrior.glb` | Rigged Basic Enemy | Project Original (Blender 5.3) | Project Original | Phase 2 rigged/animated corrupted forest warrior (1.99 m, 30 bones, 8 clips). |
 | `assets/characters/enemy_bramble_warden/enemy_bramble_warden.glb` | Rigged Elite Enemy | Project Original (Blender 5.3) | Project Original | Phase 2 towering Bramble-Bound Warden (2.54 m, 30 bones, root antlers, halberd, 7 clips). |

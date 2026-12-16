@@ -1,13 +1,16 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_ctrl"]
 [ext_resource type="PackedScene" path="res://assets/characters/hero_warrior/hero_warrior.glb" id="2_hero_glb"]
 [ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="3_camera_rig"]
 [ext_resource type="Material" path="res://materials/mat_metal_steel_worn.tres" id="4_mat_steel"]
 [ext_resource type="Material" path="res://materials/mat_leather_worn.tres" id="5_mat_leather"]
-[ext_resource type="Material" path="res://materials/mat_cloth_linen.tres" id="6_mat_cloth"]
+[ext_resource type="Material" path="res://materials/mat_hero_cloak.tres" id="6_mat_cloak"]
 [ext_resource type="PackedScene" path="res://scenes/combat/Greatsword.tscn" id="7_greatsword"]
 [ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="8_player_animator"]
+[ext_resource type="Material" path="res://materials/mat_hero_skin.tres" id="9_mat_skin"]
+[ext_resource type="Material" path="res://materials/mat_hero_hair.tres" id="10_mat_hair"]
+[ext_resource type="Script" path="res://scripts/player/hero_cloth_controller.gd" id="11_cloth_ctrl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -36,13 +39,19 @@ shape = SubResource("CapsuleShape3D_player")
 [node name="HeroWarriorMesh" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D" index="0"]
 surface_material_override/0 = ExtResource("4_mat_steel")
 surface_material_override/1 = ExtResource("5_mat_leather")
-surface_material_override/2 = ExtResource("6_mat_cloth")
+surface_material_override/2 = ExtResource("6_mat_cloak")
+surface_material_override/3 = ExtResource("9_mat_skin")
+surface_material_override/4 = ExtResource("10_mat_hair")
 
 [node name="WeaponAttachment" type="BoneAttachment3D" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D"]
 bone_name = "WeaponSocket.R"
-bone_idx = 21
+bone_idx = 34
 
 [node name="Greatsword" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D/WeaponAttachment" instance=ExtResource("7_greatsword")]
+
+[node name="ClothPhysicsSimulator" type="SpringBoneSimulator3D" parent="VisualRoot/HeroWarrior/WarriorArmature/Skeleton3D" node_paths=PackedStringArray("controller")]
+script = ExtResource("11_cloth_ctrl")
+controller = NodePath("../../../../..")
 
 [node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("controller", "animation_player", "model_root")]
 script = ExtResource("8_player_animator")

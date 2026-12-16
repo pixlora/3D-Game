@@ -53,7 +53,7 @@
 - **Export Format:** `.glb` (mesh + skeleton + embedded or separate `.glb` animation library).
 - **Godot Integration Requirements:** Replace `PlayerProxy` under `Player.tscn/VisualRoot`; wire `AnimationTree` (`StateMachine` + blend spaces); attach weapon sockets; no mesh collision (uses `CharacterBody3D` capsule).
 - **Priority:** `P0`
-- **Production Status:** `INTEGRATED` *(Upgraded `hero_warrior.glb` [30 bones including `UpperChest`, `Toes.L/R`, `WeaponSocket.R/L`, `BackWeaponSocket`, `HeadSocket`, 13 combat/locomotion clips] integrated in `Player.tscn`; optional high-res sculpt/2K skin-SSS polish `PLANNED`)*
+- **Production Status:** `INTEGRATED` *(Sculpted warrior mesh from `charAssets/char.glb` rigged & integrated as `assets/characters/hero_warrior/hero_warrior.glb` [1.82 m, 46 bones incl. 19 flexible cloth bones `Cape_L/C/R_01..04`, `Tabard_01..03`, `Skirt_L/R_01..02`, sockets `WeaponSocket.R/L`, `BackWeaponSocket`, `HeadSocket`, 14 combat/locomotion clips + `RESET`, 5 PBR material slots with SSS skin & 2-sided woven cloak] + real-time `HeroClothController` (`SpringBoneSimulator3D` + 6 body collision capsules) in `Player.tscn`)*
 
 ---
 
@@ -234,7 +234,7 @@
 - **Export Format:** `.glb`
 - **Godot Integration Requirements:** Weapon `.tscn` with `HitboxComponent` (`Area3D`, Layer 4), `TrailStart`/`TrailEnd` `Marker3D`s, and `WeaponData` `.tres` resource in `resources/weapons/`.
 - **Priority:** `P0`
-- **Production Status:** `INTEGRATED` *(`assets/weapons/greatsword/greatsword.glb` [1.49 m] + `scenes/combat/Greatsword.tscn` with `TrailStart`/`TrailEnd` + Layer 4 `HitboxArea` + `resources/weapons/greatsword_forged.tres` landed)*
+- **Production Status:** `INTEGRATED` *(Upgraded gothic greatsword `assets/weapons/greatsword/greatsword.glb` [1.525 m, fluted teardrop pommel, ribbed leather grip, swept gothic crossguard, spiked ricasso parrying lugs & central fuller blade] + `scenes/combat/Greatsword.tscn` with `TrailStart`/`TrailEnd` + Layer 4 `HitboxArea` + `resources/weapons/greatsword_forged.tres`)*
 
 ### `WPN-SWD-002` — Knight's Longsword
 - **Category:** Weapon
