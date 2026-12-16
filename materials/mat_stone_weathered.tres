@@ -1,0 +1,70 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_albedo"]
+offsets = PackedFloat32Array(0, 0.4, 0.78, 1)
+colors = PackedColorArray(0.24, 0.228, 0.21, 1, 0.34, 0.325, 0.298, 1, 0.42, 0.4, 0.365, 1, 0.28, 0.275, 0.25, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_albedo"]
+noise_type = 3
+seed = 201
+frequency = 0.035
+fractal_type = 1
+fractal_octaves = 5
+fractal_lacunarity = 2.15
+fractal_gain = 0.55
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_albedo"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+noise = SubResource("FastNoiseLite_albedo")
+color_ramp = SubResource("Gradient_albedo")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_normal"]
+noise_type = 3
+seed = 202
+frequency = 0.065
+fractal_type = 2
+fractal_octaves = 5
+fractal_lacunarity = 2.1
+fractal_gain = 0.52
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_normal"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+as_normal_map = true
+bump_strength = 7.5
+noise = SubResource("FastNoiseLite_normal")
+
+[sub_resource type="Gradient" id="Gradient_roughness"]
+colors = PackedColorArray(0.72, 0.72, 0.72, 1, 0.96, 0.96, 0.96, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_roughness"]
+noise_type = 1
+seed = 203
+frequency = 0.05
+fractal_type = 1
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_roughness"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+noise = SubResource("FastNoiseLite_roughness")
+color_ramp = SubResource("Gradient_roughness")
+
+[resource]
+resource_name = "MatStoneWeathered"
+albedo_texture = SubResource("NoiseTexture2D_albedo")
+roughness_texture = SubResource("NoiseTexture2D_roughness")
+normal_enabled = true
+normal_scale = 1.15
+normal_texture = SubResource("NoiseTexture2D_normal")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5

@@ -1,0 +1,586 @@
+[gd_scene load_steps=56 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/base_level.gd" id="1_base_level"]
+[ext_resource type="PackedScene" path="res://scenes/maps/test_gym/TestGymLighting.tscn" id="2_lighting"]
+[ext_resource type="Material" path="res://materials/mat_cobble_ground.tres" id="3_mat_cobble"]
+[ext_resource type="Material" path="res://materials/mat_stone_weathered.tres" id="4_mat_stone"]
+[ext_resource type="Material" path="res://materials/mat_wood_aged.tres" id="5_mat_wood"]
+[ext_resource type="PackedScene" path="res://assets/environment/test_gym/stone_pillar.glb" id="6_pillar_glb"]
+[ext_resource type="Material" path="res://materials/mat_lookdev_dark.tres" id="7_mat_dark"]
+[ext_resource type="Material" path="res://materials/mat_lookdev_neutral.tres" id="8_mat_neutral"]
+[ext_resource type="Material" path="res://materials/mat_lookdev_metal.tres" id="9_mat_metal"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = ExtResource("3_mat_cobble")
+size = Vector3(64, 1, 64)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(64, 1, 64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+material = ExtResource("4_mat_stone")
+size = Vector3(64, 1.6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(64, 1.6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
+material = ExtResource("4_mat_stone")
+size = Vector3(1, 1.6, 62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(1, 1.6, 62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_terrace"]
+material = ExtResource("4_mat_stone")
+size = Vector3(16, 2, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_terrace"]
+size = Vector3(16, 2, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_0"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 0.2, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_0"]
+size = Vector3(3.6, 0.2, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_1"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 0.4, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_1"]
+size = Vector3(3.6, 0.4, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_2"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 0.6, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_2"]
+size = Vector3(3.6, 0.6, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_3"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 0.8, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_3"]
+size = Vector3(3.6, 0.8, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_4"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 1, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_4"]
+size = Vector3(3.6, 1, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_5"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 1.2, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_5"]
+size = Vector3(3.6, 1.2, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_6"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 1.4, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_6"]
+size = Vector3(3.6, 1.4, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_7"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 1.6, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_7"]
+size = Vector3(3.6, 1.6, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_8"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 1.8, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_8"]
+size = Vector3(3.6, 1.8, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step_9"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.6, 2, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step_9"]
+size = Vector3(3.6, 2, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp_walkable"]
+material = ExtResource("3_mat_cobble")
+size = Vector3(3, 0.4, 5.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp_walkable"]
+size = Vector3(3, 0.4, 5.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp_steep"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3, 0.4, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp_steep"]
+size = Vector3(3, 0.4, 3.6)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pillar_shaft"]
+height = 4.2
+radius = 0.38
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar_plinth"]
+size = Vector3(0.98, 0.55, 0.98)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+material = ExtResource("4_mat_stone")
+size = Vector3(9.6, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(9.6, 0.9, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cam_wall"]
+material = ExtResource("4_mat_stone")
+size = Vector3(6, 4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cam_wall"]
+size = Vector3(6, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth"]
+material = ExtResource("4_mat_stone")
+size = Vector3(2.6, 0.8, 2.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plinth"]
+size = Vector3(2.6, 0.8, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_timber_platform"]
+material = ExtResource("5_mat_wood")
+size = Vector3(3.2, 0.28, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_timber_platform"]
+size = Vector3(3.2, 0.28, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lookdev_base"]
+material = ExtResource("4_mat_stone")
+size = Vector3(3.8, 1, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lookdev_base"]
+size = Vector3(3.8, 1, 1.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lookdev_dark"]
+material = ExtResource("7_mat_dark")
+radius = 0.38
+height = 0.76
+radial_segments = 64
+rings = 32
+
+[sub_resource type="SphereMesh" id="SphereMesh_lookdev_neutral"]
+material = ExtResource("8_mat_neutral")
+radius = 0.38
+height = 0.76
+radial_segments = 64
+rings = 32
+
+[sub_resource type="SphereMesh" id="SphereMesh_lookdev_metal"]
+material = ExtResource("9_mat_metal")
+radius = 0.38
+height = 0.76
+radial_segments = 64
+rings = 32
+
+[node name="TestGym" type="Node3D" node_paths=PackedStringArray("player_spawn")]
+script = ExtResource("1_base_level")
+level_name = "Phase 1 Test Gym"
+player_spawn = NodePath("Markers/PlayerSpawn")
+
+[node name="Lighting" parent="." instance=ExtResource("2_lighting")]
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="CourtyardFloor" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/CourtyardFloor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/CourtyardFloor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="NorthWall" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -31.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/NorthWall"]
+mesh = SubResource("BoxMesh_wall_ns")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/NorthWall"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="SouthWall" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 31.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/SouthWall"]
+mesh = SubResource("BoxMesh_wall_ns")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/SouthWall"]
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="EastWall" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0.8, 0)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/EastWall"]
+mesh = SubResource("BoxMesh_wall_ew")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/EastWall"]
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="WestWall" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 0.8, 0)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/WestWall"]
+mesh = SubResource("BoxMesh_wall_ew")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/WestWall"]
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="OverlookTerrace" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -18)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/OverlookTerrace"]
+mesh = SubResource("BoxMesh_terrace")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/OverlookTerrace"]
+shape = SubResource("BoxShape3D_terrace")
+
+[node name="StoneStaircase" type="Node3D" parent="Architecture"]
+
+[node name="Step0" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -8.2)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step0"]
+mesh = SubResource("BoxMesh_step_0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step0"]
+shape = SubResource("BoxShape3D_step_0")
+
+[node name="Step1" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -8.6)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step1"]
+mesh = SubResource("BoxMesh_step_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step1"]
+shape = SubResource("BoxShape3D_step_1")
+
+[node name="Step2" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -9)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step2"]
+mesh = SubResource("BoxMesh_step_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step2"]
+shape = SubResource("BoxShape3D_step_2")
+
+[node name="Step3" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -9.4)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step3"]
+mesh = SubResource("BoxMesh_step_3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step3"]
+shape = SubResource("BoxShape3D_step_3")
+
+[node name="Step4" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -9.8)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step4"]
+mesh = SubResource("BoxMesh_step_4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step4"]
+shape = SubResource("BoxShape3D_step_4")
+
+[node name="Step5" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -10.2)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step5"]
+mesh = SubResource("BoxMesh_step_5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step5"]
+shape = SubResource("BoxShape3D_step_5")
+
+[node name="Step6" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -10.6)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step6"]
+mesh = SubResource("BoxMesh_step_6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step6"]
+shape = SubResource("BoxShape3D_step_6")
+
+[node name="Step7" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -11)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step7"]
+mesh = SubResource("BoxMesh_step_7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step7"]
+shape = SubResource("BoxShape3D_step_7")
+
+[node name="Step8" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -11.4)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step8"]
+mesh = SubResource("BoxMesh_step_8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step8"]
+shape = SubResource("BoxShape3D_step_8")
+
+[node name="Step9" type="StaticBody3D" parent="Architecture/StoneStaircase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -11.8)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/StoneStaircase/Step9"]
+mesh = SubResource("BoxMesh_step_9")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/StoneStaircase/Step9"]
+shape = SubResource("BoxShape3D_step_9")
+
+[node name="WalkableRamp" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, -5.5, 0.82, -9.7)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/WalkableRamp"]
+mesh = SubResource("BoxMesh_ramp_walkable")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/WalkableRamp"]
+shape = SubResource("BoxShape3D_ramp_walkable")
+
+[node name="SteepRefusalRamp" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 0.573576, -0.819152, 0, 0.819152, 0.573576, -11.5, 1.2, -9)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/SteepRefusalRamp"]
+mesh = SubResource("BoxMesh_ramp_steep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/SteepRefusalRamp"]
+shape = SubResource("BoxShape3D_ramp_steep")
+
+[node name="Colonnade" type="Node3D" parent="Architecture"]
+
+[node name="PillarFL" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="PillarModel" parent="Architecture/Colonnade/PillarFL" instance=ExtResource("6_pillar_glb")]
+
+[node name="StonePillarMesh" parent="Architecture/Colonnade/PillarFL/PillarModel" index="0"]
+surface_material_override/0 = ExtResource("4_mat_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarFL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pillar_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarFL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_pillar_plinth")
+
+[node name="PillarFR" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="PillarModel" parent="Architecture/Colonnade/PillarFR" instance=ExtResource("6_pillar_glb")]
+
+[node name="StonePillarMesh" parent="Architecture/Colonnade/PillarFR/PillarModel" index="0"]
+surface_material_override/0 = ExtResource("4_mat_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarFR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pillar_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarFR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_pillar_plinth")
+
+[node name="PillarML" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -2.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="PillarModel" parent="Architecture/Colonnade/PillarML" instance=ExtResource("6_pillar_glb")]
+
+[node name="StonePillarMesh" parent="Architecture/Colonnade/PillarML/PillarModel" index="0"]
+surface_material_override/0 = ExtResource("4_mat_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarML"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pillar_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarML"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_pillar_plinth")
+
+[node name="PillarMR" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -2.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="PillarModel" parent="Architecture/Colonnade/PillarMR" instance=ExtResource("6_pillar_glb")]
+
+[node name="StonePillarMesh" parent="Architecture/Colonnade/PillarMR/PillarModel" index="0"]
+surface_material_override/0 = ExtResource("4_mat_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarMR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pillar_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarMR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_pillar_plinth")
+
+[node name="PillarBL" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -7)
+collision_layer = 65
+collision_mask = 0
+
+[node name="PillarModel" parent="Architecture/Colonnade/PillarBL" instance=ExtResource("6_pillar_glb")]
+
+[node name="StonePillarMesh" parent="Architecture/Colonnade/PillarBL/PillarModel" index="0"]
+surface_material_override/0 = ExtResource("4_mat_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarBL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pillar_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarBL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_pillar_plinth")
+
+[node name="PillarBR" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -7)
+collision_layer = 65
+collision_mask = 0
+
+[node name="PillarModel" parent="Architecture/Colonnade/PillarBR" instance=ExtResource("6_pillar_glb")]
+
+[node name="StonePillarMesh" parent="Architecture/Colonnade/PillarBR/PillarModel" index="0"]
+surface_material_override/0 = ExtResource("4_mat_stone")
+
+[node name="ShaftCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarBR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pillar_shaft")
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="Architecture/Colonnade/PillarBR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_pillar_plinth")
+
+[node name="StoneArchLintel" type="StaticBody3D" parent="Architecture/Colonnade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.65, 2)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/Colonnade/StoneArchLintel"]
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/Colonnade/StoneArchLintel"]
+shape = SubResource("BoxShape3D_lintel")
+
+[node name="CameraTestWall" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 2, 3)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/CameraTestWall"]
+mesh = SubResource("BoxMesh_cam_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/CameraTestWall"]
+shape = SubResource("BoxShape3D_cam_wall")
+
+[node name="JumpPlinthA" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.4, -4.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/JumpPlinthA"]
+mesh = SubResource("BoxMesh_plinth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/JumpPlinthA"]
+shape = SubResource("BoxShape3D_plinth")
+
+[node name="JumpPlinthB" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.4, -9.3)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/JumpPlinthB"]
+mesh = SubResource("BoxMesh_plinth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/JumpPlinthB"]
+shape = SubResource("BoxShape3D_plinth")
+
+[node name="TimberBridgePlatform" type="StaticBody3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.35, -13.5)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/TimberBridgePlatform"]
+mesh = SubResource("BoxMesh_timber_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/TimberBridgePlatform"]
+shape = SubResource("BoxShape3D_timber_platform")
+
+[node name="Lookdev" type="Node3D" parent="."]
+
+[node name="LookdevPlinth" type="StaticBody3D" parent="Lookdev"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.5, 3)
+collision_layer = 65
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lookdev/LookdevPlinth"]
+mesh = SubResource("BoxMesh_lookdev_base")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lookdev/LookdevPlinth"]
+shape = SubResource("BoxShape3D_lookdev_base")
+
+[node name="SphereDark" type="MeshInstance3D" parent="Lookdev"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 1.4, 3)
+mesh = SubResource("SphereMesh_lookdev_dark")
+
+[node name="SphereNeutral" type="MeshInstance3D" parent="Lookdev"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.4, 3)
+mesh = SubResource("SphereMesh_lookdev_neutral")
+
+[node name="SphereMetal" type="MeshInstance3D" parent="Lookdev"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, 1.4, 3)
+mesh = SubResource("SphereMesh_lookdev_metal")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="PlayerSpawn" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 9)
+
+[editable path="Architecture/Colonnade/PillarFL/PillarModel"]
+[editable path="Architecture/Colonnade/PillarFR/PillarModel"]
+[editable path="Architecture/Colonnade/PillarML/PillarModel"]
+[editable path="Architecture/Colonnade/PillarMR/PillarModel"]
+[editable path="Architecture/Colonnade/PillarBL/PillarModel"]
+[editable path="Architecture/Colonnade/PillarBR/PillarModel"]

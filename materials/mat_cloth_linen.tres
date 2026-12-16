@@ -1,0 +1,63 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_albedo"]
+colors = PackedColorArray(0.095, 0.1, 0.115, 1, 0.165, 0.172, 0.195, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_albedo"]
+noise_type = 1
+seed = 501
+frequency = 0.08
+fractal_type = 1
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_albedo"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+noise = SubResource("FastNoiseLite_albedo")
+color_ramp = SubResource("Gradient_albedo")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_normal"]
+noise_type = 3
+seed = 502
+frequency = 0.28
+fractal_type = 1
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_normal"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+as_normal_map = true
+bump_strength = 4.5
+noise = SubResource("FastNoiseLite_normal")
+
+[sub_resource type="Gradient" id="Gradient_roughness"]
+colors = PackedColorArray(0.85, 0.85, 0.85, 1, 0.98, 0.98, 0.98, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_roughness"]
+noise_type = 1
+seed = 503
+frequency = 0.1
+fractal_type = 1
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_roughness"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+noise = SubResource("FastNoiseLite_roughness")
+color_ramp = SubResource("Gradient_roughness")
+
+[resource]
+resource_name = "MatClothLinen"
+albedo_texture = SubResource("NoiseTexture2D_albedo")
+roughness_texture = SubResource("NoiseTexture2D_roughness")
+normal_enabled = true
+normal_scale = 0.85
+normal_texture = SubResource("NoiseTexture2D_normal")
+uv1_scale = Vector3(3.5, 3.5, 3.5)
+texture_filter = 5

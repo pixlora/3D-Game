@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_normal"]
+noise_type = 1
+seed = 701
+frequency = 0.12
+fractal_type = 1
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_normal"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("FastNoiseLite_normal")
+
+[resource]
+resource_name = "MatLookdevDark"
+albedo_color = Color(0.06, 0.06, 0.065, 1)
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = SubResource("NoiseTexture2D_normal")

@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/characters/player_proxy/player_proxy.glb" id="2_player_glb"]
+[ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="3_camera_rig"]
+[ext_resource type="Material" path="res://materials/mat_iron_forged.tres" id="4_mat_iron"]
+[ext_resource type="Material" path="res://materials/mat_leather_worn.tres" id="5_mat_leather"]
+[ext_resource type="Material" path="res://materials/mat_cloth_linen.tres" id="6_mat_cloth"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera"]
+radius = 0.3
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera_rig", "visual_root")]
+collision_layer = 2
+collision_mask = 5
+floor_max_angle = 0.785398
+floor_snap_length = 0.25
+script = ExtResource("1_player_ctrl")
+camera_rig = NodePath("CameraRig")
+visual_root = NodePath("VisualRoot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="PlayerProxy" parent="VisualRoot" instance=ExtResource("2_player_glb")]
+
+[node name="PlayerProxyMesh" parent="VisualRoot/PlayerProxy" index="0"]
+surface_material_override/0 = ExtResource("4_mat_iron")
+surface_material_override/1 = ExtResource("5_mat_leather")
+surface_material_override/2 = ExtResource("6_mat_cloth")
+
+[node name="CameraAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("target_anchor", "excluded_body", "spring_arm", "camera")]
+top_level = true
+script = ExtResource("3_camera_rig")
+target_anchor = NodePath("../CameraAnchor")
+excluded_body = NodePath("..")
+spring_arm = NodePath("SpringArm3D")
+camera = NodePath("SpringArm3D/Camera3D")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+collision_mask = 65
+shape = SubResource("SphereShape3D_camera")
+spring_length = 4.2
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+current = true
+fov = 65.0
+near = 0.1
+far = 1500.0
+
+[editable path="VisualRoot/PlayerProxy"]

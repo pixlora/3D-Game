@@ -1,0 +1,72 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_albedo"]
+offsets = PackedFloat32Array(0, 0.45, 0.8, 1)
+colors = PackedColorArray(0.145, 0.141, 0.125, 1, 0.235, 0.224, 0.196, 1, 0.294, 0.278, 0.243, 1, 0.188, 0.212, 0.165, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_albedo"]
+noise_type = 2
+seed = 101
+frequency = 0.045
+fractal_type = 1
+fractal_octaves = 4
+fractal_lacunarity = 2.2
+fractal_gain = 0.55
+cellular_return_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_albedo"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+noise = SubResource("FastNoiseLite_albedo")
+color_ramp = SubResource("Gradient_albedo")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_normal"]
+noise_type = 2
+seed = 102
+frequency = 0.055
+fractal_type = 1
+fractal_octaves = 5
+fractal_lacunarity = 2.1
+fractal_gain = 0.5
+cellular_return_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_normal"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+as_normal_map = true
+bump_strength = 8.5
+noise = SubResource("FastNoiseLite_normal")
+
+[sub_resource type="Gradient" id="Gradient_roughness"]
+colors = PackedColorArray(0.62, 0.62, 0.62, 1, 0.95, 0.95, 0.95, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_roughness"]
+noise_type = 3
+seed = 103
+frequency = 0.04
+fractal_type = 1
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_roughness"]
+width = 512
+height = 512
+seamless = true
+seamless_blend_skirt = 0.25
+noise = SubResource("FastNoiseLite_roughness")
+color_ramp = SubResource("Gradient_roughness")
+
+[resource]
+resource_name = "MatCobbleGround"
+albedo_texture = SubResource("NoiseTexture2D_albedo")
+roughness_texture = SubResource("NoiseTexture2D_roughness")
+normal_enabled = true
+normal_scale = 1.25
+normal_texture = SubResource("NoiseTexture2D_normal")
+uv1_scale = Vector3(0.32, 0.32, 0.32)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
