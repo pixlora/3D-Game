@@ -19,12 +19,16 @@
 ## Visual Showcase (In-Engine Forward+ / Vulkan Captures)
 
 <p align="center">
-  <img src="documentation/media/showcase_gameplay.png" alt="Third-person Hero Warrior with Greatsword in TestGym" width="100%" />
+  <img src="documentation/media/showcase_gameplay.png" alt="Sculpted Hero Warrior wielding upgraded gothic Greatsword in AssetShowcase" width="100%" />
 </p>
 
-| Character & Weapon Showcase | Verdant Vale Environment Kit |
+| Character & Weapon Lineup | Real-Time Cloth Physics (`SpringBoneSimulator3D`) |
 |---|---|
-| ![Hero Warrior, Corrupted Warrior, and Greatsword](documentation/media/showcase_characters.png) | ![Ancient Oak Trees, Mossy Boulders, and Stone Ruins](documentation/media/showcase_environment.png) |
+| ![Bramble Warden, Corrupted Warrior, Sculpted Hero Warrior, Greatsword, and Longsword](documentation/media/showcase_characters.png) | ![Mid-sprint cape simulation driven by HeroClothController](documentation/media/showcase_cloth_motion.png) |
+
+| Verdant Vale Environment Kit | Medieval Props & `TorchFire` VFX |
+|---|---|
+| ![Ancient Trees, Ferns, Grass, Mossy Boulders, and Stone Ruins](documentation/media/showcase_environment.png) | ![Forged Iron Brazier, Wall Torch, Crate, Supply Chest, and Barrel](documentation/media/showcase_props_vfx.png) |
 
 ---
 
@@ -51,7 +55,7 @@
 | Phase | Milestone | Status | Key Deliverables |
 |---|---|---|---|
 | **Phase 1** | **Foundation** | Complete | `project.godot` (Forward+, Vulkan, Jolt), Git LFS, typed GDScript core, `Player` + `SpringArm3D` rig, PBR lookdev baseline, `TestGym` |
-| **Phase 2** | **Asset Library** | Complete | Rigged `HeroWarrior` (6 clips), `Greatsword`, rigged `CorruptedWarrior` (4 clips), 6 seamless 1K PBR texture sets, Verdant Vale trees/boulders/ruins prefabs, `AssetShowcase` |
+| **Phase 2** | **Asset Library (P0)** | Complete | Sculpted `HeroWarrior` (46 bones incl. 19 cloth bones + `HeroClothController`, 14 clips + `RESET`), upgraded gothic `Greatsword`, `Longsword`, `WeaponData`, rigged `CorruptedWarrior` & elite `BrambleWarden`, 10 seamless 1K PBR texture sets, `foliage_wind` & `stone_moss_triplanar` shaders, `TorchFire` VFX, 5 props, 26 Verdant Vale prefabs, `AssetShowcase` |
 | **Phase 3** | **First Sample Map (Verdant Vale)** | Next | Modular terrain, `MultiMeshInstance3D` vegetation scatter, ruins/bridge layout, atmosphere & 60 FPS profiling |
 | **Phase 4** | **Playable Prototype** | Planned | Combat state machine, light/heavy combos, hitbox/hurtbox components, poise/stagger, lock-on, `NavigationAgent3D` enemy AI |
 | **Phase 5** | **Vertical Slice** | Planned | Minimal HUD, main/pause/settings menus, combat/ambient SFX, VFX pass, mini-boss encounter |
@@ -65,12 +69,12 @@
 - **Scene Architecture (`Main.tscn`):** Persistent root `MainController` (`PROCESS_MODE_ALWAYS`) managing pausable `World` containers (`LevelRoot`, `EntityRoot`, `EffectRoot`) and deferred level switching (`BaseLevel`).
 - **Third-Person Controller (`PlayerController`):** Camera-relative movement with horizontal Y-zero normalization (pitch-invariant speed), walk (`2.20 m/s`), run (`5.20 m/s`), sprint (`7.80 m/s`), jump with coyote time (`0.12 s`) and jump buffering (`0.12 s`), and smooth character facing alignment.
 - **Collision-Aware Camera (`ThirdPersonCamera`):** Decoupled `top_level` orbit rig with exponential smoothing, mouse + right-stick support, and `SpringArm3D` (`SphereShape3D` excluding the player body).
-- **Decoupled Animation (`PlayerAnimator`):** Signal-driven presentation layer driving crossfaded `Idle`, `Walk`, `Run`, `Sprint`, and `Jump` clips plus `BoneAttachment3D` weapon mounting (`WeaponSocket.R`).
+- **Decoupled Animation & Cloth Physics (`PlayerAnimator` / `HeroClothController`):** Signal-driven presentation layer driving crossfaded `Idle`, `Walk`, `Run`, `Sprint`, and `Jump` clips, `BoneAttachment3D` weapon mounting (`WeaponSocket.R`), and real-time 6-chain `SpringBoneSimulator3D` cloth simulation with leg/torso collision capsules.
 
-### Phase 2 Assets & Materials
-- **Characters & Weapon:** `hero_warrior.glb` (`1.84 m`, 24 bones), `greatsword.glb` (`1.49 m`), `corrupted_warrior.glb` (`1.99 m`, 24 bones).
-- **Environment Kit (`assets/environment/verdant_vale/`):** `AncientTreeA/B`, `MossyBoulderA/B`, `RuinWallSegment`, `RuinArchway`, `RuinBrokenPillar` — each wrapped as a reusable `.tscn` prefab with simplified collisions and LOD visibility ranges.
-- **1K Seamless PBR Texture Sets (`assets/textures/`):** `stone_ruins`, `bark_ancient`, `foliage_oak` (alpha cutout), `soil_forest`, `rock_mossy`, `metal_steel_worn` (BPTC VRAM compressed).
+### Phase 2 Assets, Shaders & Materials
+- **Characters & Weapons:** Sculpted `hero_warrior.glb` (`1.82 m`, 46 bones incl. 19 cloth bones, 14 clips + `RESET`), `greatsword.glb` (`1.525 m`), `longsword_knight.glb` (`1.12 m`), `WeaponData` resources, `corrupted_warrior.glb` (`1.99 m`, 30 bones, 8 clips + `RESET`), and elite `enemy_bramble_warden.glb` (`2.54 m`, 30 bones, 7 clips + `RESET`).
+- **Environment Kit & Props:** 26 Verdant Vale `.tscn` prefabs (`AncientTreeA/B/C`, `SmallTreeA/B/C`, `FernClumpA/B`, `BushForestA`, `BushBrambleB`, `GrassClumpA/B/C`, `MossyBoulderA..D`, `RockGraniteA..C`, `RuinWall*`, `RuinArchway`, `RuinPillar*`, `StatueGuardianBroken`, `StatueKneelingMossy`, `BridgeStoneArched`, `GateAncientRuined`) + 5 medieval props (`CrateWooden`, `ChestSupply`, `BarrelWooden`, `TorchWall`, `BrazierStanding`) and `TorchFire.tscn` GPU particle VFX.
+- **Shaders & 1K PBR Texture Sets:** `foliage_wind.gdshader`, `stone_moss_triplanar.gdshader`, and 10 seamless Albedo/Normal/ORM sets (`stone_ruins`, `bark_ancient`, `foliage_oak`, `foliage_verdant`, `soil_forest`, `rock_mossy`, `metal_steel_worn`, `wood_aged`, `leather_worn`, `cloth_linen`).
 
 ---
 
@@ -96,20 +100,26 @@ ProjectPixlora/
 ├── default_bus_layout.tres        # Audio bus routing
 ├── AGENTS.md                      # Authoritative engineering & art standards
 ├── assets/
-│   ├── characters/                # hero_warrior, corrupted_warrior, player_proxy (.glb)
-│   ├── environment/               # verdant_vale kit & test_gym props (.glb + .tscn prefabs)
-│   ├── textures/                  # 1K seamless Albedo, Normal, ORM PNG texture sets
-│   └── weapons/                   # greatsword (.glb)
-├── materials/                     # Shared StandardMaterial3D .tres library
+│   ├── characters/                # hero_warrior, corrupted_warrior, enemy_bramble_warden, player_proxy (.glb)
+│   ├── environment/               # verdant_vale kit, props, & test_gym (.glb + .tscn prefabs)
+│   ├── textures/                  # 10 seamless 1K Albedo, Normal, ORM PNG texture sets
+│   ├── vfx/                       # Fire flipbook & ember sprites
+│   └── weapons/                   # greatsword, longsword (.glb)
+├── charAssets/                    # Source warrior sculpt & concept reference
+├── materials/                     # Shared StandardMaterial3D & ShaderMaterial library
+├── resources/                     # WeaponData .tres definitions
+├── shaders/                       # foliage_wind.gdshader, stone_moss_triplanar.gdshader
 ├── scenes/
 │   ├── main/Main.tscn             # Root game entry scene
-│   ├── player/Player.tscn         # Third-person player + BoneAttachment3D + CameraRig
-│   ├── combat/Greatsword.tscn     # Weapon prefab
-│   ├── enemies/                   # CorruptedWarrior.tscn
+│   ├── player/Player.tscn         # Third-person player + BoneAttachment3D + HeroClothController + CameraRig
+│   ├── combat/                    # Greatsword.tscn, Longsword.tscn
+│   ├── enemies/                   # CorruptedWarrior.tscn, BrambleWarden.tscn
+│   ├── vfx/                       # TorchFire.tscn
 │   └── maps/test_gym/             # TestGym.tscn, TestGymLighting.tscn, AssetShowcase.tscn
 ├── scripts/
+│   ├── combat/                    # weapon_data.gd
 │   ├── managers/main.gd           # Level & player lifecycle manager
-│   ├── player/                    # player_controller.gd, third_person_camera.gd, player_animator.gd
+│   ├── player/                    # player_controller.gd, third_person_camera.gd, player_animator.gd, hero_cloth_controller.gd
 │   └── systems/base_level.gd      # Reusable level base & spawn contract
 └── documentation/
     ├── technical/                 # engine_baseline.md
