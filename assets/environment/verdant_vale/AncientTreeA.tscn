@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/ancient_tree_a.glb" id="1_glb"]
-[ext_resource type="Material" path="res://materials/mat_env_bark_ancient.tres" id="2_bark"]
+[ext_resource type="Material" path="res://materials/mat_old_growth.tres" id="2_bark"]
 [ext_resource type="Material" path="res://materials/mat_env_foliage_oak.tres" id="3_foliage"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/verdant_vale/oak_limbs.res" id="4_limbs"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_trunk"]
 radius = 0.52
@@ -24,5 +26,15 @@ surface_material_override/1 = ExtResource("3_foliage")
 [node name="TrunkCollision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 3.25, 0)
 shape = SubResource("CapsuleShape3D_trunk")
+
+[node name="RootsAndBranches" type="MeshInstance3D" parent="."]
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = ExtResource("4_limbs")
+surface_material_override/0 = ExtResource("2_bark")
+surface_material_override/1 = ExtResource("3_foliage")
+visibility_range_end = 85.0
+visibility_range_end_margin = 12.0
+visibility_range_fade_mode = 1
 
 [editable path="AncientTreeModel"]

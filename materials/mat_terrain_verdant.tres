@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=11 format=3]
+[gd_resource type="ShaderMaterial" load_steps=12 format=3]
 
 [ext_resource type="Shader" path="res://shaders/terrain_verdant_splat.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/soil_forest/soil_forest_albedo.png" id="2_soil_alb"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_albedo.png" id="8_stone_alb"]
 [ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_normal.png" id="9_stone_nrm"]
 [ext_resource type="Texture2D" path="res://assets/textures/stone_ruins/stone_ruins_orm.png" id="10_stone_orm"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/bark_ancient/fissures.res" id="11_detail"]
 
 [resource]
 resource_name = "MatTerrainVerdant"
@@ -28,3 +30,4 @@ shader_parameter/uv_scale_rock = 0.24
 shader_parameter/uv_scale_road = 0.36
 shader_parameter/normal_depth = 1.25
 shader_parameter/wet_level_y = -3.2
+shader_parameter/detail_mask = ExtResource("11_detail")
