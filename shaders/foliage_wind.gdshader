@@ -16,15 +16,25 @@ uniform float wind_speed : hint_range(0.0, 6.0) = 1.65;
 uniform float flutter_strength : hint_range(0.0, 0.2) = 0.024;
 
 
+uniform float canopy : hint_range(0.0, 1.0) = 0.0;
+varying vec3 leaf_tint;
+varying float exposure;
+
 void vertex() {
 	vec3 world_origin = MODEL_MATRIX[3].xyz;
-	float phase = COLOR.b * 6.28318 + world_origin.x * 0.37 + world_origin.z * 0.53;
-	float primary = sin(TIME * wind_speed + phase) * wind_strength * COLOR.r;
-	float gust = sin(TIME * (wind_speed * 2.1) + VERTEX.x * 1.8 + VERTEX.z * 1.4 + phase) * (wind_strength * 0.35) * COLOR.r;
-	float flutter = sin(TIME * (wind_speed * 3.4) + VERTEX.x * 6.0 + VERTEX.y * 5.0 + phase) * flutter_strength * COLOR.g;
-
-	VERTEX.x += primary + gust + flutter;
-	VERTEX.z += (primary * 0.65) - flutter * 0.5;
+	vec3 pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float time = TIME * wind_speed;
+	float phase = dot(pos.xz, vec2(0.32, 0.19));
+	float wave = sin(time - phase) + 0.38 * sin(time * 2.17 - phase * 1.6);
+	float flutter = sin(time * 4.1 + dot(pos, vec3(2.8, 3.3, 1.9)) + COLOR.b * 6.28);
+	float flex = mix(COLOR.r, 1.0 - UV.y, canopy);
+	vec3 motion = vec3(0.84, -0.13, 0.54) * wave * wind_strength * flex;
+	motion += vec3(0.42, 0.72, -0.5) * flutter * flutter_strength * COLOR.g * flex;
+	VERTEX += inverse(mat3(MODEL_MATRIX)) * motion;
+	float season = fract(sin(dot(world_origin.xz, vec2(1.75, 2.63))) * 71.37);
+	exposure = mix(1.0, smoothstep(1.0, 10.0, VERTEX.y), canopy);
+	leaf_tint = mix(vec3(0.81, 0.95, 1.04), vec3(1.52, 1.21, 0.78), season);
+	leaf_tint *= mix(0.78, 1.24, exposure) * (1.0 + 0.12 * sin(phase * 3.0));
 }
 
 
@@ -33,7 +43,7 @@ void fragment() {
 	vec3 normal_sample = texture(normal_tex, UV).rgb;
 	vec3 orm_sample = texture(orm_tex, UV).rgb;
 
-	ALBEDO = albedo_sample.rgb;
+	ALBEDO = albedo_sample.rgb * leaf_tint;
 	ALPHA = albedo_sample.a;
 	ALPHA_SCISSOR_THRESHOLD = alpha_scissor;
 
@@ -44,5 +54,5 @@ void fragment() {
 	AO_LIGHT_AFFECT = ao_light_affect;
 	ROUGHNESS = orm_sample.g;
 	METALLIC = orm_sample.b;
-	BACKLIGHT = backlight_color * backlight_strength;
+	BACKLIGHT = backlight_color * backlight_strength * (0.55 + exposure) * orm_sample.r;
 }

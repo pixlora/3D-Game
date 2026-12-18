@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/small_tree_b.glb" id="1_glb"]
-[ext_resource type="Material" path="res://materials/mat_env_bark_ancient.tres" id="2_bark"]
+[ext_resource type="Material" path="res://materials/mat_old_growth.tres" id="2_bark"]
 [ext_resource type="Material" path="res://materials/mat_env_foliage_oak.tres" id="3_foliage"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_trunk"]

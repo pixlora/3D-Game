@@ -4,10 +4,10 @@
 rayleigh_coefficient = 2.2
 mie_coefficient = 0.008
 mie_eccentricity = 0.82
-turbidity = 8.5
+turbidity = 2.8
 sun_disk_scale = 1.2
 ground_color = Color(0.11, 0.14, 0.11, 1)
-energy_multiplier = 1.05
+energy_multiplier = 2.3
 
 [sub_resource type="Sky" id="Sky_x1muk"]
 sky_material = SubResource("PhysicalSkyMaterial_iy1bb")
@@ -19,6 +19,7 @@ ambient_light_source = 3
 ambient_light_sky_contribution = 0.85
 reflected_light_source = 2
 tonemap_mode = 4
+tonemap_exposure = 1.22
 ssr_enabled = true
 ssr_max_steps = 32
 ssao_enabled = true
@@ -34,7 +35,7 @@ fog_density = 0.0045
 fog_aerial_perspective = 0.45
 fog_sky_affect = 0.28
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.012
+volumetric_fog_density = 0.006
 volumetric_fog_albedo = Color(0.722, 0.784, 0.745, 1)
 volumetric_fog_anisotropy = 0.65
 volumetric_fog_length = 90.0
@@ -63,11 +64,11 @@ environment = SubResource("Environment_sjvia")
 [node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1277982616]
 transform = Transform3D(0.6156615, -0.36994863, 0.6957722, 0, 0.88294756, 0.46947157, -0.7880107, -0.2890356, 0.5435968, 0, 32, 0)
 light_color = Color(1, 0.89, 0.729, 1)
-light_energy = 2.6
+light_energy = 3.1
 light_angular_distance = 0.65
 shadow_enabled = true
 shadow_bias = 0.04
-shadow_normal_bias = 1.2
+shadow_normal_bias = 0.7
 shadow_blur = 1.6
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 160.0
