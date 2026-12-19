@@ -16,10 +16,15 @@ sky_material = SubResource("PhysicalSkyMaterial_iy1bb")
 background_mode = 2
 sky = SubResource("Sky_x1muk")
 ambient_light_source = 3
-ambient_light_sky_contribution = 0.85
+ambient_light_color = Color(0.59, 0.69, 0.77, 1)
+ambient_light_sky_contribution = 0.64
+ambient_light_energy = 1.32
 reflected_light_source = 2
 tonemap_mode = 4
-tonemap_exposure = 1.22
+tonemap_exposure = 1.29
+adjustment_enabled = true
+adjustment_contrast = 1.09
+adjustment_saturation = 1.1
 ssr_enabled = true
 ssr_max_steps = 32
 ssao_enabled = true
@@ -31,21 +36,21 @@ glow_intensity = 0.25
 glow_hdr_threshold = 1.35
 fog_enabled = true
 fog_light_color = Color(0.431, 0.51, 0.482, 1)
-fog_density = 0.0045
+fog_density = 0.0028
 fog_aerial_perspective = 0.45
 fog_sky_affect = 0.28
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.006
+volumetric_fog_density = 0.007
 volumetric_fog_albedo = Color(0.722, 0.784, 0.745, 1)
 volumetric_fog_anisotropy = 0.65
 volumetric_fog_length = 90.0
 
 [sub_resource type="FogMaterial" id="FogMaterial_46n86"]
-density = 0.045
+density = 0.026
 albedo = Color(0.72, 0.8, 0.76, 1)
 
 [sub_resource type="FogMaterial" id="FogMaterial_042nu"]
-density = 0.038
+density = 0.009
 albedo = Color(0.72, 0.8, 0.76, 1)
 
 [sub_resource type="FogMaterial" id="FogMaterial_08y55"]
@@ -62,9 +67,9 @@ indices = PackedInt32Array(0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 
 environment = SubResource("Environment_sjvia")
 
 [node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1277982616]
-transform = Transform3D(0.6156615, -0.36994863, 0.6957722, 0, 0.88294756, 0.46947157, -0.7880107, -0.2890356, 0.5435968, 0, 32, 0)
+transform = Transform3D(-0.788011, -0.250413, 0.562438, 0, 0.913545, 0.406737, -0.615661, 0.320515, -0.719875, 0, 32, 0)
 light_color = Color(1, 0.89, 0.729, 1)
-light_energy = 3.1
+light_energy = 4.3
 light_angular_distance = 0.65
 shadow_enabled = true
 shadow_bias = 0.04

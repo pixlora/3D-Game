@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueKneelingMossy.tscn" id="1_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/StatueGuardianBroken.tscn" id="2_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinPillarIntact.tscn" id="3_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/RuinBrokenPillar.tscn" id="4_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/BushForestA.tscn" id="5_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/FernClumpA.tscn" id="6_road"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/ForestSpores.tscn" id="7_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/AncientTreeC.tscn" id="8_road"]
+[ext_resource type="PackedScene" path="res://assets/environment/verdant_vale/MossyBoulderB.tscn" id="9_road"]
+
+[ext_resource type="PackedScene" path="res://assets/environment/props/BrazierStanding.tscn" id="10_fire"]
+
+[node name="PilgrimRoad" type="Node3D"]
+
+[node name="PilgrimBrazier" parent="." instance=ExtResource("10_fire")]
+position = Vector3(2.55, 3.82, 103.35)
+
+[node name="WesternCairn" parent="." instance=ExtResource("9_road")]
+position = Vector3(-4.6, 3.28, 97)
+rotation_degrees = Vector3(0, 125, 0)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="OldOak" parent="." instance=ExtResource("8_road")]
+position = Vector3(6.9, 3.17, 95)
+rotation_degrees = Vector3(0, 94, 0)
+scale = Vector3(1.37, 1.37, 1.37)
+
+[node name="WaysideShaft" parent="." instance=ExtResource("4_road")]
+position = Vector3(3.9, 3.19, 94)
+rotation_degrees = Vector3(0, -24, 9)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="WaysideStone" parent="." instance=ExtResource("9_road")]
+position = Vector3(4.4, 3, 93)
+rotation_degrees = Vector3(0, 62, 0)
+scale = Vector3(0.71, 0.71, 0.71)
+
+[node name="Bracken" parent="." instance=ExtResource("6_road")]
+position = Vector3(3.5, 3.26, 95)
+rotation_degrees = Vector3(0, 81, 0)
+scale = Vector3(0.49, 0.49, 0.49)
+
+[node name="EastSentinel" parent="." instance=ExtResource("2_road")]
+position = Vector3(4.75, 2.45, 78.3)
+rotation_degrees = Vector3(0, -26, 0)
+scale = Vector3(1.54, 1.54, 1.54)
+
+[node name="WestSentinel" parent="." instance=ExtResource("1_road")]
+position = Vector3(-4.9, 2.43, 78.8)
+rotation_degrees = Vector3(0, 32, 0)
+scale = Vector3(1.39, 1.39, 1.39)
+
+[node name="WestGateSpire" parent="." instance=ExtResource("3_road")]
+position = Vector3(-3.02, 2.31, 76.35)
+rotation_degrees = Vector3(0, 11, 0)
+scale = Vector3(1.65, 1.65, 1.65)
+
+[node name="EastGateSpire" parent="." instance=ExtResource("4_road")]
+position = Vector3(3, 2.34, 76.34)
+rotation_degrees = Vector3(0, -10, -4)
+scale = Vector3(1.56, 1.56, 1.56)
+
+[node name="EastThicket" parent="." instance=ExtResource("5_road")]
+position = Vector3(3.75, 2.5, 77.6)
+rotation_degrees = Vector3(0, 133, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="WestThicket" parent="." instance=ExtResource("5_road")]
+position = Vector3(-3.94, 2.5, 77.7)
+rotation_degrees = Vector3(0, -63, 0)
+scale = Vector3(1.13, 1.13, 1.13)
+
+[node name="PierFern" parent="." instance=ExtResource("6_road")]
+position = Vector3(-2.48, 2.49, 77.5)
+rotation_degrees = Vector3(0, 44, 0)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="EastFern" parent="." instance=ExtResource("6_road")]
+position = Vector3(2.92, 2.58, 79.2)
+rotation_degrees = Vector3(0, 135, 0)
+scale = Vector3(0.53, 0.53, 0.53)
+
+[node name="LintelFern" parent="." instance=ExtResource("6_road")]
+position = Vector3(-1.96, 9.36, 75.35)
+rotation_degrees = Vector3(0, 21, 0)
+scale = Vector3(0.41, 0.41, 0.41)
+
+[node name="SunlitPollen" parent="." instance=ExtResource("7_road")]
+position = Vector3(0, 4.7, 90)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BridgePillar" parent="." instance=ExtResource("3_road")]
+position = Vector3(18.3, -0.38, 10.9)
+rotation_degrees = Vector3(0, 22, 0)
+scale = Vector3(1.25, 1.25, 1.25)
+
+[node name="BridgeStump" parent="." instance=ExtResource("4_road")]
+position = Vector3(25.6, -0.38, 11.2)
+rotation_degrees = Vector3(0, 88, 7)
+scale = Vector3(1.33, 1.33, 1.33)
+
+[node name="RiverMotes" parent="." instance=ExtResource("7_road")]
+position = Vector3(22, 1.6, 0)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="ChancelWest" parent="." instance=ExtResource("3_road")]
+position = Vector3(-7.5, 3.88, -112)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(2.3, 2.3, 2.3)
+
+[node name="ChancelEast" parent="." instance=ExtResource("3_road")]
+position = Vector3(7.5, 3.88, -112)
+rotation_degrees = Vector3(0, -14, 0)
+scale = Vector3(2.22, 2.22, 2.22)
+
+[node name="WestKeeper" parent="." instance=ExtResource("2_road")]
+position = Vector3(-5, 3.88, -112.5)
+rotation_degrees = Vector3(0, 28, 0)
+scale = Vector3(1.65, 1.65, 1.65)
+
+[node name="EastKeeper" parent="." instance=ExtResource("2_road")]
+position = Vector3(5, 3.88, -112.5)
+rotation_degrees = Vector3(0, -30, 0)
+scale = Vector3(1.65, 1.65, 1.65)
+
+[node name="SanctuaryOak" parent="." instance=ExtResource("8_road")]
+position = Vector3(-12, 3.55, -115)
+rotation_degrees = Vector3(0, 114, 0)
+scale = Vector3(2.25, 2.25, 2.25)

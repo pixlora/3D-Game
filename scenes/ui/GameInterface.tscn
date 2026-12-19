@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_interface.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/vale_hud.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/menu_art.gd" id="3_art"]
+
+[node name="GameInterface" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_menu")
+
+[node name="HUD" type="Control" parent="."]
+process_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_hud")
+
+[node name="Menu" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("3_art")
+
+[node name="Choices" type="VBoxContainer" parent="Menu"]
+offset_left = 140.0
+offset_top = 460.0
+offset_right = 670.0
+offset_bottom = 470.0
+theme_override_constants/separation = 9

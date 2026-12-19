@@ -5,6 +5,11 @@
 [ext_resource type="Material" path="res://materials/mat_leather_worn.tres" id="3_leather"]
 [ext_resource type="Material" path="res://materials/mat_cloth_linen.tres" id="4_cloth"]
 
+[ext_resource type="Script" path="res://scripts/enemies/vale_enemy.gd" id="ai"]
+[ext_resource type="Resource" path="res://resources/enemies/corrupted_warrior.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurt"]
+[ext_resource type="Script" path="res://scripts/combat/melee_arc.gd" id="arc"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
 radius = 0.4
 height = 1.92
@@ -13,7 +18,10 @@ height = 1.92
 radius = 0.44
 height = 1.9
 
-[node name="CorruptedWarrior" type="CharacterBody3D"]
+[node name="CorruptedWarrior" type="CharacterBody3D" node_paths=PackedStringArray("animations")]
+script = ExtResource("ai")
+stats = ExtResource("stats")
+animations = NodePath("VisualRoot/CorruptedWarriorModel/AnimationPlayer")
 collision_layer = 4
 collision_mask = 7
 
@@ -34,6 +42,7 @@ surface_material_override/2 = ExtResource("4_cloth")
 autoplay = &"Idle"
 
 [node name="HurtboxArea" type="Area3D" parent="."]
+script = ExtResource("hurt")
 collision_layer = 16
 collision_mask = 8
 monitoring = false
@@ -45,5 +54,8 @@ shape = SubResource("CapsuleShape3D_hurtbox")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.6
 target_desired_distance = 1.6
+
+[node name="MeleeArc" type="Area3D" parent="."]
+script = ExtResource("arc")
 
 [editable path="VisualRoot/CorruptedWarriorModel"]

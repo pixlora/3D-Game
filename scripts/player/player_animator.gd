@@ -34,6 +34,7 @@ var expr_exit_land_unarmed: bool = false
 var expr_exit_stop: bool = false
 var expr_exit_turn: bool = false
 
+var _action: AnimationNodeAnimation
 var _anim_tree: AnimationTree
 var _playback: AnimationNodeStateMachinePlayback
 var _active_clip: StringName = &"Idle"
@@ -168,6 +169,12 @@ func _physics_process(delta: float) -> void:
 	_active_clip = _resolve_active_clip_name(current_sm_node, state, horiz_speed, _blend_pos, _combat_blend_pos, equipped, in_combat)
 
 
+func play_action(clip: StringName) -> float:
+	_action.animation = clip
+	_anim_tree.set(&"parameters/ActionShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	return animation_player.get_animation(clip).length
+
+
 func get_active_clip() -> StringName:
 	return _active_clip
 
@@ -248,7 +255,16 @@ func _build_animation_tree() -> void:
 	var ts := AnimationNodeTimeScale.new()
 	bt.add_node(&"LocoSpeed", ts, Vector2(60.0, 80.0))
 	bt.connect_node(&"LocoSpeed", 0, &"LocomotionSM")
-	bt.connect_node(&"output", 0, &"LocoSpeed")
+	_action = AnimationNodeAnimation.new()
+	_action.animation = &"AttackLight"
+	bt.add_node(&"Action", _action, Vector2(50.0, 280.0))
+	var shot: AnimationNodeOneShot = AnimationNodeOneShot.new()
+	shot.fadein_time = 0.07
+	shot.fadeout_time = 0.11
+	bt.add_node(&"ActionShot", shot, Vector2(320.0, 80.0))
+	bt.connect_node(&"ActionShot", 0, &"LocoSpeed")
+	bt.connect_node(&"ActionShot", 1, &"Action")
+	bt.connect_node(&"output", 0, &"ActionShot")
 
 	_anim_tree.tree_root = bt
 	_anim_tree.anim_player = _anim_tree.get_path_to(animation_player)

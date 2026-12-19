@@ -31,7 +31,8 @@ point_count = 4
 [node name="Spawn_CW_Z02_Scout" type="Marker3D" parent="Zone02_Encounters" unique_id=1549272323]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 1.5320072, 48)
 
-[node name="CW_Z02_Scout" type="CharacterBody3D" parent="Zone02_Encounters" unique_id=818930391 instance=ExtResource("1_3nfhk")]
+[node name="CW_Z02_Scout" type="CharacterBody3D" parent="Zone02_Encounters" unique_id=818930391 node_paths=PackedStringArray("patrol") instance=ExtResource("1_3nfhk")]
+patrol = NodePath("../Patrol_Z02_Clearing")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 1.5320072, 48)
 collision_layer = 4
 collision_mask = 7
@@ -86,7 +87,8 @@ collision_mask = 7
 [node name="Spawn_CW_Z04_Courtyard_A" type="Marker3D" parent="Zone04_Ruins" unique_id=1317327315]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 1, -36)
 
-[node name="CW_Z04_Courtyard_A" type="CharacterBody3D" parent="Zone04_Ruins" unique_id=1436207032 instance=ExtResource("1_3nfhk")]
+[node name="CW_Z04_Courtyard_A" type="CharacterBody3D" parent="Zone04_Ruins" unique_id=1436207032 node_paths=PackedStringArray("patrol") instance=ExtResource("1_3nfhk")]
+patrol = NodePath("../Patrol_Z04_Nave")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 1, -36)
 collision_layer = 4
 collision_mask = 7
@@ -115,7 +117,8 @@ curve = SubResource("Curve3D_3ybso")
 [node name="Spawn_CW_Z05_Perimeter_E" type="Marker3D" parent="Zone05_Camp" unique_id=20133744]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38, 1.4949869, -45)
 
-[node name="CW_Z05_Perimeter_E" type="CharacterBody3D" parent="Zone05_Camp" unique_id=441171331 instance=ExtResource("1_3nfhk")]
+[node name="CW_Z05_Perimeter_E" type="CharacterBody3D" parent="Zone05_Camp" unique_id=441171331 node_paths=PackedStringArray("patrol") instance=ExtResource("1_3nfhk")]
+patrol = NodePath("../Patrol_Z05_Perimeter")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38, 1.4949869, -45)
 collision_layer = 4
 collision_mask = 7

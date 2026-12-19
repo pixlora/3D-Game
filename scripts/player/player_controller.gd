@@ -33,6 +33,9 @@ signal weapon_equipped_changed(equipped: bool)
 @export_range(0.0, 0.4, 0.01) var coyote_time: float = 0.12
 @export_range(0.0, 0.4, 0.01) var jump_buffer_time: float = 0.12
 
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var combat: PlayerCombat = $Combat
+
 var _walk_toggled: bool = false
 var _jog_toggled: bool = false
 var _coyote_timer: float = 0.0
@@ -48,10 +51,27 @@ var _strafe_forward_override: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
+	hurtbox.damaged.connect(combat.react)
+	hurtbox.died.connect(combat.die)
+	combat.arc.landed.connect(_on_strike)
+	hurtbox.damaged.connect(_on_wounded)
 	_was_on_floor = is_on_floor()
 
 
+func _on_strike(_victim: Hurtbox) -> void:
+	if camera_rig:
+		camera_rig.impact(0.53)
+
+
+func _on_wounded(staggered: bool) -> void:
+	if camera_rig:
+		camera_rig.impact(1.0 if staggered else 0.75)
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	combat.handle_input(event)
+	if combat.state != PlayerCombat.State.FREE:
+		return
 	if event.is_action_pressed(&"walk_toggle"):
 		_walk_toggled = not _walk_toggled
 		if _walk_toggled:
@@ -79,10 +99,14 @@ func _physics_process(delta: float) -> void:
 	var input_vec: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var input_mag: float = clampf(input_vec.length(), 0.0, 1.0)
 	var move_dir: Vector3 = _get_camera_relative_direction(input_vec)
-	var is_moving: bool = move_dir.length_squared() > 0.0001
+	combat.tick(delta, move_dir)
+	var busy: bool = combat.state != PlayerCombat.State.FREE
+	if busy:
+		_jump_buffer_timer = 0.0
+	var is_moving: bool = not busy and move_dir.length_squared() > 0.0001
 	_is_moving_input = is_moving
 
-	var sprint_held: bool = Input.is_action_pressed(&"sprint")
+	var sprint_held: bool = is_moving and not _walk_toggled and not strafe_facing_enabled and Input.is_action_pressed(&"sprint") and combat.use_sprint(delta)
 	var active_strafe: bool = strafe_facing_enabled or (combat_stance_enabled and not sprint_held)
 	var target_speed: float = 0.0
 	if is_moving:
@@ -104,7 +128,7 @@ func _physics_process(delta: float) -> void:
 	if not is_moving and on_floor_now:
 		accel_rate = ground_deceleration
 
-	horizontal_vel = horizontal_vel.move_toward(desired_horizontal, accel_rate * delta)
+	horizontal_vel = combat.motion() if busy else horizontal_vel.move_toward(desired_horizontal, accel_rate * delta)
 	velocity.x = horizontal_vel.x
 	velocity.z = horizontal_vel.z
 
@@ -121,7 +145,11 @@ func _physics_process(delta: float) -> void:
 	if visual_root and is_instance_valid(visual_root):
 		var prev_yaw: float = visual_root.rotation.y
 		var desired_facing: Vector3 = Vector3.ZERO
-		if active_strafe:
+		if busy:
+			desired_facing = Vector3.ZERO
+		elif is_instance_valid(combat.target):
+			desired_facing = combat.facing()
+		elif active_strafe:
 			desired_facing = _get_strafe_facing_direction()
 		elif is_moving:
 			desired_facing = move_dir
@@ -185,7 +213,7 @@ func get_just_landed() -> bool:
 
 
 func is_strafe_active() -> bool:
-	return strafe_facing_enabled or (combat_stance_enabled and not Input.is_action_pressed(&"sprint"))
+	return is_instance_valid(combat.target) or strafe_facing_enabled or (combat_stance_enabled and not Input.is_action_pressed(&"sprint"))
 
 
 func set_strafe_facing(enabled: bool, world_forward_dir: Vector3 = Vector3.ZERO) -> void:
@@ -243,7 +271,11 @@ func get_local_velocity() -> Vector3:
 
 
 func align_to_spawn_transform(spawn_transform: Transform3D) -> void:
-	global_transform = spawn_transform
+	global_position = spawn_transform.origin
+	global_basis = Basis.IDENTITY
+	combat.target = null
+	if camera_rig:
+		camera_rig.focus = null
 	velocity = Vector3.ZERO
 	_turn_rate_yaw = 0.0
 	_turn_bank_rad = 0.0
@@ -255,7 +287,12 @@ func align_to_spawn_transform(spawn_transform: Transform3D) -> void:
 		if forward.length_squared() > 0.0001:
 			forward = forward.normalized()
 			var yaw: float = atan2(-forward.x, -forward.z)
-			camera_rig.set_orbit_angles(yaw, deg_to_rad(-14.0))
+			if visual_root:
+				visual_root.rotation.y = yaw
+			camera_rig.set_orbit_angles(yaw, deg_to_rad(-10.0))
+			camera_rig.global_position = camera_rig.target_anchor.global_position
+			reset_physics_interpolation()
+			camera_rig.reset_physics_interpolation()
 
 
 func _get_strafe_facing_direction() -> Vector3:

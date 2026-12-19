@@ -14,6 +14,9 @@ extends Node3D
 @export_range(1.0, 40.0, 0.5) var follow_speed: float = 14.0
 @export var capture_mouse_on_ready: bool = true
 
+var skip_motion: bool = false
+var focus: Node3D
+var _impact: float = 0.0
 var _yaw: float = 0.0
 var _pitch: float = deg_to_rad(-14.0)
 
@@ -38,7 +41,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(focus):
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if skip_motion:
+			skip_motion = false
+			return
 		var motion: InputEventMouseMotion = event
 		_yaw -= motion.relative.x * mouse_sensitivity
 		_pitch -= motion.relative.y * mouse_sensitivity
@@ -46,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_apply_orbit_rotation()
 		return
 
-	if event.is_action_pressed(&"ui_cancel"):
+	if event.is_action_pressed(&"ui_cancel") and not event is InputEventJoypadButton:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
@@ -60,10 +68,24 @@ func _unhandled_input(event: InputEvent) -> void:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+func impact(strength: float) -> void:
+	_impact = maxf(_impact, strength)
+
+
 func _process(delta: float) -> void:
+	if camera and _impact > 0.0:
+		_impact = maxf(0.0, _impact - delta * 6.0)
+		camera.v_offset = sin(_impact * 9.0) * _impact * 0.04
+		camera.h_offset = sin(_impact * 12.0) * _impact * 0.018
 	var look_x: float = Input.get_axis(&"camera_left", &"camera_right")
 	var look_y: float = Input.get_axis(&"camera_up", &"camera_down")
-	if not is_zero_approx(look_x) or not is_zero_approx(look_y):
+	if is_instance_valid(focus):
+		var offset: Vector3 = focus.global_position + Vector3.UP - global_position
+		var weight: float = 1.0 - exp(-10.0 * delta)
+		_yaw = lerp_angle(_yaw, atan2(-offset.x, -offset.z), weight)
+		_pitch = lerpf(_pitch, clampf(atan2(offset.y, offset.length() + 3.0) - 0.12, -0.65, 0.4), weight)
+		_apply_orbit_rotation()
+	elif not is_zero_approx(look_x) or not is_zero_approx(look_y):
 		_yaw -= look_x * gamepad_sensitivity * delta
 		_pitch -= look_y * gamepad_sensitivity * delta
 		_pitch = clampf(_pitch, deg_to_rad(min_pitch_deg), deg_to_rad(max_pitch_deg))

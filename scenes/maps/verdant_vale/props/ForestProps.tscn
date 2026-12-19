@@ -64,7 +64,7 @@ transform = Transform3D(0.42261824, 0, 0.9063078, 0, 1, 0, -0.9063078, 0, 0.4226
 collision_mask = 0
 
 [node name="Chest_Zone06_RelicAltar" type="StaticBody3D" parent="ExplorationChests" unique_id=719355516 instance=ExtResource("1_i04vn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9232082, -112.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 4.03, -111.3)
 collision_mask = 0
 
 [node name="CampReward_LongswordPickup" type="Node3D" parent="ExplorationChests" unique_id=1255404420 instance=ExtResource("2_caqoh")]

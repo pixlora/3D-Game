@@ -13,6 +13,14 @@
 [ext_resource type="PackedScene" path="res://scenes/vfx/ForestSpores.tscn" id="11_b0vxl"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/BrambleWarden.tscn" id="12_sbiko"]
 
+[ext_resource type="Resource" path="res://resources/enemies/vale_guardian.tres" id="boss_stats"]
+
+[sub_resource type="BoxMesh" id="Threshold"]
+size = Vector3(4.0, 0.38, 4.6)
+
+[sub_resource type="BoxShape3D" id="ThresholdCollision"]
+size = Vector3(4.0, 0.38, 4.6)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_r5r50"]
 top_radius = 22.5
 bottom_radius = 23.2
@@ -55,6 +63,17 @@ mesh = SubResource("CylinderMesh_r5r50")
 [node name="BossFlagstoneCollision" type="CollisionShape3D" parent="BossTempleSlabBlockout_Temp" unique_id=225297328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 shape = SubResource("CylinderShape3D_n3hkj")
+
+[node name="SouthThreshold" type="MeshInstance3D" parent="BossTempleSlabBlockout_Temp"]
+position = Vector3(0, -0.815, 24.48)
+rotation_degrees = Vector3(22, 0, 0)
+mesh = SubResource("Threshold")
+material_override = ExtResource("1_q8ukj")
+
+[node name="SouthThresholdCollision" type="CollisionShape3D" parent="BossTempleSlabBlockout_Temp"]
+position = Vector3(0, -0.815, 24.48)
+rotation_degrees = Vector3(22, 0, 0)
+shape = SubResource("ThresholdCollision")
 
 [node name="ArenaPerimeterRing" type="Node3D" parent="." unique_id=655999176]
 
@@ -195,9 +214,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -93)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -100)
 
 [node name="BossStandIn_BrambleWarden" type="CharacterBody3D" parent="." unique_id=1883798535 instance=ExtResource("12_sbiko")]
+stats = ExtResource("boss_stats")
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 4, -100)
 collision_layer = 4
 collision_mask = 7
+
+[node name="NorthSeal" parent="." instance=ExtResource("9_h7qpg")]
+position = Vector3(0, 4, -114.5)
 
 [node name="BossArenaNavRegion" type="NavigationRegion3D" parent="." unique_id=1029164622]
 navigation_mesh = SubResource("NavigationMesh_g2v0r")

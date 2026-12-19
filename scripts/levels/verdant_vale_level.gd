@@ -12,6 +12,8 @@ signal region_transition_requested(target_region: StringName)
 @export var target_exit_region: StringName = &"elarion_kingdom"
 @export var safe_bridgehead_pos: Vector3 = Vector3(22.0, 0.6, 11.0)
 
+var guardian: ValeEnemy
+var _north_seal: BossFogGate
 var _boss_trigger_area: Area3D
 var _boss_fog_gate: BossFogGate
 var _river_hazard_area: Area3D
@@ -21,7 +23,14 @@ var _boss_defeated: bool = false
 
 
 func _ready() -> void:
+	if AudioServer.get_driver_name() != "Dummy":
+		($Canopy as AudioStreamPlayer).play()
+		($Cascade as AudioStreamPlayer3D).play()
 	if boss_arena_root and is_instance_valid(boss_arena_root):
+		guardian = boss_arena_root.get_node("BossStandIn_BrambleWarden") as ValeEnemy
+		_north_seal = boss_arena_root.get_node("NorthSeal") as BossFogGate
+		_north_seal.set_sealed(true)
+		guardian.hurtbox.died.connect(complete_boss_encounter)
 		_boss_trigger_area = boss_arena_root.get_node_or_null("BossTriggerArea") as Area3D
 		_boss_fog_gate = boss_arena_root.get_node_or_null("BossFogGate") as BossFogGate
 	if terrain_root and is_instance_valid(terrain_root):
@@ -44,12 +53,29 @@ func complete_boss_encounter() -> void:
 	_boss_defeated = true
 	if _boss_fog_gate and is_instance_valid(_boss_fog_gate):
 		_boss_fog_gate.set_sealed(false)
+	if _north_seal:
+		_north_seal.set_sealed(false)
 	_set_exit_braziers_active(true)
 	boss_encounter_cleared.emit()
 
 
 func is_boss_encounter_active() -> bool:
 	return _boss_started and not _boss_defeated
+
+
+func next_landmark(player_position: Vector3) -> Vector3:
+	if _boss_defeated:
+		return region_exit_trigger.global_position
+	# Keep the bearing on the near bank until the player is aligned with the bridge.
+	if player_position.z > 77.0:
+		return (gates_root.get_node("Zone01_EntranceGate/EntranceGateArch") as Node3D).global_position
+	if player_position.z > 10.0 or (player_position.z > 0.0 and absf(player_position.x - safe_bridgehead_pos.x) > 2.0):
+		return safe_bridgehead_pos
+	if player_position.z > -10.0:
+		return Vector3(safe_bridgehead_pos.x, 0.0, -12.0)
+	if player_position.z > -25.0:
+		return Vector3(7.0, 1.0, -28.0)
+	return _boss_trigger_area.global_position
 
 
 func get_boss_fog_gate() -> BossFogGate:
@@ -63,19 +89,19 @@ func _on_boss_trigger_body_entered(body: Node3D) -> void:
 		_boss_started = true
 		if _boss_fog_gate and is_instance_valid(_boss_fog_gate):
 			_boss_fog_gate.set_sealed(true)
+		guardian.engage(body as PlayerController)
 		boss_encounter_started.emit()
 
 
 func _on_region_exit_body_entered(body: Node3D) -> void:
-	if body is PlayerController:
+	if body is PlayerController and _boss_defeated:
 		region_transition_requested.emit(target_exit_region)
 
 
 func _on_river_hazard_body_entered(body: Node3D) -> void:
 	if body is PlayerController:
-		var player := body as PlayerController
-		player.global_position = safe_bridgehead_pos
-		player.velocity = Vector3.ZERO
+		var player: PlayerController = body as PlayerController
+		player.align_to_spawn_transform(Transform3D(Basis.IDENTITY, safe_bridgehead_pos))
 
 
 func _set_exit_braziers_active(enabled: bool) -> void:
