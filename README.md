@@ -16,7 +16,17 @@
 
 ---
 
-## Visual Showcase (In-Engine Forward+ / Vulkan Captures)
+## Play Verdant Vale
+
+Press **F5** in Godot and choose **Mulai Permainan**. Follow the gold marker through the forest, cross the bridge, defeat Bramble Warden and reach the north gate. **Esc** pauses the game. Settings persist locally. Returning to the title ends the current run.
+
+![Verdant Vale title scene](documentation/media/vale_title.png)
+
+![Entrance and gameplay HUD](documentation/media/vale_playing.png)
+
+See [the playable prototype notes](documentation/technical/verdant_playable.md) for tests, limitations and file changes.
+
+## Phase 3 Visual Showcase (In-Engine Forward+ / Vulkan Captures)
 
 <p align="center">
   <img src="documentation/media/verdant_vale_entrance.png" alt="Zone 01 Forest Entrance - Sculpted Hero Warrior facing Ancient Gatehouse in Verdant Vale" width="100%" />
@@ -61,8 +71,8 @@
 | **Phase 1** | **Foundation** | Complete | `project.godot` (Forward+, Vulkan, Jolt), Git LFS, typed GDScript core, `Player` + `SpringArm3D` rig, PBR lookdev baseline, `TestGym` |
 | **Phase 2** | **Asset Library (P0)** | Complete | Sculpted `HeroWarrior` (46 bones incl. 19 cloth bones + `HeroClothController`, 14 clips + `RESET`), upgraded gothic `Greatsword`, `Longsword`, `WeaponData`, rigged `CorruptedWarrior` & elite `BrambleWarden`, 10 seamless 1K PBR texture sets, `foliage_wind` & `stone_moss_triplanar` shaders, `TorchFire` VFX, 5 props, 26 Verdant Vale prefabs, `AssetShowcase` |
 | **Phase 3** | **First Sample Map (Verdant Vale)** | Complete (Blockout Terrain/Cliffs/Grotto + Production Props/Vegetation/Lighting/Nav/Encounters) | Modular 12-scene `VerdantVale.tscn` hierarchy (260 m x 270 m), 7 zones + Hidden Riverbank Grotto, animated river & waterfall (`MAT-WAT-001` / `WaterfallMist`), 196 `MultiMeshInstance3D` chunks (`3,179` grass/undergrowth instances), `PhysicalSkyMaterial` + `AgX` + `VolumetricFog`, baked `NavigationRegion3D`s (`1,844 + 30` polys), 11 `CorruptedWarrior` + 2 `BrambleWarden` + boss stand-in, `116-144 FPS` 1080p Vulkan benchmark |
-| **Phase 4** | **Playable Prototype** | Next | Combat state machine, light/heavy combos, hitbox/hurtbox components, poise/stagger, lock-on, `NavigationAgent3D` enemy AI |
-| **Phase 5** | **Vertical Slice** | Planned | Minimal HUD, main/pause/settings menus, combat/ambient SFX, VFX pass, mini-boss encounter |
+| **Phase 4** | **Playable Prototype** | Playable in Verdant Vale | Combat state machine, light/heavy combos, hitbox/hurtbox components, poise/stagger, lock-on, `NavigationAgent3D` enemy AI |
+| **Phase 5** | **Vertical Slice** | In progress | HUD, main/pause/settings menus, combat/ambient sound and Bramble Warden encounter implemented. Final environment, boss art and VFX pending. |
 | **Phase 6** | **World Expansion** | Planned | Async region streaming, inventory/progression, NPCs/quests, save/load, Elarion, Frostfall, Solstice, Aether Sanctum |
 
 ---
@@ -164,10 +174,10 @@ Open the project in Godot `4.7.2.stable` or run directly from the CLI:
 # Import assets first on a fresh clone
 Godot_v4.7.2-stable_win64_console.exe --headless --path . --import
 
-# Launch playable Main scene (TestGym)
+# Launch the title screen and play Verdant Vale
 Godot_v4.7.2-stable_win64.exe --path . "res://scenes/main/Main.tscn"
 
-# Launch Verdant Vale (Phase 3 Playable Map) via Main scene swap or inspect standalone
+# Inspect the environment alone. Main supplies the player, AI activation and UI.
 Godot_v4.7.2-stable_win64.exe --path . "res://scenes/maps/verdant_vale/VerdantVale.tscn"
 
 # Or inspect the Phase 2 Asset Showcase
@@ -180,10 +190,16 @@ Godot_v4.7.2-stable_win64.exe --path . "res://scenes/maps/test_gym/AssetShowcase
 |---|---|---|
 | **Move** | `W` / `A` / `S` / `D` or Arrow Keys | Left Stick |
 | **Orbit Camera** | Mouse Move | Right Stick |
-| **Sprint** | Hold `Shift` | `B` / `RB` |
+| **Sprint** | Hold `Shift` | `B` / Left stick click |
 | **Toggle Walk** | `Alt` | — |
 | **Jump** | `Space` | `A` |
-| **Toggle Cursor** | `Esc` (Click to recapture) | — |
+| **Light / heavy attack** | Left / right click | X / Y |
+| **Dodge** | Q | LB |
+| **Lock target** | Middle click | Right stick click |
+| **Heal** | R | D-pad up |
+| **Combat stance** | C / Tab | - |
+| **Pause / resume** | Esc | Start |
+| **Performance overlay** | F3 | - |
 
 ---
 

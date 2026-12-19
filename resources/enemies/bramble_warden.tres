@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+title = "Penjaga Duri"
+health = 172.0
+poise = 95.0
+damage = 23.0
+reach = 2.65
+speed = 2.8
+elite = true
+boss = false

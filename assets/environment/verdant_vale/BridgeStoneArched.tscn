@@ -4,7 +4,7 @@
 [ext_resource type="Material" path="res://materials/mat_stone_mossy.tres" id="2_stone"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
-size = Vector3(5.6, 0.48, 4.4)
+size = Vector3(6.34, 0.48, 4.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_center"]
 size = Vector3(4, 0.48, 4.4)
@@ -25,7 +25,7 @@ visibility_range_fade_mode = 1
 surface_material_override/0 = ExtResource("2_stone")
 
 [node name="DeckLeftRamp" type="CollisionShape3D" parent="."]
-transform = Transform3D(0.97437, -0.224951, 0, 0.224951, 0.97437, 0, 0, 0, 1, -4.4, 0.9, 0)
+transform = Transform3D(0.966235, -0.257663, 0, 0.257663, 0.966235, 0, 0, 0, 1, -4.94, 0.765, 0)
 shape = SubResource("BoxShape3D_ramp")
 
 [node name="DeckCenter" type="CollisionShape3D" parent="."]
@@ -33,7 +33,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
 shape = SubResource("BoxShape3D_center")
 
 [node name="DeckRightRamp" type="CollisionShape3D" parent="."]
-transform = Transform3D(0.97437, 0.224951, 0, -0.224951, 0.97437, 0, 0, 0, 1, 4.4, 0.9, 0)
+transform = Transform3D(0.966235, 0.257663, 0, -0.257663, 0.966235, 0, 0, 0, 1, 4.94, 0.765, 0)
 shape = SubResource("BoxShape3D_ramp")
 
 [node name="ParapetNorth" type="CollisionShape3D" parent="."]

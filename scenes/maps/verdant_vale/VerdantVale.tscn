@@ -12,6 +12,11 @@
 [ext_resource type="PackedScene" path="res://scenes/maps/verdant_vale/enemies/VerdantEnemySpawns.tscn" id="10_mwenq"]
 [ext_resource type="PackedScene" path="res://scenes/maps/verdant_vale/boss_arena/BossArena.tscn" id="11_rarmg"]
 
+[ext_resource type="PackedScene" path="res://scenes/maps/verdant_vale/architecture/PilgrimRoad.tscn" id="12_road"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/vale_canopy.wav" id="13_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/vale_cascade.wav" id="14_falls"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_h5fft"]
 size = Vector3(5, 4.5, 2.5)
 
@@ -48,6 +53,8 @@ player_spawn = NodePath("PlayerSpawn")
 
 [node name="AncientGate" type="Node3D" parent="." unique_id=8183985 instance=ExtResource("6_g1q1m")]
 
+[node name="PilgrimRoad" parent="." instance=ExtResource("12_road")]
+
 [node name="StoneBridge" type="Node3D" parent="." unique_id=2077892192 instance=ExtResource("7_u553l")]
 
 [node name="AncientRuins" type="Node3D" parent="." unique_id=1813406177 instance=ExtResource("8_h3ma7")]
@@ -57,6 +64,19 @@ player_spawn = NodePath("PlayerSpawn")
 [node name="VerdantEnemySpawns" type="Node3D" parent="." unique_id=1218882060 instance=ExtResource("10_mwenq")]
 
 [node name="BossArena" type="Node3D" parent="." unique_id=1007349707 instance=ExtResource("11_rarmg")]
+
+[node name="Canopy" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_wind")
+bus = &"Ambience"
+volume_db = -9.0
+
+[node name="Cascade" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(44, -1.5, 1)
+stream = ExtResource("14_falls")
+bus = &"Ambience"
+volume_db = -7.0
+unit_size = 15.0
+max_distance = 58.0
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=602851280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7845438, 102)

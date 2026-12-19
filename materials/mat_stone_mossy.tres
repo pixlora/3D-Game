@@ -8,9 +8,12 @@
 [ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_normal.png" id="6_moss_nrm"]
 [ext_resource type="Texture2D" path="res://assets/textures/rock_mossy/rock_mossy_orm.png" id="7_moss_orm"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/bark_ancient/fissures.res" id="8_detail"]
+
 [resource]
 resource_name = "MatStoneMossy"
 shader = ExtResource("1_shader")
+shader_parameter/surface_detail = ExtResource("8_detail")
 shader_parameter/stone_albedo = ExtResource("2_stone_alb")
 shader_parameter/stone_normal = ExtResource("3_stone_nrm")
 shader_parameter/stone_orm = ExtResource("4_stone_orm")

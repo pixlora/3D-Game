@@ -14,6 +14,7 @@ uniform float triplanar_sharpness : hint_range(1.0, 16.0) = 5.0;
 uniform float normal_depth : hint_range(0.0, 2.5) = 1.15;
 uniform float ao_light_affect : hint_range(0.0, 1.0) = 0.4;
 
+uniform sampler2D surface_detail : filter_linear_mipmap_anisotropic;
 uniform float moss_threshold : hint_range(-0.5, 0.95) = 0.36;
 uniform float moss_sharpness : hint_range(1.0, 16.0) = 5.5;
 uniform float moss_variation : hint_range(0.0, 0.8) = 0.28;
@@ -51,11 +52,19 @@ void fragment() {
 	vec3 m_orm = sample_triplanar(moss_orm, v_world_pos * 1.45, tri_weights).rgb;
 
 	float up_factor = dot(w_norm, vec3(0.0, 1.0, 0.0));
-	float patch_noise = sin(v_world_pos.x * 1.7 + v_world_pos.z * 1.3) * 0.5 + 0.5;
-	float moss_mask = clamp((up_factor + (patch_noise - 0.5) * moss_variation - moss_threshold) * moss_sharpness, 0.0, 1.0);
+	// Water runs down the faces. Fine mineral grain breaks up the edges of each damp patch.
+	vec3 p = v_world_pos;
+	float streak = sample_triplanar(surface_detail, p * vec3(1.4, 0.32, 1.4), tri_weights).a;
+	vec4 grain = sample_triplanar(surface_detail, p * 3.7, tri_weights);
+	float patch_noise = 0.65 * streak + 0.35 * grain.a;
+	float growth = up_factor * 0.52 + (patch_noise - 0.41) * moss_variation * 8.0;
+	float moss_mask = smoothstep(moss_threshold - 1.0 / moss_sharpness, moss_threshold + 0.1, growth);
+	s_alb *= mix(vec3(0.18, 0.23, 0.22), vec3(1.2, 1.16, 1.02), patch_noise);
+	s_alb *= mix(0.55, 1.35, grain.a);
 
 	ALBEDO = mix(s_alb, m_alb * moss_tint, moss_mask);
 	NORMAL_MAP = mix(s_nrm, m_nrm, moss_mask);
+	NORMAL_MAP.xy += (grain.rg - 0.5) * 0.72;
 	NORMAL_MAP_DEPTH = normal_depth;
 
 	float combined_ao = mix(s_orm.r, m_orm.r, moss_mask);
@@ -63,6 +72,6 @@ void fragment() {
 
 	AO = combined_ao;
 	AO_LIGHT_AFFECT = ao_light_affect;
-	ROUGHNESS = combined_rough;
+	ROUGHNESS = clamp(combined_rough + 0.28 * (grain.a - streak), 0.42, 1.0);
 	METALLIC = 0.0;
 }
