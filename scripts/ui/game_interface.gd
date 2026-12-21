@@ -5,7 +5,7 @@ signal play_requested
 signal retry_requested
 signal return_requested
 
-enum Page { TITLE, PLAY, PAUSED, OPTIONS, CONTROLS, CONFIRM, DEFEAT, VICTORY }
+enum Page { TITLE, PLAY, PAUSED, OPTIONS, CONTROLS, CONFIRM, DEFEAT, VICTORY, GRAPHICS }
 
 const GOLD: Color = Color("edd19a")
 const SETTINGS: String = "user://vale.cfg"
@@ -38,7 +38,7 @@ func _input(event: InputEvent) -> void:
 	elif page != Page.PLAY and (pause or event.is_action_pressed(&"ui_cancel")):
 		if page == Page.PAUSED:
 			play_requested.emit()
-		elif page in [Page.OPTIONS, Page.CONTROLS, Page.CONFIRM]:
+		elif page in [Page.OPTIONS, Page.GRAPHICS, Page.CONTROLS, Page.CONFIRM]:
 			show_page(_parent_page)
 	else:
 		return
@@ -63,6 +63,7 @@ func show_page(next: Page) -> void:
 	if not menu.visible:
 		return
 	choices.position.y = 455
+	var focus_target: Control = null
 	match page:
 		Page.TITLE, Page.PAUSED:
 			_parent_page = page
@@ -70,6 +71,7 @@ func show_page(next: Page) -> void:
 			menu.heading("AETHERION" if first else "Jeda", "VERDANT VALE")
 			_button("Mulai Permainan" if first else "Lanjutkan", play_requested.emit)
 			_button("Pengaturan", show_page.bind(Page.OPTIONS))
+			_button("Grafis", show_page.bind(Page.GRAPHICS))
 			_button("Panduan Kontrol", show_page.bind(Page.CONTROLS))
 			if not first:
 				_button("Mulai Ulang", _confirm.bind("Ulangi dari gerbang?", retry_requested.emit))
@@ -81,6 +83,21 @@ func show_page(next: Page) -> void:
 			_setting("Sensitivitas kamera", "look", 25, 200, 5, 100)
 			_setting("Skala render 3D", "render", 60, 100, 5, 100)
 			_button("Kembali", show_page.bind(_parent_page))
+		Page.GRAPHICS:
+			menu.heading("Grafis", "AETHERION", "↑  ↓    Pilih        ←  →    Ubah nilai        Esc    Kembali")
+			var graphics: GraphicsPage = GraphicsPage.new()
+			graphics.setup(menu.face)
+			graphics.restart_requested.connect(_confirm.bind("Mulai ulang dengan renderer baru?", graphics.restart_with_renderer))
+			choices.add_child(graphics)
+			_button("Kembalikan Default", graphics.restore_defaults)
+			_button("Kembali", show_page.bind(_parent_page))
+			# Explicit links keep gamepad focus from jumping over the scroll area.
+			var reset_button: Control = choices.get_child(1) as Control
+			var last_row: Control = graphics.get_last_focus()
+			if last_row:
+				reset_button.focus_neighbor_top = reset_button.get_path_to(last_row)
+				last_row.focus_neighbor_bottom = last_row.get_path_to(reset_button)
+			focus_target = graphics.get_first_focus()
 		Page.CONTROLS:
 			menu.heading("Kontrol", "AETHERION")
 			for line: String in ["W A S D      Bergerak      ·      Shift      Lari", "Spasi          Lompat         ·      Q          Hindar", "Klik kiri       Serang ringan / kombo", "Klik kanan  Serang berat", "Klik tengah  Kunci atau lepas target", "C                 Sikap tempur    ·    R   Ramuan", "Esc              Jeda             ·      F3        FPS"]:
@@ -95,6 +112,9 @@ func show_page(next: Page) -> void:
 			_label("Gerbang utara telah dibebaskan." if won else "Mulai lagi dari pintu masuk lembah.")
 			_button("Main Lagi" if won else "Coba Lagi", retry_requested.emit)
 			_button("Menu Utama", return_requested.emit)
+	if focus_target:
+		focus_target.grab_focus()
+		return
 	for child: Node in choices.get_children():
 		var control: Control = child as Control
 		if control.focus_mode == Control.FOCUS_ALL:
@@ -111,28 +131,8 @@ func _confirm(title: String, callback: Callable) -> void:
 func _button(caption: String, callback: Callable) -> void:
 	var button: Button = Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(0, 63)
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.add_theme_font_override(&"font", menu.face)
-	button.add_theme_font_size_override(&"font_size", 32)
-	for kind: StringName in [&"normal", &"hover", &"focus", &"pressed"]:
-		var style: StyleBoxFlat = StyleBoxFlat.new()
-		style.bg_color = Color.TRANSPARENT if kind == &"normal" else Color(0.83, 0.67, 0.37, 0.11)
-		style.content_margin_left = 58.0
-		if kind != &"normal":
-			style.border_color = Color(GOLD, 0.48)
-			style.border_width_bottom = 1
-			style.border_width_top = 1
-		button.add_theme_stylebox_override(kind, style)
-		button.add_theme_color_override("font_" + kind + "_color", GOLD)
-	button.add_theme_color_override(&"font_color", Color("e3e2d9"))
-	button.mouse_entered.connect(button.grab_focus)
+	MenuArt.style_button(button, menu.face)
 	button.pressed.connect(callback)
-	button.draw.connect(func() -> void:
-		if button.has_focus():
-			MenuArt.diamond(button, Vector2(26, 31), 11.0)
-	)
 	choices.add_child(button)
 
 
@@ -152,7 +152,12 @@ func _setting(caption: String, key: String, low: int, high: int, increment: int,
 	slider.min_value = low
 	slider.max_value = high
 	slider.step = increment
-	slider.value = _settings.get_value("game", key, fallback)
+	var current_value: float = float(_settings.get_value("game", key, fallback))
+	if key == "render":
+		var gfx: Node = get_node_or_null("/root/GraphicsSettings")
+		if gfx and gfx.has_method(&"get_setting"):
+			current_value = float(gfx.call(&"get_setting", "render_scale", current_value / 100.0)) * 100.0
+	slider.value = current_value
 	slider.custom_minimum_size.y = 40
 	var track: StyleBoxFlat = StyleBoxFlat.new()
 	track.bg_color = Color("475349")
@@ -167,10 +172,16 @@ func _setting(caption: String, key: String, low: int, high: int, increment: int,
 	label.text = "%s     %d%%" % [caption, slider.value]
 	slider.value_changed.connect(func(value: float) -> void:
 		label.text = "%s     %d%%" % [caption, value]
+		if FileAccess.file_exists(SETTINGS):
+			_settings.load(SETTINGS)
 		_settings.set_value("game", key, value)
 		_apply_settings()
 		if _settings.save(SETTINGS) != OK:
 			push_warning("Cannot save Vale settings.")
+		if key == "render":
+			var gfx: Node = get_node_or_null("/root/GraphicsSettings")
+			if gfx and gfx.has_method(&"set_setting"):
+				gfx.call(&"set_setting", "render_scale", value / 100.0, true, true)
 	)
 
 
@@ -178,7 +189,9 @@ func _apply_settings() -> void:
 	var volume: float = _settings.get_value("game", "volume", 75.0)
 	AudioServer.set_bus_mute(0, volume <= 0.0)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(0.001, volume / 100.0)))
-	get_viewport().scaling_3d_scale = float(_settings.get_value("game", "render", 100)) / 100.0
+	var gfx: Node = get_node_or_null("/root/GraphicsSettings")
+	if not gfx:
+		get_viewport().scaling_3d_scale = float(_settings.get_value("game", "render", 100)) / 100.0
 	if is_instance_valid(_player):
 		var sensitivity: float = float(_settings.get_value("game", "look", 100)) / 100.0
 		_player.camera_rig.mouse_sensitivity = 0.0028 * sensitivity

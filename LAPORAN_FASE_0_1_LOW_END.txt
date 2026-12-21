@@ -1,0 +1,202 @@
+AETHERION — Laporan Progres Optimasi Low-End (Fase 0 & Fase 1)
+Tanggal: 2026-12-20
+Branch saat ini: main (tidak dibuat branch baru; user membuat branch sendiri)
+Status: Fase 0 selesai, Fase 1 selesai. SIAP LANJUT KE FASE 2 (belum dimulai).
+
+======================================================================
+1. LINGKUNGAN & HARDWARE TERVERIFIKASI
+======================================================================
+- OS: Linux NixOS (DISPLAY=:0, WAYLAND_DISPLAY=wayland-0, /dev/dri/renderD128)
+- CPU: Intel(R) Celeron(R) N4500 @ 1.10GHz (2 core / 2 thread)
+- GPU: Intel(R) UHD Graphics (JSL / JasperLake, 24 EU), shared memory
+- RAM: 7.5 GiB total (~4.2 GiB tersedia saat audit)
+- Panel layar: 1366x768 (eDP-1); ukuran jendela fisik Godot: 1366x745
+  Catatan: get_visible_rect() mengembalikan 1980x1080 (kanvas logis stretch/mode="canvas_items"),
+  tetapi buffer 3D fisik mengikuti DisplayServer.window_get_size() * scaling_3d_scale.
+- Godot: /run/current-system/sw/bin/godot & godot4 -> 4.7.2.stable.nixpkgs.ed1daf0bf
+  (commit ed1daf0bf cocok dengan pin 4.7.2.stable.official.ed1daf0bf di engine_baseline.md)
+- Disk bebas: ~204 GB
+
+======================================================================
+2. STATUS PERSIAPAN (FASE 0)
+======================================================================
+- Git LFS:
+  - Awalnya seluruh 90 file (45 .glb, 40 .png, 4 .wav, 1 .jpeg) adalah pointer LFS (~130 byte)
+    dan git-lfs tidak ada di PATH.
+  - Sudah di-pull & checkout (~50,5 MB) memakai `nix shell nixpkgs#git-lfs` dengan flag
+    `-c filter.lfs...` TANPA mengubah .git/config atau ~/.gitconfig.
+  - Verifikasi akhir: 0 pointer tersisa, working tree bersih sebelum perubahan Fase 1.
+  - Catatan: jika user menjalankan git diff/commit untuk file biner LFS, jalankan dengan git-lfs tersedia.
+- Impor awal:
+  - `godot --headless --path . --import` selesai exit 0 (5m04s).
+- Baseline tes (headless, --fixed-fps 60, sebelum perubahan apa pun):
+  - `tests/vale_playthrough.gd` -> LULUS 22/22 (VALE_TEST_FAILURES 0, exit 0)
+  - `tests/vale_route.gd` -> LULUS (Player HP 130.0, Guardian HP 0.0, VALE_ROUTE_PASS, exit 0)
+
+======================================================================
+3. KEPUTUSAN USER (WAJIB DIIKUTI DI SESI BERIKUTNYA)
+======================================================================
+1. Boleh menjalankan `tests/perf_benchmark.gd` non-headless langsung di mesin Celeron N4500 ini.
+2. Opsi renderer (memerlukan restart) mencakup 3 mode:
+   - Forward+ (Vulkan) — default, agar preset "Tinggi" identik 100%
+   - Mobile (Vulkan)
+   - Compatibility (OpenGL)
+   + set `rendering/rendering_device/fallback_to_opengl3=true` di project.godot (Fase 2).
+3. Preset "Sangat Rendah":
+   - Bayangan matahari: MATI TOTAL.
+   - Batas bawah skala render 3D: 60% (0.60). (Dynamic resolution floor juga >= 0.60.)
+4. Branch: JANGAN buat branch sendiri; user yang membuat branch.
+5. Konflik AGENTS.md:
+   - Preset "Tinggi" = identik 100% dengan kondisi sekarang (tanpa regresi di hardware kuat).
+   - Jangan mengubah/mengekspor ulang aset asli (.glb, .png, material .tres, shader utama) secara destruktif.
+   - Penurunan kualitas hanya lewat setting/preset runtime (atau shader fallback ringan runtime).
+   - Catat di documentation/technical/low_end_profile.md dan tambah bagian "9.3 Low-end profile" di AGENTS.md.
+6. Bekerja per fase; stop dan lapor di akhir tiap fase. Kode/komentar/dok teknis: bahasa Inggris,
+   GDScript bertipe statis penuh. UI: bahasa Indonesia. Laporan ke user: bahasa Indonesia.
+7. Jangan menambah addon/plugin. Jangan membaca file besar utuh (GrassVegetation.tscn ~500 KB).
+
+======================================================================
+4. TEMUAN AUDIT KODE & RUNTIME VERDANT VALE (TERVERIFIKASI)
+======================================================================
+- project.godot:
+  - forward_plus / vulkan, fallback_to_opengl3=false
+  - msaa_3d=1 (2x), screen_space_aa=1 (FXAA), use_debanding=true
+  - directional_shadow atlas=4096, soft_shadow_filter_quality=3 (dir & pos)
+  - anisotropic_filtering_level=4 (16x)
+  - volumetric_fog volume_size=128, volume_depth=128
+  - Jolt Physics 60 tick, physics_interpolation=true, vsync_mode=1
+  - Warning ketat: untyped_declaration=1, unsafe_property_access=1, unsafe_method_access=1
+- VerdantValeLighting.tscn:
+  - PhysicalSkyMaterial, AgX (tonemap_mode=4), SSR (32 steps), SSAO, Glow, Depth Fog,
+    VolumetricFog, 3 FogVolume, 3 ReflectionProbe (box projection), 1 OccluderInstance3D
+    (ValleyRidgeOccluders), SunLight PSSM 4 Splits (mode=2, max_distance=160 m, blend=true, blur=1.6).
+- Geometri / Vegetasi / Lampu / Partikel (instansiasi VerdantVale.tscn):
+  - 564 MeshInstance3D (560 shadow ON)
+  - 268 MultiMeshInstance3D / 32.397 instance TOTAL:
+    * GrassVegetation.tscn: 196 chunk / 3.179 instance (84 GrassMM vis 42 m shadow OFF,
+      112 UndergrowthMM vis 65 m shadow ON)
+    * WoodlandMargins.scn (biner): 72 chunk / 29.218 instance
+  - ForestVegetation.tscn: 102 pohon (2 HeartTree, 31 AncientTree, 69 SmallTree)
+  - 22 OmniLight3D (20 visible awal, 2 gerbang keluar nonaktif), 0 shadow-casting,
+    sudah pakai distance_fade_enabled (28-36 m). SpotLight3D = 0.
+  - 49 GPUParticles3D, total amount = 812 (22 TorchFire x 24, 1 WaterfallMist 28, 4 ForestSpores x 64)
+  - 14 CharacterBody3D (13 musuh + 1 boss), 2 NavigationRegion3D, 17 material unik di override.
+- Shader (bottleneck bandwidth DDR4 shared RAM):
+  - stone_moss_triplanar.gdshader (79 override): 24 sample tekstur aniso-16x per fragmen
+  - terrain_verdant_splat.gdshader (4 quadrant): 18 sample tekstur aniso-16x tanpa early-branch
+  - old_growth.gdshader (379 override): 7 sample aniso-16x
+  - foliage_wind.gdshader (385 override): alpha_scissor, cull_disabled, 3 sample aniso-16x,
+    inverse(mat3(MODEL_MATRIX)) per vertex
+  - water_river_pbr.gdshader (1): hint_screen_texture + hint_depth_texture (copy buffer penuh)
+  - water_waterfall_pbr.gdshader (1), boss_fog_gate.gdshader, meadow.gdshader (cull_disabled, no tex)
+- CPU & UI:
+  - ValeEnemy._physics_process: raycast LoS + NavigationAgent3D (repath 0.23 s)
+  - HeroClothController: SpringBoneSimulator3D (6 chain, 6 kapsul kolisi)
+  - HeroFootIK: TwoBoneIK3D (2 raycast/frame + slope aligner)
+  - ValeHUD._process: memanggil queue_redraw() setiap frame
+- Catatan API & Tes Godot 4.7.2:
+  - RenderingServer.viewport_set_mesh_lod_threshold TIDAK ADA -> pakai properti Viewport.mesh_lod_threshold
+  - Method RS lain tersedia: viewport_get_measured_render_time_gpu/cpu, viewport_set_measure_render_time,
+    directional_shadow_atlas_set_size, directional_soft_shadow_filter_set_quality,
+    positional_soft_shadow_filter_set_quality, environment_set_ssao_quality,
+    environment_set_volumetric_fog_volume_size, viewport_set_anisotropic_filtering_level,
+    viewport_set_scaling_3d_mode (BILINEAR=0, FSR=1, FSR2=2), viewport_set_scaling_3d_scale,
+    viewport_set_msaa_3d, viewport_set_screen_space_aa.
+  - FpsOverlay bukan autoload (di-instance di scenes/main/Main.tscn).
+  - PENTING untuk Fase 4: tests/vale_playthrough.gd baris 58 mengklik `ui.choices.get_child(1)`
+    di menu Jeda sebagai tombol "Pengaturan". Urutan tombol ini wajib dipertahankan!
+
+======================================================================
+5. FILE YANG DIUBAH / DIBUAT (FASE 1)
+======================================================================
+- Diubah: scripts/systems/fps_overlay.gd
+  * Menambahkan metrik: avg/p95/p99 ms (ring buffer 240 sample, sort tiap 0.25s),
+    gpu_ms & cpu_ms render, preset aktif (siap membaca /root/GraphicsSettings),
+    skala render efektif + ukuran jendela fisik (DisplayServer.window_get_size()),
+    draw call, primitif, VRAM (MB), renderer/driver, dan nama GPU.
+  * Nol kerja saat tersembunyi; pakai flag _owns_render_timer agar tidak mematikan timer benchmark.
+- Diubah: scenes/ui/fps_overlay.tscn
+  * Lebar FpsLabel diperbesar ke 640x140, font_size 15 agar muat di 1366x768.
+- Dibuat: tests/perf_benchmark.gd
+  * Benchmark real-time tanpa teleport & tanpa damage injeksi (rute waypoint vale_route.gd),
+    output CSV ke user://perf_report.csv.
+  * Argumen opsional setelah `--`: --tag=, --preset=, --presets=all, --title-sec=,
+    --warmup-frames=, --zone-timeout=, --arena-sec=, --no-combat, --append.
+- Sintaks: kedua skrip lulus `godot --headless --path . --check-only` tanpa error/warning.
+
+======================================================================
+6. HASIL BENCHMARK BASELINE NYATA (CELERON N4500 / INTEL UHD JSL)
+======================================================================
+File CSV: /home/dayy/.local/share/godot/app_userdata/AETHERION/perf_report.csv
+(Kondisi asli tanpa optimasi/preset, jendela fisik 1366x745, scale 1.00)
+
+| Renderer (overall, semua zona ok=true) | Avg FPS | Avg ms | 1% Low | p95 ms | p99 ms | Draws avg | Prims avg | VRAM max |
+|----------------------------------------|---------|--------|--------|--------|--------|-----------|-----------|----------|
+| Forward+ (Vulkan 1.4.354)              |   3.0   | 336.74 |   2.2  | 397.43 | 442.33 |    801    | 1,120,632 | 1002.1 MB|
+| Mobile (Vulkan 1.4.354)                |   4.3   | 230.89 |   2.4  | 307.39 | 393.56 |    502    | 1,109,004 |  518.1 MB|
+| Compatibility (OpenGL 4.6 Mesa)        |   8.9   | 112.00 |   1.4* | 123.36 | 583.03*|   1245    | 1,089,557 |  382.4 MB|
+
+*Run pertama GL Compat kena spike kompilasi shader dingin (p99=583.03 ms).
+ Pada run kedua (cache Mesa hangat, gl_timer_check, setelah perbaikan timer & ukuran fisik):
+   title        : 8.0 FPS (125.78 ms) | gpu=121.11 ms | cpu=7.32 ms | draws=1335 | 1366x745
+   spawn_to_gate: 8.4 FPS (119.46 ms) | gpu=117.50 ms | cpu=7.30 ms | draws=1861 | 1366x745
+   forest_path  : 9.2 FPS (108.84 ms) | gpu=106.22 ms | cpu=7.99 ms | draws=1510 | 1366x745
+   river_bridge :10.1 FPS ( 98.68 ms) | gpu= 95.25 ms | cpu=6.74 ms | draws=1318 | 1366x745 (timeout 5s uji cepat)
+   overall      : 9.3 FPS (107.26 ms) | gpu=104.30 ms | cpu=7.36 ms | p99=129.02 ms | 1%low=6.7 FPS
+
+KESIMPULAN UTAMA: ~97% GPU-BOUND! (gpu 104.30 ms vs cpu 7.36 ms).
+GL Compatibility 3x lebih cepat dan 62% lebih hemat VRAM dibanding Forward+ (382 MB vs 1002 MB),
+tetapi masih perlu dipangkas ~3.3x lagi (107 ms -> <=33.3 ms) untuk target 30 FPS.
+
+Warning engine per renderer (terverifikasi):
+- Mobile (Vulkan): SSR, SSAO, VolumetricFog, SSS tidak didukung.
+- Compatibility (OpenGL): FXAA (screen_space_aa), SSR, VolumetricFog, SSS tidak didukung;
+  FogVolume menghasilkan ERROR "shader type fog not supported in OpenGL renderer";
+  SSAO DIDUKUNG di GL Compat (dan masih aktif pada baseline!).
+- Vulkan shutdown: warning bawaan "7 RIDs of type Texture were leaked".
+- Shell env: "Inconsistent value (1) for DRI_PRIME" (fallback otomatis ke 0).
+
+Perintah benchmark ulang 1 baris:
+  godot --path . --script tests/perf_benchmark.gd
+  godot --path . --rendering-method mobile --script tests/perf_benchmark.gd -- --tag=mobile --append
+  godot --path . --rendering-method gl_compatibility --script tests/perf_benchmark.gd -- --tag=gl_compat --append
+
+======================================================================
+7. RENCANA LANGKAH BERIKUTNYA (BELUM DIKERJAKAN)
+======================================================================
+FASE 2 — Sistem Pengaturan Grafis:
+- Autoload `GraphicsSettings` (scripts/systems/graphics_settings.gd) + resource `GraphicsPreset`
+  (resources/graphics/*.tres): Otomatis, Sangat Rendah (shadow OFF, min scale 60%), Rendah,
+  Sedang, Tinggi (= kondisi sekarang 100%), Kustom.
+- Pilihan 3 renderer (butuh restart lewat OS.create_instance + --rendering-method):
+  forward_plus, mobile, gl_compatibility + set fallback_to_opengl3=true di project.godot.
+- Opsi detail: render scale (60-100%), upscaling (bilinear/FSR), FPS cap (30/45/60/unlimited),
+  VSync, bayangan, visibility range & LOD bias (Viewport.mesh_lod_threshold), kepadatan vegetasi
+  (group `quality_vegetation`), AA, aniso, SSAO/SSR/Glow/VolFog+FogVolume/ReflectionProbe,
+  partikel (amount_ratio), cloth, Foot IK, overlay FPS, dynamic resolution (floor >= 0.60).
+- Simpan/muat di user://vale.cfg: pertahankan key lama ("volume", "look", "render"),
+  tambah section "graphics". Re-apply otomatis setelah Retry / kembali ke Judul.
+- Duplikasi Environment saat runtime agar sub-resource bersama tidak ikut berubah.
+
+FASE 3 — Optimasi (ukur sebelum/sesudah tiap langkah di N4500):
+- Prioritas GPU (karena 97% GPU-bound):
+  1. Matikan SSAO/SSR/VolFog/FogVolume (hide di Mobile/GL Compat)/Glow/MSAA di preset rendah.
+  2. Bayangan: Sangat Rendah = mati total; Rendah = 1024/2 split/jarak pendek; matikan
+     cast_shadow pada UndergrowthMM (112 chunk).
+  3. Fallback shader ringan runtime (tanpa ubah aset/shader asli): kurangi texture fetch
+     terrain_verdant_splat (18 fetch) & stone_moss_triplanar (24 fetch) & old_growth (7 fetch),
+     air tanpa hint_screen_texture/hint_depth_texture, turunkan aniso.
+  4. Vegetasi: MultiMesh.visible_instance_count (termasuk WoodlandMargins.scn 29.218 inst),
+     visibility_range_end, mesh_lod_threshold.
+  5. Partikel amount_ratio, ReflectionProbe off, ValeHUD hemat queue_redraw().
+  6. CPU opsional: throttle AI musuh jauh, cloth/IK off di preset rendah.
+
+FASE 4 — UI:
+- Halaman "Grafis" di GameInterface (bahasa Indonesia, navigasi keyboard & gamepad, tombol
+  "Kembalikan Default", label "(perlu restart)" pada pilihan renderer).
+- Akses dari Judul & Jeda. Pertahankan index tombol menu Jeda (ui.choices.get_child(1) = Pengaturan).
+
+FASE 5 — Tes & Dokumentasi:
+- Tes headless untuk simpan/muat, kompatibilitas key lama, apply preset, re-apply setelah Retry.
+- Jalankan ulang vale_playthrough.gd dan vale_route.gd (harus tetap lulus).
+- Tulis documentation/technical/low_end_profile.md; perbarui README.md dan AGENTS.md (9.3).

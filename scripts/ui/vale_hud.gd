@@ -11,6 +11,7 @@ var _hit_time: float
 var _hint_time: float
 var _combat_tip: bool
 var _wound: float
+var _last_sig: Array = []
 
 
 func bind_world(player: PlayerController, vale: VerdantValeLevel) -> void:
@@ -20,6 +21,7 @@ func bind_world(player: PlayerController, vale: VerdantValeLevel) -> void:
 	_hint_time = 7.0
 	_combat_tip = false
 	_wound = 0.0
+	_last_sig = []
 	if not player.combat.arc.landed.is_connected(_landed):
 		player.combat.arc.landed.connect(_landed)
 		player.hurtbox.damaged.connect(_wounded)
@@ -35,13 +37,53 @@ func _wounded(_staggered: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	_hit_time -= delta
-	_hint_time -= delta
+	_hit_time = maxf(_hit_time - delta, 0.0)
+	_hint_time = maxf(_hint_time - delta, 0.0)
 	if not _combat_tip and is_instance_valid(_player) and _player.global_position.z < 66.0:
 		_combat_tip = true
 		_hint_time = 8.0
 	_wound = maxf(_wound - delta, 0.0)
-	queue_redraw()
+	var sig: Array = _build_signature()
+	if sig != _last_sig:
+		_last_sig = sig
+		queue_redraw()
+
+
+func _build_signature() -> Array:
+	if not is_instance_valid(_player):
+		return []
+	var combat: PlayerCombat = _player.combat
+	var enemy: ValeEnemy = combat.target if is_instance_valid(combat.target) else (_last_enemy if _hit_time > 0.0 else null)
+	var enemy_key: int = enemy.get_instance_id() if is_instance_valid(enemy) and enemy.active else 0
+	var enemy_hp: int = roundi(enemy.hurtbox.health) if enemy_key != 0 else 0
+	var enemy_pos: Vector2i = Vector2i.ZERO
+	if enemy_key != 0 and _player.camera_rig and _player.camera_rig.camera:
+		var pt: Vector3 = enemy.global_position + Vector3.UP * (1.65 if enemy.stats.elite else 1.2)
+		if not _player.camera_rig.camera.is_position_behind(pt):
+			var sp: Vector2 = _player.camera_rig.camera.unproject_position(pt)
+			enemy_pos = Vector2i(roundi(sp.x), roundi(sp.y))
+	var boss_active: bool = is_instance_valid(_vale) and _vale.is_boss_encounter_active()
+	var boss_hp: int = roundi(_vale.guardian.hurtbox.health) if (is_instance_valid(_vale) and is_instance_valid(_vale.guardian)) else 0
+	var yaw_q: int = roundi(_player.camera_rig._yaw * 100.0) if _player.camera_rig else 0
+	return [
+		roundi(_player.hurtbox.health),
+		roundi(combat.stamina),
+		combat.flask_charges,
+		roundi(combat.heal_cooldown * 10.0),
+		_hint_time > 0.0,
+		_combat_tip,
+		roundi(_wound * 100.0),
+		enemy_key,
+		enemy_hp,
+		enemy_pos,
+		boss_active,
+		boss_hp,
+		roundi(_player.global_position.x * 2.0),
+		roundi(_player.global_position.z * 2.0),
+		yaw_q,
+		roundi(size.x),
+		roundi(size.y),
+	]
 
 
 func _bar(origin: Vector2, width: float, height: float, ratio: float, tint: Color) -> void:
