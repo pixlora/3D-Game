@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="GraphicsPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/graphics_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+id = &"low"
+display_name = "Rendah"
+description = "Profil ringan untuk grafis terintegrasi Intel UHD/HD atau GPU entry-level."
+render_scale = 0.7
+upscaling_mode = 0
+fps_limit = 30
+vsync_mode = 0
+dynamic_resolution_enabled = false
+dynamic_resolution_min_scale = 0.6
+dynamic_resolution_max_scale = 0.85
+dynamic_resolution_target_ms = 33.3
+shadow_quality = 2
+shadow_atlas_size = 1024
+shadow_splits = 1
+shadow_max_distance = 50.0
+shadow_soft_filter_quality = 0
+shadow_blend_splits = false
+shadow_blur = 0.8
+undergrowth_cast_shadows = false
+visibility_range_scale = 0.65
+mesh_lod_threshold = 4.0
+vegetation_density = 0.45
+msaa_3d = 0
+fxaa_enabled = false
+anisotropy_level = 1
+ssao_enabled = false
+ssao_quality = 0
+ssr_enabled = false
+ssr_max_steps = 12
+glow_enabled = false
+fog_enabled = true
+volumetric_fog_enabled = false
+volumetric_fog_volume_size = 48
+fog_volumes_enabled = false
+reflection_probes_enabled = false
+particle_amount_ratio = 0.4
+cloth_enabled = false
+foot_ik_enabled = true
+use_low_end_shaders = true
+local_lights_enabled = true

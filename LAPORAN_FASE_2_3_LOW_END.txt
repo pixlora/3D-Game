@@ -1,0 +1,127 @@
+AETHERION — Laporan Progres Optimasi Low-End (Fase 2 & Fase 3)
+Tanggal: 2026-12-20
+Branch saat ini: main (tidak dibuat branch baru; user membuat branch sendiri)
+Status: Fase 0, 1, 2, 3 selesai. SIAP LANJUT KE FASE 4 (UI Halaman "Grafis").
+
+======================================================================
+1. RINGKASAN HASIL UTAMA (INTEL CELERON N4500 / UHD GRAPHICS JSL)
+======================================================================
+Resolusi fisik jendela: 1366x745 (panel 1366x768). Pengukuran uncapped (max_fps=0, VSync OFF).
+
+Rute utama (tests/perf_benchmark.gd, kolom overall: title s.d. ancient_ruins):
+| Renderer & Preset                     | Baseline  | Fase 2   | Fase 3 (akhir)     | GPU ms | CPU ms | 1% Low | p99 ms  | VRAM max |
+|---------------------------------------|-----------|----------|--------------------|--------|--------|--------|---------|----------|
+| GL Compat very_low (60%, shadow OFF)  |  8.9 FPS  | 41.6 FPS | 76.2 FPS (13.1 ms) |  10.9  |  3.3   |  25.2  | 26.7 ms |  92.9 MB |
+| GL Compat low (70%, shadow ON)        |  8.9 FPS  | 29.9 FPS | 50.8 FPS (19.7 ms) |  17.8  |  6.4   |  17.2  | 32.3 ms |  93.9 MB |
+| Mobile Vulkan very_low (60%, shd OFF) |  4.3 FPS  | 32.9 FPS | 59.6 FPS (16.8 ms)*|  12.6  |  0.74  |  33.2  | 25.4 ms | 139.3 MB |
+| Forward+ very_low (60%, shadow OFF)   |  3.0 FPS  | 35.2 FPS | 45.8 FPS (21.9 ms) |  18.8  |  1.6   |  10.1**| 31.4 ms | 176.2 MB |
+| Forward+ low (70%, shadow ON)         |  3.0 FPS  |    —     | 28.0 FPS (35.7 ms) |  32.7  |  1.8   |  11.2  | 63.2 ms | 187.5 MB |
+
+*Mobile Vulkan menyentuh batas refresh 60 Hz display (gpu 12.56 ms ~ 80 FPS uncapped).
+**Satu spike pipeline Vulkan di spawn_to_gate menurunkan 1% low agregat; zona lain 28.3-31.1 FPS.
+
+BossArena (probe terpisah 60 frame, boss_arena_probe.gd):
+| Renderer        | very_low                        | low (shadow ON)                 | medium (shader penuh)  |
+|-----------------|---------------------------------|---------------------------------|------------------------|
+| GL Compat       | 96.3 FPS (p99=13.7 ms, 92 MB)   | 64.8 FPS (p99=20.0 ms, 93 MB)   | 21.8 FPS (354 MB)      |
+| Mobile Vulkan   | 74.3 FPS (p99=16.2 ms, 137 MB)  | 17.8 FPS (143 MB)***            |  9.0 FPS (459 MB)      |
+| Forward+ Vulkan | 60.5 FPS (p99=19.8 ms, 174 MB)  | 32.4 FPS (p99=43.2 ms, 185 MB)  |  9.8 FPS (777 MB)      |
+
+***Di Intel UHD JSL, Mobile Vulkan dengan bayangan aktif (low) jauh lebih lambat dibanding GL Compat
+   (64.8 FPS) dan Forward+ (32.4 FPS). Rekomendasi: pakai GL Compat untuk "low" berbayangan.
+
+Target 30 FPS rata-rata: TERLAMPAUI JAUH di semua 3 renderer pada very_low (45.8-76.2 FPS rute,
+60.5-96.3 FPS BossArena). Target 1% low >= 25 FPS tercapai di Mobile Vulkan very_low (33.2 FPS)
+dan GL Compat very_low (25.2 FPS).
+VRAM turun dari 1002.1 MB (Forward+ baseline) ke 92.9 MB (GL Compat very_low, -90.7%) / 176.2 MB (Forward+ very_low, -82.4%).
+
+======================================================================
+2. FILE YANG DIBUAT / DIUBAH (FASE 2 & FASE 3)
+======================================================================
+Dibuat:
+- scripts/systems/graphics_preset.gd (class_name GraphicsPreset)
+  Resource data-driven untuk preset grafis + to_settings_dict().
+- resources/graphics/preset_very_low.tres
+  scale 0.60, FPS cap 30, VSync OFF, shadow OFF total, aniso OFF, AA OFF, SSAO/SSR/Glow/VolFog/
+  FogVolume/Probe OFF, vegetasi 20%, vis_range 45%, LOD 6.0, partikel 20%, Cloth/FootIK OFF,
+  use_low_end_shaders=true, local_lights_enabled=false.
+- resources/graphics/preset_low.tres
+  scale 0.70, FPS cap 30, VSync OFF, shadow 1024/2 split/50m/Hard, aniso 2x, AA OFF, vegetasi 45%,
+  vis_range 65%, LOD 4.0, partikel 40%, Cloth OFF, FootIK ON, use_low_end_shaders=true,
+  local_lights_enabled=true.
+- resources/graphics/preset_medium.tres
+  scale 0.85, FPS cap 60, VSync ON, shadow 2048/2 split/90m/SoftVL, FXAA ON, aniso 4x, Glow/Probe ON,
+  vegetasi 75%, vis_range 85%, LOD 2.0, partikel 75%, Cloth/FootIK ON, use_low_end_shaders=false.
+- resources/graphics/preset_high.tres
+  Identik 100% dengan baseline asli (scale 1.0, MSAA 2x + FXAA, aniso 16x, shadow 4096/PSSM 4/160m/
+  SoftMedium/blend, SSAO/SSR/Glow/VolFog/FogVolume/Probe ON, LOD 1.0, vegetasi/partikel 100%).
+- scripts/systems/graphics_settings.gd (Autoload: GraphicsSettings)
+  Deteksi otomatis GPU (N4500/JSL/GLK/Celeron -> very_low; Intel UHD/HD/Iris -> low; GPU diskret/
+  kosong -> high), simpan/muat user://vale.cfg (pertahankan [game]/volume, look, render + section
+  baru [graphics]), reload file sebelum save agar tidak saling menimpa dengan GameInterface,
+  clamping render_scale >= 0.60, dynamic resolution opsional dengan EMA + hysteresis, duplikasi
+  Environment saat runtime, cache nilai asli di metadata node, tagging berbasis grup
+  (quality_vegetation, quality_shadow_undergrowth, quality_particles, quality_fog_volume,
+  quality_reflection_probe, quality_visibility_range, quality_local_lights, quality_low_end_materials,
+  quality_cloth, quality_foot_ik, fps_overlay), restart renderer via OS.create_instance,
+  cache 1 varian ShaderMaterial ringan per material asli.
+- 5 shader fallback ringan runtime (aset/shader asli TIDAK diubah):
+  * shaders/low_end/terrain_verdant_splat_low.gdshader  (18 fetch aniso -> 1-3 fetch bilinear)
+  * shaders/low_end/stone_moss_planar_low.gdshader      (24 fetch triplanar -> 1-2 fetch bilinear)
+  * shaders/low_end/old_growth_low.gdshader             (7 fetch aniso -> 1 fetch bilinear)
+  * shaders/low_end/foliage_wind_low.gdshader           (3 fetch + inverse(mat3) + BACKLIGHT -> 1 fetch)
+  * shaders/low_end/water_river_low.gdshader            (tanpa hint_screen_texture & hint_depth_texture)
+
+Diubah:
+- project.godot: daftar autoload GraphicsSettings; set rendering_device/fallback_to_opengl3=true.
+- scripts/managers/main.gd: panggil register_world() & apply_all() di _load_level_immediate() (Retry / Title).
+- scripts/systems/fps_overlay.gd: gabung grup fps_overlay, baca status awal show_fps_overlay.
+- scripts/ui/game_interface.gd: sinkronisasi slider "render" ke GraphicsSettings; cegah _apply_settings()
+  menimpa scaling_3d_scale saat GraphicsSettings aktif; simpan [game] dulu sebelum sync ke [graphics].
+- scripts/ui/vale_hud.gd: skip queue_redraw() jika fingerprint state HUD tidak berubah (semua preset).
+- tests/perf_benchmark.gd: uncap max_fps/VSync saat mengukur; auto-heal di rute jalan pakai input normal.
+
+======================================================================
+3. HASIL UJI ABLASI GPU (ALASAN OPTIMASI FASE 3)
+======================================================================
+Dari very_low (1366x745 @ 60%, sebelum shader fallback):
+- J_all_flat_std_material : -12.84 ms (GL Compat: 25.67 -> 12.83) / -8.57 ms (Forward+: 28.68 -> 20.11)
+- F_hide_terrain          :  -7.28 ms (GL Compat) / -5.91 ms (Forward+)
+- E_hide_forest_trees     :  -2.62 ms (GL Compat) / -4.79 ms (Forward+)
+- K->L_bridge_hide_river  :  -1.55 ms (GL Compat) / -2.09 ms (Forward+)
+- G_hide_all_omnilights   :  -1.10 ms (GL Compat) / -2.08 ms (Forward+)
+- CPU render di very_low  : hanya 0.74-3.26 ms (BossArena 0.43-1.40 ms) -> tick fisika 60 Hz & AI TIDAK diubah.
+
+======================================================================
+4. STATUS VERIFIKASI & CATATAN TERBUKA
+======================================================================
+Lulus:
+- --check-only: semua skrip Fase 2 & Fase 3 lulus tanpa error/warning.
+- scratch/test_phase2_gfx.gd: PHASE2_TEST_FAILURES 0 (config sementara, vale.cfg asli tidak disentuh).
+- tests/vale_playthrough.gd: LULUS 22/22 (VALE_TEST_FAILURES 0).
+- tests/vale_route.gd: LULUS (Player HP 160.0, Guardian HP 0.0, VALE_ROUTE_PASS).
+
+Belum diverifikasi:
+- Inspeksi visual manual 5 shader fallback low_end di jendela game asli.
+- Loop real-time dynamic resolution & relaunch restart_with_configured_renderer() (OS.create_instance).
+- Rute perf_benchmark.gd berhenti di ancient_ruins (ok=false, karakter gugur oleh BW_Z04_SanctuarySentinel);
+  BossArena diukur terpisah lewat scratch/boss_arena_probe.gd.
+- Error bawaan GL Compat saat load scene: "ERROR: shader type fog not supported in OpenGL renderer"
+  (dari sub-resource FogVolume di VerdantValeLighting.tscn; 5 shader low_end baru bersih tanpa error).
+- Verifikasi visual & performa preset "Tinggi" di GPU RTX 4060.
+
+======================================================================
+5. LANGKAH BERIKUTNYA (BELUM DIKERJAKAN)
+======================================================================
+FASE 4 — UI Halaman "Grafis":
+- Tambah halaman "Grafis" di GameInterface (bahasa Indonesia, navigasi keyboard & gamepad,
+  tampilan persen/label, tombol "Kembalikan Default", label "(perlu restart)" pada pilihan renderer).
+- Akses dari Judul & Jeda.
+- PENTING: pertahankan urutan tombol menu Jeda (tests/vale_playthrough.gd klik ui.choices.get_child(1)
+  sebagai "Pengaturan"!).
+
+FASE 5 — Tes permanen & Dokumentasi:
+- Pindahkan tes GraphicsSettings ke tests/ (headless: simpan/muat, kompatibilitas key lama,
+  apply preset, re-apply setelah Retry).
+- Jalankan ulang vale_playthrough.gd dan vale_route.gd.
+- Tulis documentation/technical/low_end_profile.md; perbarui README.md dan AGENTS.md (bagian 9.3).

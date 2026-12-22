@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="GraphicsPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/graphics_preset.gd" id="1_preset"]
+
+[resource]
+script = ExtResource("1_preset")
+id = &"high"
+display_name = "Tinggi"
+description = "Baseline fotorealistis penuh sesuai konfigurasi asli project (target RTX 4060 1080p/60 FPS)."
+render_scale = 1.0
+upscaling_mode = 0
+fps_limit = 0
+vsync_mode = 1
+dynamic_resolution_enabled = false
+dynamic_resolution_min_scale = 0.6
+dynamic_resolution_max_scale = 1.0
+dynamic_resolution_target_ms = 33.3
+shadow_quality = 4
+shadow_atlas_size = 4096
+shadow_splits = 2
+shadow_max_distance = 160.0
+shadow_soft_filter_quality = 3
+shadow_blend_splits = true
+shadow_blur = 1.6
+undergrowth_cast_shadows = true
+visibility_range_scale = 1.0
+mesh_lod_threshold = 1.0
+vegetation_density = 1.0
+msaa_3d = 1
+fxaa_enabled = true
+anisotropy_level = 4
+ssao_enabled = true
+ssao_quality = 2
+ssr_enabled = true
+ssr_max_steps = 32
+glow_enabled = true
+fog_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_volume_size = 128
+fog_volumes_enabled = true
+reflection_probes_enabled = true
+particle_amount_ratio = 1.0
+cloth_enabled = true
+foot_ik_enabled = true

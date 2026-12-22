@@ -99,6 +99,11 @@ func _load_level_immediate(level_packed: PackedScene) -> void:
 	_ensure_player_at_spawn()
 	if not _player:
 		return
+	var gfx: Node = get_node_or_null("/root/GraphicsSettings")
+	if gfx:
+		gfx.call(&"register_world", _current_level)
+		gfx.call(&"register_world", _player)
+		gfx.call(&"apply_all")
 	var vale: VerdantValeLevel = _current_level as VerdantValeLevel
 	if vale:
 		for enemy: Node in vale.find_children("*", "CharacterBody3D", true, false):
