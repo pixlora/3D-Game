@@ -7,14 +7,14 @@ extends Node
 @export_range(0.0, 0.5, 0.01) var default_blend_time: float = 0.18
 @export_range(2.0, 25.0, 0.5) var blend_space_smoothing: float = 11.0
 
-# Clip stance ground speeds (m/s) measured from biomechanical strides at 1.0x cadence.
-const NAT_WALK_SPEED: float = 1.50
-const NAT_COMBAT_WALK_SPEED: float = 1.60
-const NAT_JOG_SPEED: float = 3.20
-const NAT_RUN_SPEED: float = 4.70
-const NAT_SPRINT_SPEED: float = 6.90
-const NAT_BACK_SPEED: float = 1.35
-const NAT_STRAFE_SPEED: float = 1.40
+# Metres per left-to-left stride. Ground clips use the same one-second phase clock.
+const WALK_STRIDE: float = 1.62
+const GUARD_STRIDE: float = 1.48
+const JOG_STRIDE: float = 2.42
+const RUN_STRIDE: float = 2.96
+const SPRINT_STRIDE: float = 3.66
+const BACK_STRIDE: float = 1.30
+const STRAFE_STRIDE: float = 1.28
 
 var expr_jumping: bool = false
 var expr_falling: bool = false
@@ -74,6 +74,14 @@ func _physics_process(delta: float) -> void:
 	var is_moving_in: bool = controller.is_moving_input()
 	var in_combat: bool = controller.is_combat_stance()
 	var equipped: bool = controller.is_weapon_equipped()
+	var busy: bool = controller.combat.state != PlayerCombat.State.FREE
+	if controller.combat.is_in_hit_pause():
+		return
+	if busy:
+		# A lunge or evasive step must not queue a running stop beneath the one-shot.
+		horiz_speed = 0.0
+		_had_fast_motion = false
+		_stop_latch_timer = 0.0
 
 	if horiz_speed > 2.2:
 		_had_fast_motion = true
@@ -94,10 +102,10 @@ func _physics_process(delta: float) -> void:
 	expr_to_explore = (not in_combat) and equipped
 	expr_to_unarmed = not equipped
 	expr_to_armed = equipped and (not in_combat)
-	expr_stopping = grounded and (not is_moving_in) and (not in_combat) and equipped and (_stop_latch_timer > 0.0 or controller.is_stopping()) and animation_player.has_animation(&"Stop")
+	expr_stopping = not busy and grounded and (not is_moving_in) and (not in_combat) and equipped and (_stop_latch_timer > 0.0 or controller.is_stopping()) and animation_player.has_animation(&"Stop")
 
 	var turn_yaw: float = controller.get_turn_rate_yaw()
-	var in_place_turn: bool = grounded and (not in_combat) and equipped and horiz_speed < 1.05 and absf(turn_yaw) > 2.2
+	var in_place_turn: bool = not busy and grounded and (not in_combat) and equipped and horiz_speed < 1.05 and absf(turn_yaw) > 2.2
 	expr_turn_left = in_place_turn and turn_yaw > 0.0 and animation_player.has_animation(&"TurnLeft")
 	expr_turn_right = in_place_turn and turn_yaw < 0.0 and animation_player.has_animation(&"TurnRight")
 
@@ -167,9 +175,17 @@ func _physics_process(delta: float) -> void:
 	_anim_tree.set(&"parameters/LocoSpeed/scale", _time_scale)
 
 	_active_clip = _resolve_active_clip_name(current_sm_node, state, horiz_speed, _blend_pos, _combat_blend_pos, equipped, in_combat)
+	if busy:
+		_active_clip = _action.animation
+	_anim_tree.advance(delta)
+
+
+func flinch() -> void:
+	_anim_tree.set(&"parameters/Flinch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
 func play_action(clip: StringName) -> float:
+	_anim_tree.set(&"parameters/Flinch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 	_action.animation = clip
 	_anim_tree.set(&"parameters/ActionShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	return animation_player.get_animation(clip).length
@@ -194,6 +210,7 @@ func get_animation_tree() -> AnimationTree:
 func _build_animation_tree() -> void:
 	_anim_tree = AnimationTree.new()
 	_anim_tree.name = "HeroLocomotionTree"
+	_anim_tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	add_child(_anim_tree)
 
 	var sm := AnimationNodeStateMachine.new()
@@ -255,6 +272,30 @@ func _build_animation_tree() -> void:
 	var ts := AnimationNodeTimeScale.new()
 	bt.add_node(&"LocoSpeed", ts, Vector2(60.0, 80.0))
 	bt.connect_node(&"LocoSpeed", 0, &"LocomotionSM")
+	# Filter the reaction to the spine and its descendants so a light hit preserves footwork.
+	var reaction: AnimationNodeAnimation = AnimationNodeAnimation.new()
+	reaction.animation = &"HitReact"
+	var flinch_shot: AnimationNodeOneShot = AnimationNodeOneShot.new()
+	flinch_shot.fadein_time = 0.05
+	flinch_shot.fadeout_time = 0.14
+	flinch_shot.filter_enabled = true
+	var rig: Skeleton3D = model_root.find_child("Skeleton3D", true, false) as Skeleton3D
+	if rig:
+		var spine: int = rig.find_bone("Spine")
+		var clip: Animation = animation_player.get_animation(&"HitReact")
+		for index: int in clip.get_track_count():
+			var path: NodePath = clip.track_get_path(index)
+			if path.get_subname_count() == 0:
+				continue
+			var bone: int = rig.find_bone(path.get_subname(0))
+			while bone >= 0 and bone != spine:
+				bone = rig.get_bone_parent(bone)
+			if bone >= 0:
+				flinch_shot.set_filter_path(path, true)
+	bt.add_node(&"HitReact", reaction, Vector2(40.0, -180.0))
+	bt.add_node(&"Flinch", flinch_shot, Vector2(235.0, -100.0))
+	bt.connect_node(&"Flinch", 0, &"LocoSpeed")
+	bt.connect_node(&"Flinch", 1, &"HitReact")
 	_action = AnimationNodeAnimation.new()
 	_action.animation = &"AttackLight"
 	bt.add_node(&"Action", _action, Vector2(50.0, 280.0))
@@ -262,7 +303,7 @@ func _build_animation_tree() -> void:
 	shot.fadein_time = 0.07
 	shot.fadeout_time = 0.11
 	bt.add_node(&"ActionShot", shot, Vector2(320.0, 80.0))
-	bt.connect_node(&"ActionShot", 0, &"LocoSpeed")
+	bt.connect_node(&"ActionShot", 0, &"Flinch")
 	bt.connect_node(&"ActionShot", 1, &"Action")
 	bt.connect_node(&"output", 0, &"ActionShot")
 
@@ -314,6 +355,12 @@ func _make_combat_blend_space() -> AnimationNodeBlendSpace2D:
 func _add_bs_point(bs: AnimationNodeBlendSpace2D, anim_name: StringName, pos: Vector2, point_name: StringName) -> void:
 	var n := AnimationNodeAnimation.new()
 	n.animation = anim_name
+	# Walk and sprint have different source durations. Keep the same foot down across blends.
+	if not String(point_name).contains("Idle"):
+		n.use_custom_timeline = true
+		n.timeline_length = 1.0
+		n.stretch_time_scale = true
+		n.loop_mode = Animation.LOOP_LINEAR
 	bs.add_blend_point(n, pos, -1, point_name)
 
 
@@ -349,38 +396,19 @@ func _clip_len(anim_name: StringName, fallback: float) -> float:
 func _compute_cadence_scale(speed: float, bpos: Vector2, is_combat: bool) -> float:
 	if speed < 0.25:
 		return 1.0
-	var ref_speed: float = NAT_COMBAT_WALK_SPEED if is_combat else NAT_WALK_SPEED
-	if is_combat:
-		if bpos.y < -0.15:
-			ref_speed = NAT_BACK_SPEED
-		elif absf(bpos.x) > absf(bpos.y) and absf(bpos.x) > 0.15:
-			ref_speed = NAT_STRAFE_SPEED
-		elif bpos.y <= 0.35:
-			ref_speed = NAT_COMBAT_WALK_SPEED
-		elif bpos.y <= 0.75:
-			var tc: float = (bpos.y - 0.35) / 0.40
-			ref_speed = lerpf(NAT_COMBAT_WALK_SPEED, NAT_RUN_SPEED, tc)
-		else:
-			var tc2: float = clampf((bpos.y - 0.75) / 0.25, 0.0, 1.0)
-			ref_speed = lerpf(NAT_RUN_SPEED, NAT_SPRINT_SPEED, tc2)
-		return clampf(speed / maxf(ref_speed, 0.1), 0.84, 1.24)
-
+	var stride: float = GUARD_STRIDE if is_combat else WALK_STRIDE
 	if bpos.y < -0.12:
-		ref_speed = NAT_BACK_SPEED
+		stride = BACK_STRIDE
 	elif absf(bpos.x) > absf(bpos.y) and absf(bpos.x) > 0.12:
-		ref_speed = NAT_STRAFE_SPEED
-	elif bpos.y <= 0.24:
-		ref_speed = NAT_WALK_SPEED
-	elif bpos.y <= 0.48:
-		var t1: float = (bpos.y - 0.24) / 0.24
-		ref_speed = lerpf(NAT_WALK_SPEED, NAT_JOG_SPEED, t1)
-	elif bpos.y <= 0.72:
-		var t2: float = (bpos.y - 0.48) / 0.24
-		ref_speed = lerpf(NAT_JOG_SPEED, NAT_RUN_SPEED, t2)
+		stride = STRAFE_STRIDE
+	elif is_combat:
+		stride = lerpf(GUARD_STRIDE, RUN_STRIDE, clampf((bpos.y - 0.35) / 0.40, 0.0, 1.0))
+		stride = lerpf(stride, SPRINT_STRIDE, clampf((bpos.y - 0.75) / 0.25, 0.0, 1.0))
 	else:
-		var t3: float = clampf((bpos.y - 0.72) / 0.28, 0.0, 1.0)
-		ref_speed = lerpf(NAT_RUN_SPEED, NAT_SPRINT_SPEED, t3)
-	return clampf(speed / maxf(ref_speed, 0.1), 0.82, 1.24)
+		stride = lerpf(WALK_STRIDE, JOG_STRIDE, clampf((bpos.y - 0.24) / 0.24, 0.0, 1.0))
+		stride = lerpf(stride, RUN_STRIDE, clampf((bpos.y - 0.48) / 0.24, 0.0, 1.0))
+		stride = lerpf(stride, SPRINT_STRIDE, clampf((bpos.y - 0.72) / 0.28, 0.0, 1.0))
+	return clampf(speed / stride, 0.72, 2.18)
 
 
 func _resolve_active_clip_name(

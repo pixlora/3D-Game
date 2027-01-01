@@ -15,8 +15,9 @@ signal weapon_equipped_changed(equipped: bool)
 @export_range(1.0, 15.0, 0.1) var run_speed: float = 5.2
 @export_range(2.0, 20.0, 0.1) var sprint_speed: float = 7.8
 @export_range(0.5, 10.0, 0.05) var combat_walk_speed: float = 1.65
-@export_range(1.0, 60.0, 0.5) var ground_acceleration: float = 18.0
-@export_range(1.0, 60.0, 0.5) var ground_deceleration: float = 16.0
+@export_range(1.0, 60.0, 0.5) var ground_acceleration: float = 25.0
+@export_range(1.0, 60.0, 0.5) var ground_deceleration: float = 31.0
+@export_range(1.0, 60.0, 0.5) var pivot_acceleration: float = 42.0
 @export_range(0.5, 30.0, 0.5) var air_acceleration: float = 6.5
 @export_range(1.0, 30.0, 0.5) var rotation_speed: float = 10.5
 @export_range(0.0, 0.35, 0.01) var max_turn_bank_rad: float = 0.11
@@ -48,6 +49,7 @@ var _target_speed: float = 0.0
 var _turn_rate_yaw: float = 0.0
 var _turn_bank_rad: float = 0.0
 var _strafe_forward_override: Vector3 = Vector3.ZERO
+var _sprinting: bool = false
 
 
 func _ready() -> void:
@@ -60,7 +62,7 @@ func _ready() -> void:
 
 func _on_strike(_victim: Hurtbox) -> void:
 	if camera_rig:
-		camera_rig.impact(0.53)
+		camera_rig.impact(0.84 if combat.swing == PlayerCombat.Swing.HEAVY else 0.48)
 
 
 func _on_wounded(staggered: bool) -> void:
@@ -106,14 +108,17 @@ func _physics_process(delta: float) -> void:
 	var is_moving: bool = not busy and move_dir.length_squared() > 0.0001
 	_is_moving_input = is_moving
 
-	var sprint_held: bool = is_moving and not _walk_toggled and not strafe_facing_enabled and Input.is_action_pressed(&"sprint") and combat.use_sprint(delta)
-	var active_strafe: bool = strafe_facing_enabled or (combat_stance_enabled and not sprint_held)
+	# A locked sprint closes distance. Lateral and retreat inputs keep the guard gait.
+	var can_sprint: bool = not is_instance_valid(combat.target) or -input_vec.y > 0.85
+	_sprinting = is_moving and can_sprint and not _walk_toggled and not strafe_facing_enabled \
+			and Input.is_action_pressed(&"sprint") and combat.use_sprint(delta)
+	var active_strafe: bool = is_strafe_active()
 	var target_speed: float = 0.0
 	if is_moving:
-		if sprint_held and not _walk_toggled and not strafe_facing_enabled:
+		if _sprinting:
 			target_speed = sprint_speed
-		elif combat_stance_enabled and not strafe_facing_enabled:
-			target_speed = combat_walk_speed
+		elif is_combat_stance() and not strafe_facing_enabled:
+			target_speed = combat_walk_speed * (1.0 - 0.12 * maxf(input_vec.y, 0.0))
 		elif _walk_toggled or strafe_facing_enabled or input_mag < 0.52:
 			target_speed = walk_speed
 		elif _jog_toggled or input_mag < 0.85:
@@ -127,6 +132,9 @@ func _physics_process(delta: float) -> void:
 	var accel_rate: float = ground_acceleration if on_floor_now else air_acceleration
 	if not is_moving and on_floor_now:
 		accel_rate = ground_deceleration
+	elif on_floor_now and not horizontal_vel.is_zero_approx():
+		var opposition: float = -horizontal_vel.normalized().dot(move_dir.normalized())
+		accel_rate = lerpf(ground_acceleration, pivot_acceleration, smoothstep(0.0, 0.9, opposition))
 
 	horizontal_vel = combat.motion() if busy else horizontal_vel.move_toward(desired_horizontal, accel_rate * delta)
 	velocity.x = horizontal_vel.x
@@ -141,12 +149,12 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	var horiz_after: float = Vector2(velocity.x, velocity.z).length()
+	var horiz_after: float = get_horizontal_speed()
 	if visual_root and is_instance_valid(visual_root):
 		var prev_yaw: float = visual_root.rotation.y
 		var desired_facing: Vector3 = Vector3.ZERO
 		if busy:
-			desired_facing = Vector3.ZERO
+			desired_facing = combat.action_facing()
 		elif is_instance_valid(combat.target):
 			desired_facing = combat.facing()
 		elif active_strafe:
@@ -159,7 +167,12 @@ func _physics_process(delta: float) -> void:
 			var target_yaw: float = atan2(-desired_facing.x, -desired_facing.z)
 			var speed_t: float = clampf(horiz_after / maxf(sprint_speed, 0.01), 0.0, 1.0)
 			var effective_rot: float = lerpf(rotation_speed * 1.1, rotation_speed * 0.68, speed_t)
-			visual_root.rotation.y = lerp_angle(prev_yaw, target_yaw, 1.0 - exp(-effective_rot * delta))
+			if busy:
+				visual_root.rotation.y = rotate_toward(prev_yaw, target_yaw, 19.0 * delta)
+			else:
+				var pivot: float = smoothstep(0.6, 2.8, absf(angle_difference(prev_yaw, target_yaw)))
+				effective_rot = lerpf(effective_rot, 18.0, pivot)
+				visual_root.rotation.y = lerp_angle(prev_yaw, target_yaw, 1.0 - exp(-effective_rot * delta))
 
 		var raw_turn_rate: float = wrapf(visual_root.rotation.y - prev_yaw, -PI, PI) / maxf(delta, 0.0001)
 		_turn_rate_yaw = lerpf(_turn_rate_yaw, raw_turn_rate, 1.0 - exp(-14.0 * delta))
@@ -167,7 +180,7 @@ func _physics_process(delta: float) -> void:
 		# Subtle physical banking lean when carving turns at jog/run/sprint speeds; zero at rest.
 		var speed_factor: float = clampf((horiz_after - walk_speed) / maxf(sprint_speed - walk_speed, 0.1), 0.0, 1.0)
 		var target_bank: float = clampf(-_turn_rate_yaw * 0.022 * speed_factor, -max_turn_bank_rad, max_turn_bank_rad)
-		if not is_on_floor():
+		if busy or active_strafe or not is_on_floor():
 			target_bank = 0.0
 		_turn_bank_rad = lerpf(_turn_bank_rad, target_bank, 1.0 - exp(-10.0 * delta))
 		visual_root.rotation.z = _turn_bank_rad
@@ -213,7 +226,7 @@ func get_just_landed() -> bool:
 
 
 func is_strafe_active() -> bool:
-	return is_instance_valid(combat.target) or strafe_facing_enabled or (combat_stance_enabled and not Input.is_action_pressed(&"sprint"))
+	return strafe_facing_enabled or (is_combat_stance() and not _sprinting)
 
 
 func set_strafe_facing(enabled: bool, world_forward_dir: Vector3 = Vector3.ZERO) -> void:
@@ -232,7 +245,7 @@ func set_combat_stance(in_combat: bool) -> void:
 
 
 func is_combat_stance() -> bool:
-	return combat_stance_enabled
+	return combat_stance_enabled or (weapon_equipped and is_instance_valid(combat.target))
 
 
 func set_weapon_equipped(equipped: bool) -> void:
@@ -309,6 +322,10 @@ func _get_strafe_facing_direction() -> Vector3:
 func _get_camera_relative_direction(input_vec: Vector2) -> Vector3:
 	if input_vec.is_zero_approx():
 		return Vector3.ZERO
+	if is_instance_valid(combat.target):
+		# Orbit tangentially even while the damped camera is still catching up.
+		var towards: Vector3 = combat.facing()
+		return towards.cross(Vector3.UP) * input_vec.x - towards * input_vec.y
 
 	var yaw_basis: Basis = global_transform.basis
 	if camera_rig and is_instance_valid(camera_rig):
@@ -340,6 +357,6 @@ func _resolve_movement_state(grounded: bool, is_moving: bool, target_speed: floa
 		return &"run"
 	if target_speed >= jog_speed - 0.6:
 		return &"jog"
-	if combat_stance_enabled:
+	if is_combat_stance():
 		return &"combat_walk"
 	return &"walk"

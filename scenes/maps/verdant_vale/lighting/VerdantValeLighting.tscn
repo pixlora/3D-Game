@@ -24,9 +24,9 @@ tonemap_mode = 4
 tonemap_exposure = 1.29
 adjustment_enabled = true
 adjustment_contrast = 1.09
-adjustment_saturation = 1.1
+adjustment_saturation = 0.98
 ssr_enabled = true
-ssr_max_steps = 32
+ssr_max_steps = 20
 ssao_enabled = true
 ssao_radius = 1.2
 ssao_intensity = 1.5
@@ -40,7 +40,7 @@ fog_density = 0.0028
 fog_aerial_perspective = 0.45
 fog_sky_affect = 0.28
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.007
+volumetric_fog_density = 0.0052
 volumetric_fog_albedo = Color(0.722, 0.784, 0.745, 1)
 volumetric_fog_anisotropy = 0.65
 volumetric_fog_length = 90.0
@@ -68,15 +68,16 @@ environment = SubResource("Environment_sjvia")
 
 [node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1277982616]
 transform = Transform3D(-0.788011, -0.250413, 0.562438, 0, 0.913545, 0.406737, -0.615661, 0.320515, -0.719875, 0, 32, 0)
-light_color = Color(1, 0.89, 0.729, 1)
+light_color = Color(1, 0.91, 0.79, 1)
 light_energy = 4.3
 light_angular_distance = 0.65
 shadow_enabled = true
 shadow_bias = 0.04
 shadow_normal_bias = 0.7
 shadow_blur = 1.6
+directional_shadow_mode = 2
 directional_shadow_blend_splits = true
-directional_shadow_max_distance = 160.0
+directional_shadow_max_distance = 110.0
 
 [node name="FogVolume_RiverGorge" type="FogVolume" parent="." unique_id=528202682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -2.5, 2)

@@ -24,6 +24,7 @@ var _boss_defeated: bool = false
 
 func _ready() -> void:
 	if AudioServer.get_driver_name() != "Dummy":
+		add_child(preload("res://scripts/levels/vale_soundscape.gd").new())
 		($Canopy as AudioStreamPlayer).play()
 		($Cascade as AudioStreamPlayer3D).play()
 	if boss_arena_root and is_instance_valid(boss_arena_root):
