@@ -2,6 +2,12 @@ class_name PlayerCombat
 extends Node
 
 enum State { FREE, ATTACK, DODGE, STAGGER, DEAD }
+enum Swing { CUT, RETURN_CUT, HEAVY }
+
+# Normalized timings in AttackLight, AttackLight2 and AttackHeavy respectively.
+const CONTACT: Array[Vector2] = [Vector2(0.36, 0.57), Vector2(0.28, 0.49), Vector2(0.44, 0.65)]
+const STRIDE: Array[float] = [0.71, 0.52, 1.02]
+const CLIPS: Array[StringName] = [&"AttackLight", &"AttackLight2", &"AttackHeavy"]
 
 @export var weapon: WeaponData
 @export var max_stamina: float = 100.0
@@ -22,10 +28,33 @@ var _duration: float = 0.0
 var _regen_delay: float = 0.0
 var _queued: StringName
 var _buffer: float = 0.0
-var _heavy: bool = false
-var _second: bool = false
+var swing: Swing = Swing.CUT
+var _hit_pause: float = 0.0
+var _stride: float = 0.0
 var _direction: Vector3
 var _exhausted: bool = false
+
+
+func _ready() -> void:
+	arc.landed.connect(_on_contact)
+
+
+func _on_contact(_victim: Hurtbox) -> void:
+	# Freeze the attacking pose locally, leaving input, camera and the rest of the world live.
+	_hit_pause = 0.066 if swing == Swing.HEAVY else 0.033
+
+
+func is_in_hit_pause() -> bool:
+	return _hit_pause > 0.0
+
+
+func phase() -> float:
+	return clampf(_time / maxf(_duration, 0.01), 0.0, 1.0)
+
+
+func swing_progress() -> float:
+	var window: Vector2 = CONTACT[swing]
+	return smoothstep(window.x, window.y, phase())
 
 
 func handle_input(event: InputEvent) -> void:
@@ -42,43 +71,46 @@ func handle_input(event: InputEvent) -> void:
 		return
 	for action: StringName in [&"dodge", &"attack_light", &"attack_heavy"]:
 		if event.is_action_pressed(action):
+			if _buffer > 0.0 and _queued == &"dodge":
+				return
 			_queued = action
 			_buffer = 0.4
 			return
 
 
 func tick(delta: float, direction: Vector3) -> void:
-	_time += delta
 	heal_cooldown = maxf(0.0, heal_cooldown - delta)
 	_regen_delay -= delta
-	_buffer -= delta
 	if _regen_delay <= 0.0 and state in [State.FREE, State.STAGGER]:
 		stamina = minf(max_stamina, stamina + regen_rate * delta)
 		if stamina >= 20.0:
 			_exhausted = false
-	if is_instance_valid(target):
-		if not target.active or actor.global_position.distance_to(target.global_position) > 21.0 or not MeleeArc.clear_path(arc, target.hurtbox):
-			target = null
+	if not is_instance_valid(target) or not target.active or actor.global_position.distance_to(target.global_position) > 21.0 or not MeleeArc.clear_path(arc, target.hurtbox):
+		target = null
 	actor.camera_rig.focus = target
 	if state == State.DEAD:
 		return
-	var phase: float = _time / maxf(_duration, 0.01)
+	_hit_pause = maxf(0.0, _hit_pause - delta)
+	if is_in_hit_pause():
+		return
+	_time += delta
+	_buffer -= delta
+	var progress: float = phase()
 	if state == State.DODGE:
-		actor.hurtbox.invulnerable = phase >= 0.05 and phase < 0.61
+		actor.hurtbox.invulnerable = progress >= 0.05 and progress < 0.61
 	elif state == State.ATTACK:
-		var start: float = 0.44 if _heavy else 0.32
-		if phase >= start and phase <= start + 0.22:
-			var strength: float = weapon.heavy_damage_multiplier if _heavy else (1.15 if _second else 1.0)
-			arc.strike(weapon.reach_meters + 0.85, weapon.base_damage * strength, weapon.poise_damage * strength)
-	var cancel: bool = state == State.ATTACK and phase >= (0.67 if _queued == &"dodge" else 0.77)
-	if phase >= 1.0:
+		_update_swing(progress)
+	var cancel: bool = state == State.ATTACK and progress >= (0.67 if _queued == &"dodge" else 0.77)
+	if progress >= 1.0:
 		state = State.FREE
 		arc.close()
 	if (state != State.FREE and not cancel) or _buffer <= 0.0 or not actor.is_on_floor():
 		return
 	if _queued == &"dodge" and stamina >= dodge_cost:
 		_spend(dodge_cost)
-		_direction = direction.normalized() if not direction.is_zero_approx() else -actor.visual_root.global_basis.z
+		_direction = direction.normalized()
+		if _direction.is_zero_approx():
+			_direction = -facing() if is_instance_valid(target) else -actor.visual_root.global_basis.z
 		_start(State.DODGE, &"Dodge")
 	elif _queued != &"dodge" and actor.weapon_equipped:
 		var heavy: bool = _queued == &"attack_heavy"
@@ -86,25 +118,61 @@ func tick(delta: float, direction: Vector3) -> void:
 		if stamina < cost:
 			return
 		_spend(cost)
-		_second = cancel and not _heavy and not _second and not heavy
-		_heavy = heavy
+		var follow_up: bool = cancel and swing == Swing.CUT
+		swing = Swing.HEAVY if heavy else (Swing.RETURN_CUT if follow_up else Swing.CUT)
 		_direction = facing()
-		_start(State.ATTACK, &"AttackHeavy" if heavy else (&"AttackLight2" if _second else &"AttackLight"))
+		_stride = STRIDE[swing]
+		if is_instance_valid(target):
+			_stride = clampf(actor.global_position.distance_to(target.global_position) - 1.35, 0.0, _stride)
+		_start(State.ATTACK, CLIPS[swing])
+
+
+func _update_swing(progress: float) -> void:
+	var window: Vector2 = CONTACT[swing]
+	if progress < window.x:
+		if is_instance_valid(target):
+			_direction = facing()
+		return
+	if progress > window.y:
+		return
+	var strength: float = 1.15 if swing == Swing.RETURN_CUT else 1.0
+	var yaw: float = lerpf(-0.64, 0.64, swing_progress())
+	if swing == Swing.RETURN_CUT:
+		yaw = -yaw
+	elif swing == Swing.HEAVY:
+		strength = weapon.heavy_damage_multiplier
+		yaw = 0.0
+	arc.strike(weapon.reach_meters + 0.85, weapon.base_damage * strength, weapon.poise_damage * strength, 0.84, yaw)
 
 
 func facing() -> Vector3:
 	if is_instance_valid(target):
 		var offset: Vector3 = target.global_position - actor.global_position
-		return Vector3(offset.x, 0.0, offset.z).normalized()
+		offset.y = 0.0
+		if not offset.is_zero_approx():
+			return offset.normalized()
 	return -actor.camera_rig.get_yaw_basis().z
 
 
+func local_dodge_direction() -> Vector3:
+	return actor.visual_root.global_basis.inverse() * _direction
+
+
+func action_facing() -> Vector3:
+	if state == State.DODGE and is_instance_valid(target):
+		return facing()
+	return _direction if state in [State.DODGE, State.ATTACK] else Vector3.ZERO
+
+
 func motion() -> Vector3:
-	var phase: float = _time / maxf(_duration, 0.01)
+	var progress: float = phase()
 	if state == State.DODGE:
-		return _direction * 8.4 * sin(PI * clampf(phase * 1.25, 0.0, 1.0))
-	if state == State.ATTACK and phase > 0.14 and phase < 0.49:
-		return _direction * 2.15
+		return _direction * 8.4 * sin(PI * clampf(progress * 1.25, 0.0, 1.0))
+	if state == State.ATTACK and not is_in_hit_pause():
+		# Derivative of smoothstep. Plant the lead foot as the blade reaches full extension.
+		var end: float = CONTACT[swing].y
+		var t: float = clampf((progress - 0.10) / (end - 0.10), 0.0, 1.0)
+		return _direction * _stride * 6.0 * t * (1.0 - t) / (_duration * (end - 0.10))
 	return Vector3.ZERO
 
 
@@ -117,8 +185,11 @@ func use_sprint(delta: float) -> bool:
 
 
 func react(staggered: bool) -> void:
-	if staggered or state == State.FREE:
-		_start(State.STAGGER, &"Stagger" if staggered else &"HitReact")
+	if staggered:
+		_start(State.STAGGER, &"Stagger")
+	elif state == State.FREE:
+		# A glancing hit can interrupt the guard pose, but only broken poise roots the feet.
+		animator.flinch()
 
 
 func die() -> void:
@@ -133,8 +204,8 @@ func _start(next: State, clip: StringName) -> void:
 	_duration = animator.play_action(clip)
 	_time = 0.0
 	_buffer = 0.0
-	if state == State.ATTACK or state == State.DODGE:
-		actor.visual_root.rotation.y = atan2(-_direction.x, -_direction.z)
+	_hit_pause = 0.0
+	actor.hurtbox.invulnerable = false
 
 
 func _spend(cost: float) -> void:

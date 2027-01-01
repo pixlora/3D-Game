@@ -169,7 +169,9 @@ func _process_modification() -> void:
 	var grounded: bool = true
 	if controller and is_instance_valid(controller):
 		grounded = controller.is_on_floor()
-		if enabled and grounded:
+		if enabled and grounded and controller.combat.state == PlayerCombat.State.ATTACK:
+			desired_mode_w = max_walk_weight
+		elif enabled and grounded and controller.combat.state == PlayerCombat.State.FREE:
 			match controller.get_movement_state():
 				&"idle", &"stop", &"land", &"turn_left", &"turn_right":
 					desired_mode_w = max_idle_weight

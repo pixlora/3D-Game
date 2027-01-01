@@ -82,8 +82,14 @@ func _process(delta: float) -> void:
 	if is_instance_valid(focus):
 		var offset: Vector3 = focus.global_position + Vector3.UP - global_position
 		var weight: float = 1.0 - exp(-10.0 * delta)
-		_yaw = lerp_angle(_yaw, atan2(-offset.x, -offset.z), weight)
-		_pitch = lerpf(_pitch, clampf(atan2(offset.y, offset.length() + 3.0) - 0.12, -0.65, 0.4), weight)
+		# Use the undamped anchor for yaw so lateral dodges do not pull the orbit past the target.
+		var bearing: Vector3 = focus.global_position - target_anchor.global_position
+		var reach: float = Vector2(bearing.x, bearing.z).length()
+		if reach > 0.20:
+			_yaw = lerp_angle(_yaw, atan2(-bearing.x, -bearing.z), weight)
+		var close_range: float = 1.0 - smoothstep(1.6, 5.5, reach)
+		var pitch: float = atan2(offset.y, reach + spring_arm.spring_length) - 0.12 - close_range * 0.12
+		_pitch = lerpf(_pitch, clampf(pitch, deg_to_rad(min_pitch_deg), deg_to_rad(max_pitch_deg)), weight)
 		_apply_orbit_rotation()
 	elif not is_zero_approx(look_x) or not is_zero_approx(look_y):
 		_yaw -= look_x * gamepad_sensitivity * delta

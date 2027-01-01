@@ -29,16 +29,22 @@ func close() -> void:
 	_victims.clear()
 
 
-func strike(reach: float, damage: float, impact: float, min_dot: float = 0.25) -> void:
+func strike(reach: float, damage: float, impact: float, min_dot: float = 0.25, yaw: float = 0.0) -> void:
 	if not _open:
 		_open = true
 		_sound(SWING, 0.82 if damage >= 60.0 else 1.0)
+	var aim: Vector3 = (-global_basis.z).rotated(Vector3.UP, yaw)
+	aim.y = 0.0
+	aim = aim.normalized()
 	for area: Area3D in get_overlapping_areas():
 		var victim: Hurtbox = area as Hurtbox
 		if not victim or victim in _victims or (victim.get_parent() is PlayerController) != targets_player:
 			continue
 		var offset: Vector3 = victim.global_position + Vector3.UP - global_position
-		if offset.length() > reach or -global_basis.z.normalized().dot(offset.normalized()) < min_dot:
+		if offset.length_squared() > reach * reach:
+			continue
+		offset.y = 0.0
+		if aim.dot(offset.normalized()) < min_dot:
 			continue
 		if not clear_path(self, victim):
 			continue
