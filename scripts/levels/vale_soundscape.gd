@@ -1,5 +1,7 @@
 extends Node3D
 ## Cache the original mono PCM cues once. Leave mixing and attenuation to Godot.
+signal cue_requested(stream: AudioStream, source: Vector3)
+
 const RATE: int = 22050
 const BIRDS: Array[Vector3] = [
 	Vector3(-6, 10, 93), Vector3(8, 11, 85), Vector3(-5, 9, 60),
@@ -32,6 +34,8 @@ func _ready() -> void:
 		if enemy:
 			enemy.footfall.connect(_enemy_step.bind(enemy))
 			enemy.alerted.connect(_alert.bind(enemy))
+	if AudioServer.get_driver_name() == "Dummy":
+		return
 	var river: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 	river.bus = &"Ambience"
 	river.stream = preload("res://assets/audio/vale_cascade.wav")
@@ -100,6 +104,9 @@ func _step(at: Vector3, pitch: float, volume: float) -> void:
 
 
 func _play(at: Vector3, stream: AudioStream, pitch: float, volume: float, ambient: bool = false) -> void:
+	cue_requested.emit(stream, at)
+	if AudioServer.get_driver_name() == "Dummy":
+		return
 	var voice: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 	voice.bus = &"Ambience" if ambient else &"SFX"
 	voice.stream = stream

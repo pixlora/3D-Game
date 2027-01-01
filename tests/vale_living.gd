@@ -2,6 +2,7 @@ extends SceneTree
 ## Exercise the real bone modifier and sound cues, including with the Dummy driver.
 
 const Soundscape = preload("res://scripts/levels/vale_soundscape.gd")
+var _hero_steps: int = 0
 var _steps: int = 0
 var _alerts: int = 0
 var _knee_min: float = INF
@@ -47,10 +48,15 @@ func _run() -> void:
 		_knee_max = maxf(_knee_max, angle)
 	)
 	var player: PlayerController = game.get_player()
+	sound.cue_requested.connect(func(clip: AudioStream, at: Vector3) -> void:
+		if clip in Soundscape._steps and at.distance_to(player.global_position) < 0.4:
+			_hero_steps += 1
+	)
 	Input.action_press(&"move_forward")
 	for tick: int in 150:
 		await physics_frame
 	Input.action_release(&"move_forward")
+	_check(_hero_steps >= 3, "Player movement requests ground contacts")
 	_check(sound._hero == player and sound._last_perch >= 0, "Bird call scheduled near the player")
 	_check(_steps >= 2 and _knee_max - _knee_min > 0.15, "Patrol bends the knee and emits footsteps")
 	for clip: AudioStreamWAV in Soundscape._calls + Soundscape._steps + [Soundscape._growl]:
